@@ -18,7 +18,7 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-05T14:47:26+00:00"
+    "updated_at": "2026-12-05T22:03:18+00:00"
   },
   "github": {
     "days": [
@@ -1878,7 +1878,7 @@
         "count": 0
       }
     ],
-    "updated_at": "2026-12-05T14:47:26+00:00"
+    "updated_at": "2026-12-05T22:03:18+00:00"
   },
   "leetcode": {
     "ranking": 2196893,
@@ -1889,12 +1889,12 @@
       "Hard": 1
     },
     "questions": {
-      "All": 4129,
+      "All": 4133,
       "Easy": 978,
-      "Medium": 2155,
-      "Hard": 996
+      "Medium": 2158,
+      "Hard": 997
     },
-    "updated_at": "2026-12-05T14:47:26+00:00"
+    "updated_at": "2026-12-05T22:03:18+00:00"
   },
   "languages": {
     "bytes": {
@@ -2004,6 +2004,6 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-05T14:47:26+00:00"
+    "updated_at": "2026-12-05T22:03:18+00:00"
   }
 }
