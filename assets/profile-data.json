@@ -18,7 +18,7 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-07T04:49:45+00:00"
+    "updated_at": "2026-12-07T17:40:42+00:00"
   },
   "github": {
     "days": [
@@ -1815,7 +1815,7 @@
       {
         "date": "2026-11-30",
         "level": 1,
-        "count": 1
+        "count": 10
       },
       {
         "date": "2026-12-01",
@@ -1829,8 +1829,8 @@
       },
       {
         "date": "2026-12-03",
-        "level": 0,
-        "count": 0
+        "level": 1,
+        "count": 1
       },
       {
         "date": "2026-12-04",
@@ -1849,14 +1849,14 @@
       },
       {
         "date": "2026-12-07",
-        "level": 0,
-        "count": 0
+        "level": 1,
+        "count": 12
       }
     ],
-    "updated_at": "2026-12-07T04:49:45+00:00"
+    "updated_at": "2026-12-07T17:40:42+00:00"
   },
   "leetcode": {
-    "ranking": 2197670,
+    "ranking": 2198534,
     "solved": {
       "All": 73,
       "Easy": 66,
@@ -1869,19 +1869,19 @@
       "Medium": 2160,
       "Hard": 998
     },
-    "updated_at": "2026-12-07T04:49:45+00:00"
+    "updated_at": "2026-12-07T17:40:42+00:00"
   },
   "languages": {
     "bytes": {
-      "TypeScript": 4552958,
-      "Java": 7402994,
-      "JavaScript": 372380,
+      "TypeScript": 4571107,
+      "Java": 7338902,
+      "JavaScript": 388482,
       "HTML": 305234,
       "PLpgSQL": 160497,
       "CSS": 101819,
-      "Dockerfile": 5170,
-      "Lua": 4779,
-      "Python": 207396,
+      "Dockerfile": 5687,
+      "Lua": 31898,
+      "Python": 381727,
       "Kotlin": 580208,
       "Shell": 7298,
       "Rust": 534785,
@@ -1937,16 +1937,16 @@
         "Java": 172675
       },
       "ThanhMiLa/reallive": {
-        "Java": 2410500,
-        "TypeScript": 996724,
-        "Python": 174128,
-        "JavaScript": 106556,
+        "Java": 2346408,
+        "TypeScript": 1014873,
+        "Python": 348459,
+        "JavaScript": 122658,
         "HTML": 71095,
+        "Lua": 30724,
         "PLpgSQL": 11603,
         "Kotlin": 5309,
-        "Lua": 3605,
         "CSS": 3538,
-        "Dockerfile": 1852,
+        "Dockerfile": 2369,
         "Shell": 1429
       },
       "ThanhMiLa/source-hsf-pe": {
@@ -1979,6 +1979,6 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-07T04:49:45+00:00"
+    "updated_at": "2026-12-07T17:40:42+00:00"
   }
 }
