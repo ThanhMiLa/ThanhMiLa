@@ -427,7 +427,7 @@ def leetcode_section(snapshot, origin_y_offset):
     return fragment, desc
 
 
-def languages_section(snapshot, origin_y_offset):
+def languages_section(snapshot, origin_y_offset, row_gap=48):
     """Render the top 8 languages with individual progress bars."""
     stats = snapshot["languages"]
     counts = stats["bytes"]
@@ -442,7 +442,7 @@ def languages_section(snapshot, origin_y_offset):
     origin_x = 0
     parts = []
     for index, (language, byte_count) in enumerate(top_eight):
-        x, y = origin_x + (index % 2) * 315, 77 + (index // 2) * 48
+        x, y = origin_x + (index % 2) * 315, 77 + (index // 2) * row_gap
         bar_w = 285
         color = colors.get(language, "#79c0ff")
         percent = 100 * byte_count / max(1, total)
@@ -476,10 +476,13 @@ def stats(snapshot):
         "LeetCode and GitHub contribution calendar",
         f"{lc_desc} {gh_desc}",
     )
-    lang_svg, lang_desc = languages_section(snapshot, -40)
-    content = rect(0, 0, 600, 228, BG, 0) + lang_svg
-    write("profile-languages.svg", 600, 228, content,
-          "Top 8 languages", lang_desc)
+    # Two equal image rows keep the contact grid aligned without HTML tables.
+    lang_svg, lang_desc = languages_section(snapshot, -49, row_gap=57)
+    for name, offset in (("top", 0), ("bottom", -114)):
+        content = rect(0, 0, 600, 114, BG, 0)
+        content += f'<g transform="translate(0 {offset})">{lang_svg}</g>'
+        write(f"profile-languages-{name}.svg", 600, 114, content,
+              f"Top 8 languages — {name} rows", lang_desc)
 
 
 def contacts():
