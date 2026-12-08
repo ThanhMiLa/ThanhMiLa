@@ -6,10 +6,24 @@
   href="https://github.com/ThanhMiLa/springlens"><img src="./assets/project-springlens.svg?v=ff1ca7af" width="33.33%" alt="SpringLens — SpringLens - Spring Boot RESTful API Tester for IntelliJ IDEA (IntelliJ Plugin)" /></a><img
   src="./assets/profile-summary.svg?v=db65db69" width="100%" alt="LeetCode stats (Thanh_MiLa) and public GitHub contribution calendar." />
 </p>
-<p>
-  <img align="right" src="./assets/profile-languages.svg?v=bcfdc903" width="50%" alt="Top 8 languages across selected repositories." /><a
-  href="mailto:vntvlogs@gmail.com"><img src="./assets/contact-email.svg?v=99b04a02" width="24.5%" alt="Email — vntvlogs@gmail.com" /></a><a
-  href="https://www.linkedin.com/in/v%C3%B5-ng%E1%BB%8Dc-thanh-761067324/"><img src="./assets/contact-linkedin.svg?v=8855af31" width="24.5%" alt="LinkedIn — Võ Ngọc Thanh" /></a><br /><a
-  href="https://www.facebook.com/thanhh.mila"><img src="./assets/contact-facebook.svg?v=59e9734b" width="24.5%" alt="Facebook — fb.com/thanhh.mila" /></a><a
-  href="tel:0763769325"><img src="./assets/contact-phone.svg?v=e24bbcb1" width="24.5%" alt="Phone — 0763769325" /></a>
-</p>
+<table width="100%">
+  <tr>
+    <td width="25%">
+      <a href="mailto:vntvlogs@gmail.com"><img src="./assets/contact-email.svg?v=99b04a02" width="300" alt="Email — vntvlogs@gmail.com" /></a>
+    </td>
+    <td width="25%">
+      <a href="https://www.linkedin.com/in/v%C3%B5-ng%E1%BB%8Dc-thanh-761067324/"><img src="./assets/contact-linkedin.svg?v=8855af31" width="300" alt="LinkedIn — Võ Ngọc Thanh" /></a>
+    </td>
+    <td width="50%" rowspan="2" valign="middle">
+      <img src="./assets/profile-languages.svg?v=bcfdc903" width="600" alt="Top 8 languages across selected repositories." />
+    </td>
+  </tr>
+  <tr>
+    <td width="25%">
+      <a href="https://www.facebook.com/thanhh.mila"><img src="./assets/contact-facebook.svg?v=59e9734b" width="300" alt="Facebook — fb.com/thanhh.mila" /></a>
+    </td>
+    <td width="25%">
+      <a href="tel:0763769325"><img src="./assets/contact-phone.svg?v=e24bbcb1" width="300" alt="Phone — 0763769325" /></a>
+    </td>
+  </tr>
+</table>
