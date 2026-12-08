@@ -18,7 +18,7 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-08T05:49:54+00:00"
+    "updated_at": "2026-12-08T12:19:49+00:00"
   },
   "github": {
     "days": [
@@ -1849,19 +1849,19 @@
       },
       {
         "date": "2026-12-07",
-        "level": 1,
-        "count": 12
+        "level": 2,
+        "count": 17
       },
       {
         "date": "2026-12-08",
-        "level": 0,
-        "count": 0
+        "level": 1,
+        "count": 5
       }
     ],
-    "updated_at": "2026-12-08T05:49:54+00:00"
+    "updated_at": "2026-12-08T12:19:49+00:00"
   },
   "leetcode": {
-    "ranking": 2198534,
+    "ranking": 2199646,
     "solved": {
       "All": 73,
       "Easy": 66,
@@ -1869,24 +1869,24 @@
       "Hard": 1
     },
     "questions": {
-      "All": 4137,
+      "All": 4138,
       "Easy": 979,
       "Medium": 2160,
-      "Hard": 998
+      "Hard": 999
     },
-    "updated_at": "2026-12-08T05:49:54+00:00"
+    "updated_at": "2026-12-08T12:19:49+00:00"
   },
   "languages": {
     "bytes": {
       "TypeScript": 4571107,
-      "Java": 7338902,
+      "Java": 7470356,
       "JavaScript": 388482,
       "HTML": 305234,
       "PLpgSQL": 160497,
       "CSS": 101819,
-      "Dockerfile": 5687,
+      "Dockerfile": 5810,
       "Lua": 31898,
-      "Python": 381727,
+      "Python": 388971,
       "Kotlin": 580208,
       "Shell": 7298,
       "Rust": 534785,
@@ -1942,16 +1942,16 @@
         "Java": 172675
       },
       "ThanhMiLa/reallive": {
-        "Java": 2346408,
+        "Java": 2477862,
         "TypeScript": 1014873,
-        "Python": 348459,
+        "Python": 355703,
         "JavaScript": 122658,
         "HTML": 71095,
         "Lua": 30724,
         "PLpgSQL": 11603,
         "Kotlin": 5309,
         "CSS": 3538,
-        "Dockerfile": 2369,
+        "Dockerfile": 2492,
         "Shell": 1429
       },
       "ThanhMiLa/source-hsf-pe": {
@@ -1984,6 +1984,6 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-08T05:49:54+00:00"
+    "updated_at": "2026-12-08T12:19:49+00:00"
   }
 }

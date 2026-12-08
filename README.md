@@ -4,10 +4,10 @@
   href="https://github.com/ThanhMiLa/codelearning"><img src="./assets/project-codelearning.svg?v=c0599a5b" width="33.33%" alt="CodeLearning — E-learning &amp; Online Judge platform for learning programming and practicing data structures and algorithms (DSA)." /></a><a
   href="https://github.com/ThanhMiLa/reallive"><img src="./assets/project-reallive.svg?v=af8490cb" width="33.33%" alt="RealLive — RealLive - Live streaming platform built with an event-driven microservices architecture across Web and Android." /></a><a
   href="https://github.com/ThanhMiLa/springlens"><img src="./assets/project-springlens.svg?v=ff1ca7af" width="33.33%" alt="SpringLens — SpringLens - Spring Boot RESTful API Tester for IntelliJ IDEA (IntelliJ Plugin)" /></a><img
-  src="./assets/profile-summary.svg?v=7ae5578e" width="100%" alt="LeetCode stats (Thanh_MiLa) and public GitHub contribution calendar." />
+  src="./assets/profile-summary.svg?v=db65db69" width="100%" alt="LeetCode stats (Thanh_MiLa) and public GitHub contribution calendar." />
 </p>
 <p>
-  <img align="right" src="./assets/profile-languages.svg?v=586a9b51" width="50%" alt="Top 8 languages across selected repositories." /><a
+  <img align="right" src="./assets/profile-languages.svg?v=bcfdc903" width="50%" alt="Top 8 languages across selected repositories." /><a
   href="mailto:vntvlogs@gmail.com"><img src="./assets/contact-email.svg?v=99b04a02" width="24.5%" alt="Email — vntvlogs@gmail.com" /></a><a
   href="https://www.linkedin.com/in/v%C3%B5-ng%E1%BB%8Dc-thanh-761067324/"><img src="./assets/contact-linkedin.svg?v=8855af31" width="24.5%" alt="LinkedIn — Võ Ngọc Thanh" /></a><br /><a
   href="https://www.facebook.com/thanhh.mila"><img src="./assets/contact-facebook.svg?v=59e9734b" width="24.5%" alt="Facebook — fb.com/thanhh.mila" /></a><a
