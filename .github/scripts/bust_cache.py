@@ -14,6 +14,7 @@ CARDS = [
     "assets/project-reallive.svg",
     "assets/project-springlens.svg",
     "assets/profile-summary.svg",
+    "assets/profile-languages.svg",
     "assets/contact-email.svg",
     "assets/contact-linkedin.svg",
     "assets/contact-facebook.svg",
@@ -30,7 +31,7 @@ def bust_readme_cache():
         digest = hashlib.sha256(card_path.read_bytes()).hexdigest()[:8]
         updated_hashes[card] = digest
         pattern = rf'src="(?:\.|{re.escape(RAW_BASE)})/{re.escape(card)}(?:\?[^"]*)?"'
-        replacement = f'src="{RAW_BASE}/{card}?v={digest}"'
+        replacement = f'src="./{card}?v={digest}"'
         content, matches = re.subn(pattern, replacement, content)
         if matches != 1:
             raise ValueError(f"Expected exactly one README image for {card}; found {matches}")

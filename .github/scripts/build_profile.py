@@ -354,31 +354,12 @@ def projects(snapshot):
 
 
 def github_section(snapshot, origin_y_offset=0):
-    """Render the GitHub contributions summary and calendar fragment."""
+    """Render only the public GitHub contribution calendar."""
     section = snapshot["github"]
     as_of = date.fromisoformat(section["updated_at"][:10])
     days = [d for d in section["days"] if d["date"] <= as_of.isoformat()]
-    counts = {d["date"]: d["count"] for d in days}
-    current, longest, run = 0, 0, 0
-    start, end = date.fromisoformat(days[0]["date"]), date.fromisoformat(days[-1]["date"])
-    day = start
-    while day <= end:
-        run = run + 1 if counts.get(day.isoformat(), 0) else 0
-        longest = max(longest, run)
-        day += timedelta(days=1)
-    day = as_of
-    if not counts.get(day.isoformat(), 0):
-        day -= timedelta(days=1)
-    while day >= start and counts.get(day.isoformat(), 0):
-        current += 1
-        day -= timedelta(days=1)
-    total = sum(d["count"] for d in days)
+    start = date.fromisoformat(days[0]["date"])
     parts = []
-    for x, value, label, color in ((0, f"{total:,}", "Contributions", FPT_BLUE), (160, current, "Current Streak", FPT_GREEN), (320, longest, "Longest Streak", FPT_ORANGE)):
-        parts.append(text(x, 56, label, 14, MUTED))
-        parts.append(text(x, 102, value, 36, color, 700))
-    parts.append(text(0, 138, f'{start:%b %d, %Y} – {end:%b %d, %Y}', 12, MUTED))
-    parts.append(text(0, 158, "Public profile contribution calendar", 11, MUTED))
     cell, gap, origin_y = 9, 3, 60
     sunday = start - timedelta(days=(start.weekday() + 1) % 7)
     max_col = max((date.fromisoformat(entry["date"]) - sunday).days // 7 for entry in days)
@@ -404,7 +385,7 @@ def github_section(snapshot, origin_y_offset=0):
         parts.append(rect(1102 + i * 13, 157, 9, 9, color, 2))
     parts.append(text(1200, 166, "More", 10, MUTED, 400, 'text-anchor="end"'))
     fragment = f'<g transform="translate(0 {origin_y_offset})">{"".join(parts)}</g>' if origin_y_offset else "".join(parts)
-    desc = f"GitHub: {total} contributions, current streak {current} days, longest streak {longest} days ({section['updated_at'][:10]})."
+    desc = f"Public GitHub contribution calendar ({section['updated_at'][:10]})."
     return fragment, desc
 
 
@@ -458,11 +439,11 @@ def languages_section(snapshot, origin_y_offset):
               "C#": "#178600", "C++": "#f34b7d", "Kotlin": "#a97bff",
               "Shell": "#89e051", "Dart": "#00b4ab", "Swift": "#f05138",
               "PLpgSQL": "#336790", "Dockerfile": "#384d54", "Lua": "#000080"}
-    origin_x = 555
+    origin_x = 0
     parts = []
     for index, (language, byte_count) in enumerate(top_eight):
-        x, y = origin_x + (index % 2) * 340, 77 + (index // 2) * 48
-        bar_w = 305
+        x, y = origin_x + (index % 2) * 315, 77 + (index // 2) * 48
+        bar_w = 285
         color = colors.get(language, "#79c0ff")
         percent = 100 * byte_count / max(1, total)
         parts.append(f'<circle cx="{x + 4}" cy="{y - 5}" r="4" fill="{color}"/>')
@@ -480,28 +461,31 @@ def languages_section(snapshot, origin_y_offset):
 
 
 def stats(snapshot):
-    """Render the borderless GitHub, LeetCode, and top languages summary SVG."""
-    gh_offset = -14
-    lc_offset = 178
-    height = 428
-    gh_svg, gh_desc = github_section(snapshot, gh_offset)
-    lc_svg, lc_desc = leetcode_section(snapshot, lc_offset)
-    lang_svg, lang_desc = languages_section(snapshot, lc_offset)
-    content = rect(0, 0, 1200, height, BG, 0) + gh_svg + lc_svg + lang_svg
+    """Place LeetCode beside the calendar, with languages in a separate tile."""
+    height = 250
+    gh_svg, gh_desc = github_section(snapshot, 0)
+    lc_svg, lc_desc = leetcode_section(snapshot, 0)
+    # Give the calendar more room while keeping its right edge aligned.
+    calendar_scale = 1.12
+    gh_svg = (f'<g transform="translate({1200 * (1 - calendar_scale):g} 27) '
+              f'scale({calendar_scale})">{gh_svg}</g>')
+    lc_svg = f'<g transform="translate(0 12) scale(0.9)">{lc_svg}</g>'
+    content = rect(0, 0, 1200, height, BG, 0) + lc_svg + gh_svg
     write(
-        "profile-summary.svg",
-        1200,
-        height,
-        content,
-        "GitHub, LeetCode, and top 8 languages summary",
-        f"{gh_desc} {lc_desc} {lang_desc}",
+        "profile-summary.svg", 1200, height, content,
+        "LeetCode and GitHub contribution calendar",
+        f"{lc_desc} {gh_desc}",
     )
+    lang_svg, lang_desc = languages_section(snapshot, -40)
+    content = rect(0, 0, 600, 228, BG, 0) + lang_svg
+    write("profile-languages.svg", 600, 228, content,
+          "Top 8 languages", lang_desc)
 
 
 def contacts():
     """Render the four clickable borderless contact SVG tiles."""
-    offsets = (0, 70, 141, 200)
-    for x_offset, item in zip(offsets, CONTACTS):
+    for item in CONTACTS:
+        x_offset = 0
         color = item["color"]
         content = rect(0, 0, 300, 114, BG, 0)
         content += icon(item["icon"], color, x_offset - 4, 20)
