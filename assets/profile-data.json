@@ -18,7 +18,7 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-09T15:49:58+00:00"
+    "updated_at": "2026-12-10T07:11:50+00:00"
   },
   "github": {
     "days": [
@@ -1861,9 +1861,14 @@
         "date": "2026-12-09",
         "level": 1,
         "count": 2
+      },
+      {
+        "date": "2026-12-10",
+        "level": 1,
+        "count": 7
       }
     ],
-    "updated_at": "2026-12-09T15:49:58+00:00"
+    "updated_at": "2026-12-10T07:11:50+00:00"
   },
   "leetcode": {
     "ranking": 2200739,
@@ -1879,12 +1884,12 @@
       "Medium": 2160,
       "Hard": 999
     },
-    "updated_at": "2026-12-09T15:49:58+00:00"
+    "updated_at": "2026-12-10T07:11:50+00:00"
   },
   "languages": {
     "bytes": {
       "TypeScript": 4571107,
-      "Java": 7470356,
+      "Java": 7556811,
       "JavaScript": 388482,
       "HTML": 305234,
       "PLpgSQL": 160497,
@@ -1947,7 +1952,7 @@
         "Java": 172675
       },
       "ThanhMiLa/reallive": {
-        "Java": 2477862,
+        "Java": 2564317,
         "TypeScript": 1014873,
         "Python": 355703,
         "JavaScript": 122658,
@@ -1989,6 +1994,6 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-09T15:49:58+00:00"
+    "updated_at": "2026-12-10T07:11:50+00:00"
   }
 }
