@@ -48,7 +48,7 @@ PROJECTS = [
 ]
 TECH = [
     ("Java", "java", "#d66a36"), ("Spring Boot", "spring", "#6db33f"),
-    ("Go", "go", "#007d9c"), ("TypeScript", "typescript", "#3178c6"),
+    ("Golang", "go", "#007d9c"), ("TypeScript", "typescript", "#3178c6"),
     ("PostgreSQL", "postgresql", "#416d9b"), ("MySQL", "mysql", "#36749b"),
     ("MongoDB", "mongodb", "#00684a"), ("Redis", "redis", "#c94040"),
     ("RabbitMQ", "rabbitmq", "#ed780e"), ("Kafka", "kafka", "#8b949e"),
