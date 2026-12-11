@@ -455,45 +455,37 @@ def languages_section(snapshot, origin_y_offset, row_gap=48):
 def activity_section(snapshot):
     """Render four clean 30-day GitHub activity rows for the upper-left summary."""
     stats = snapshot["activity"]
-    commit_repos = stats["commit_repositories"]
-    pr_repos = stats["pull_request_repositories"]
     rows = (
-        ("Commits", f'{commit_repos} {"repo" if commit_repos == 1 else "repos"}',
-         stats["commits"], GREEN, "commit"),
-        ("Pull Requests", f'{pr_repos} {"repo" if pr_repos == 1 else "repos"}',
-         stats["pull_requests"], "#58a6ff", "pr"),
-        ("PR Reviews", "", stats["reviews"], "#bc8cff", "review"),
-        ("Issues", "", stats["issues"], "#ff7b72", "issue"),
+        ("Commits", stats["commits"], GREEN, "commit"),
+        ("Pull Requests", stats["pull_requests"], "#58a6ff", "pr"),
+        ("PR Reviews", stats["reviews"], "#bc8cff", "review"),
+        ("Issues", stats["issues"], "#ff7b72", "issue"),
     )
     width = 420
     parts = [
-        text(0, 48, "GitHub Activity", 22, FG, 650),
-        text(width, 48, "Last 30 days", 13, MUTED, 500, 'text-anchor="end"'),
+        text(0, 40, "GitHub Activity", 22, FG, 650),
+        text(width, 40, "Last 30 days", 13, MUTED, 500, 'text-anchor="end"'),
     ]
-    for index, (label, detail, value, color, icon_name) in enumerate(rows):
-        y = 88 + index * 40
+    for index, (label, value, color, icon_name) in enumerate(rows):
+        y = 76 + index * 36
         parts.append(icon(icon_name, color, 0, y - 13, scale=0.5, stroke_width=3))
-        detail_span = f'<tspan fill="{MUTED}" font-size="12" font-weight="500"> · {escape(detail)}</tspan>' if detail else ""
-        parts.append(
-            f'<text x="26" y="{y}" fill="{FG}" font-size="15" font-weight="500">'
-            f'{escape(label)}{detail_span}</text>'
-        )
+        parts.append(text(26, y, label, 15, FG, 500))
         parts.append(text(width, y, f"{value:,}", 18, color, 650, 'text-anchor="end"'))
         if index < len(rows) - 1:
-            parts.append(rect(0, y + 14, width, 1, "#21262d", 0))
-    summary = ", ".join(f"{label}: {value:,}" for label, _, value, _, _ in rows)
+            parts.append(rect(0, y + 13, width, 1, "#21262d", 0))
+    summary = ", ".join(f"{label}: {value:,}" for label, value, _, _ in rows)
     desc = f"GitHub activity (last 30 days): {summary}."
     return "".join(parts), desc
 
 
 def stats(snapshot):
     """Place 30-day GitHub activity beside the calendar, and LeetCode beside top languages."""
-    height = 250
+    height = 212
     gh_svg, gh_desc = github_section(snapshot, 0)
     act_svg, act_desc = activity_section(snapshot)
     # Give the calendar more room while keeping its right edge aligned.
     calendar_scale = 1.12
-    gh_svg = (f'<g transform="translate({1200 * (1 - calendar_scale):g} 27) '
+    gh_svg = (f'<g transform="translate({1200 * (1 - calendar_scale):g} 14) '
               f'scale({calendar_scale})">{gh_svg}</g>')
     content = rect(0, 0, 1200, height, BG, 0) + act_svg + gh_svg
     write(
@@ -502,11 +494,11 @@ def stats(snapshot):
         f"{act_desc} {gh_desc}",
     )
     lc_svg, lc_desc = leetcode_section(snapshot, 0)
-    lc_content = rect(0, 0, 600, 228, BG, 0) + f'<g transform="translate(0 5) scale(0.92)">{lc_svg}</g>'
-    write("profile-leetcode.svg", 600, 228, lc_content, f"LeetCode ({LEETCODE})", lc_desc)
-    lang_svg, lang_desc = languages_section(snapshot, -49, row_gap=57)
-    lang_content = rect(0, 0, 600, 228, BG, 0) + lang_svg
-    write("profile-languages.svg", 600, 228, lang_content, "Top 8 languages", lang_desc)
+    lc_content = rect(0, 0, 600, 220, BG, 0) + f'<g transform="translate(0 0) scale(0.92)">{lc_svg}</g>'
+    write("profile-leetcode.svg", 600, 220, lc_content, f"LeetCode ({LEETCODE})", lc_desc)
+    lang_svg, lang_desc = languages_section(snapshot, -55, row_gap=57)
+    lang_content = rect(0, 0, 600, 220, BG, 0) + lang_svg
+    write("profile-languages.svg", 600, 220, lang_content, "Top 8 languages", lang_desc)
 
 
 def main():
