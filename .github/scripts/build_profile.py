@@ -234,31 +234,23 @@ def hero():
 
 
 def technology():
-    # Brisk vertical turns keep larger badges clear while the rows stay close.
-    left, top, width, height = 57, 36, 1086, 84
-    duration = 56
-    corners = (0, 0.497, 0.5, 0.997, 1)
-    points = ((left, top), (left + width, top), (left + width, top + height),
-              (left, top + height), (left, top))
-    def point(phase):
-        phase %= 1
-        for i in range(4):
-            if corners[i] <= phase < corners[i + 1]:
-                fraction = (phase - corners[i]) / (corners[i + 1] - corners[i])
-                x, y = points[i]
-                next_x, next_y = points[i + 1]
-                return x + (next_x - x) * fraction, y + (next_y - y) * fraction
-
-    keyframes = "".join(f'{c*100:g}%{{transform:translate({x}px,{y}px)}}' for c, (x, y) in zip(corners, points))
+    # Single-row left-to-right marquee with off-screen wrap and soft edge fades.
+    svg_height, y = 78, 39
+    step = 134
+    total_span = len(TECH) * step
+    start_x = -(total_span - 1200) / 2
+    end_x = start_x + total_span
+    duration = 36
     styles = [
-        f'@keyframes orbit{{{keyframes}}} .badge{{animation:orbit {duration}s linear infinite;will-change:transform}} '
+        f'@keyframes slide{{0%{{transform:translate({start_x:g}px,{y}px)}}100%{{transform:translate({end_x:g}px,{y}px)}}}} '
+        f'.badge{{animation:slide {duration}s linear infinite;will-change:transform}} '
         f'.badge text{{fill:#ffffff;font-size:11px;font-weight:600}}'
     ]
     badges = []
     for index, (label, filename, color) in enumerate(TECH):
-        offset = index / len(TECH)
-        styles.append(f'.badge{index}{{animation-delay:-{offset * duration:.3f}s}}')
-        x, y = point(offset)
+        offset = ((index * step + 358) % total_span) / total_span
+        styles.append(f'.badge{index}{{animation-delay:-{offset * duration:.4f}s}}')
+        x = start_x + offset * total_span
         logo = ET.fromstring((ASSETS / "icons" / f"{filename}.svg").read_text())
         # Native SVG geometry works in image mode without external image requests.
         logo.set("x", "-49"); logo.set("y", "-17"); logo.set("width", "34"); logo.set("height", "34")
@@ -286,11 +278,15 @@ def technology():
                       f'<use href="#tb" fill="{color}"/><use href="#to"/>'
                       + logo_code + label_svg + '</g>')
     content = '<defs><rect id="tb" x="-57" y="-27" width="114" height="54" rx="7"/>'
-    content += '<rect id="to" x="-56" y="-26" width="112" height="52" rx="6" fill="#0d1117" fill-opacity=".17"/></defs>'
+    content += '<rect id="to" x="-56" y="-26" width="112" height="52" rx="6" fill="#0d1117" fill-opacity=".17"/>'
+    content += f'<linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
+    content += f'<linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient></defs>'
     content += '<style>' + ''.join(styles) + '@media(prefers-reduced-motion:reduce){.badge{animation:none!important}}</style>'
-    content += rect(0, 0, 1200, 156, BG, 0)
+    content += rect(0, 0, 1200, svg_height, BG, 0)
     content += ''.join(badges)
-    write("tech-stack.svg", 1200, 156, content, "Tech stack — clockwise rectangular animation", ", ".join(t[0] for t in TECH))
+    content += f'<rect x="0" y="0" width="28" height="{svg_height}" fill="url(#fl)"/>'
+    content += f'<rect x="1172" y="0" width="28" height="{svg_height}" fill="url(#fr)"/>'
+    write("tech-stack.svg", 1200, svg_height, content, "Tech stack — left-to-right marquee animation", ", ".join(t[0] for t in TECH))
 
 
 def projects(snapshot):
