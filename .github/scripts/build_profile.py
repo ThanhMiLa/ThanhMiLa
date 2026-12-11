@@ -46,10 +46,9 @@ PROJECTS = [
 TECH = [
     ("Java", "java", "#d66a36"), ("Spring Boot", "spring", "#6db33f"),
     ("Golang", "go", "#007d9c"), ("TypeScript", "typescript", "#3178c6"),
-    ("PostgreSQL", "postgresql", "#416d9b"), ("MySQL", "mysql", "#36749b"),
-    ("MongoDB", "mongodb", "#00684a"), ("Redis", "redis", "#c94040"),
-    ("RabbitMQ", "rabbitmq", "#ed780e"), ("Kafka", "kafka", "#8b949e"),
-    ("Docker", "docker", "#248aca"),
+    ("PostgreSQL", "postgresql", "#416d9b"), ("MongoDB", "mongodb", "#00684a"),
+    ("Redis", "redis", "#c94040"), ("RabbitMQ", "rabbitmq", "#ed780e"),
+    ("Kafka", "kafka", "#8b949e"), ("Docker", "docker", "#248aca"),
 ]
 CONTACTS = [
     {"slug": "email", "title": "Email", "category": "EMAIL ADDRESS",
@@ -237,7 +236,7 @@ def technology():
     start_x = -(total_span - 1200) / 2
     end_x = start_x + total_span
     shift = 87 - start_x
-    duration = 30
+    duration = 28
     styles = [
         f'@keyframes slide{{0%{{transform:translate({start_x:g}px,{y}px)}}100%{{transform:translate({end_x:g}px,{y}px)}}}} '
         f'.badge{{animation:slide {duration}s linear infinite;will-change:transform}} '
@@ -259,8 +258,6 @@ def technology():
             logo_code = (logo_code.replace('fill="#000"', 'fill="#e6edf3"')
                          .replace('fill="#000000"', 'fill="#e6edf3"')
                          .replace('fill="#231f20"', 'fill="#e6edf3"'))
-        if filename == "mysql":
-            logo_code = logo_code.replace('fill="#00618A"', 'fill="#f0f6fc"')
         # Strip redundant nested namespace and whitespace
         logo_code = re.sub(r'\s*xmlns="http://www\.w3\.org/2000/svg"', '', logo_code)
         logo_code = re.sub(r'>\s+<', '><', logo_code).strip()
