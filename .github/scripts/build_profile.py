@@ -52,7 +52,6 @@ TECH = [
     ("PostgreSQL", "postgresql", "#416d9b"), ("MySQL", "mysql", "#36749b"),
     ("MongoDB", "mongodb", "#00684a"), ("Redis", "redis", "#c94040"),
     ("RabbitMQ", "rabbitmq", "#ed780e"), ("Kafka", "kafka", "#8b949e"),
-    ("Git", "git", "#e75c3c"), ("GitHub", "github", "#484f58"),
     ("Docker", "docker", "#248aca"),
 ]
 CONTACTS = [
@@ -240,7 +239,8 @@ def technology():
     total_span = len(TECH) * step
     start_x = -(total_span - 1200) / 2
     end_x = start_x + total_span
-    duration = 36
+    shift = 87 - start_x
+    duration = 30
     styles = [
         f'@keyframes slide{{0%{{transform:translate({start_x:g}px,{y}px)}}100%{{transform:translate({end_x:g}px,{y}px)}}}} '
         f'.badge{{animation:slide {duration}s linear infinite;will-change:transform}} '
@@ -248,7 +248,7 @@ def technology():
     ]
     badges = []
     for index, (label, filename, color) in enumerate(TECH):
-        offset = ((index * step + 358) % total_span) / total_span
+        offset = ((index * step + shift) % total_span) / total_span
         styles.append(f'.badge{index}{{animation-delay:-{offset * duration:.4f}s}}')
         x = start_x + offset * total_span
         logo = ET.fromstring((ASSETS / "icons" / f"{filename}.svg").read_text())
@@ -262,8 +262,6 @@ def technology():
             logo_code = (logo_code.replace('fill="#000"', 'fill="#e6edf3"')
                          .replace('fill="#000000"', 'fill="#e6edf3"')
                          .replace('fill="#231f20"', 'fill="#e6edf3"'))
-        if filename == "github":
-            logo_code = logo_code.replace('fill="#181616"', 'fill="#f0f6fc"')
         if filename == "mysql":
             logo_code = logo_code.replace('fill="#00618A"', 'fill="#f0f6fc"')
         # Strip redundant nested namespace and whitespace
