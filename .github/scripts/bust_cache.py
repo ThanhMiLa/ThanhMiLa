@@ -14,10 +14,8 @@ CARDS = [
     "assets/project-reallive.svg",
     "assets/project-springlens.svg",
     "assets/profile-summary.svg",
-    "assets/profile-activity-top.svg",
-    "assets/profile-activity-bottom.svg",
-    "assets/profile-languages-top.svg",
-    "assets/profile-languages-bottom.svg",
+    "assets/profile-leetcode.svg",
+    "assets/profile-languages.svg",
 ]
 
 

@@ -452,68 +452,61 @@ def languages_section(snapshot, origin_y_offset, row_gap=48):
     return fragment, desc
 
 
-def stats(snapshot):
-    """Place LeetCode beside the calendar, with languages in a separate tile."""
-    height = 250
-    gh_svg, gh_desc = github_section(snapshot, 0)
-    lc_svg, lc_desc = leetcode_section(snapshot, 0)
-    # Give the calendar more room while keeping its right edge aligned.
-    calendar_scale = 1.12
-    gh_svg = (f'<g transform="translate({1200 * (1 - calendar_scale):g} 27) '
-              f'scale({calendar_scale})">{gh_svg}</g>')
-    lc_svg = f'<g transform="translate(0 12) scale(0.9)">{lc_svg}</g>'
-    content = rect(0, 0, 1200, height, BG, 0) + lc_svg + gh_svg
-    write(
-        "profile-summary.svg", 1200, height, content,
-        "LeetCode and GitHub contribution calendar",
-        f"{lc_desc} {gh_desc}",
-    )
-    # Two equal image rows keep the contact grid aligned without HTML tables.
-    lang_svg, lang_desc = languages_section(snapshot, -49, row_gap=57)
-    for name, offset in (("top", 0), ("bottom", -114)):
-        content = rect(0, 0, 600, 114, BG, 0)
-        content += f'<g transform="translate(0 {offset})">{lang_svg}</g>'
-        write(f"profile-languages-{name}.svg", 600, 114, content,
-              f"Top 8 languages — {name} rows", lang_desc)
-
-
-def activity_tiles(snapshot):
-    """Render four stacked 30-day GitHub activity rows aligned with the languages card."""
+def activity_section(snapshot):
+    """Render four clean 30-day GitHub activity rows for the upper-left summary."""
     stats = snapshot["activity"]
     commit_repos = stats["commit_repositories"]
     pr_repos = stats["pull_request_repositories"]
     rows = (
-        ("Commits", f'last 30 days · {commit_repos} {"repo" if commit_repos == 1 else "repos"}',
+        ("Commits", f'{commit_repos} {"repo" if commit_repos == 1 else "repos"}',
          stats["commits"], GREEN, "commit"),
-        ("Pull Requests", f'last 30 days · {pr_repos} {"repo" if pr_repos == 1 else "repos"}',
+        ("Pull Requests", f'{pr_repos} {"repo" if pr_repos == 1 else "repos"}',
          stats["pull_requests"], "#58a6ff", "pr"),
-        ("PR Reviews", "last 30 days", stats["reviews"], "#bc8cff", "review"),
-        ("Issues", "last 30 days", stats["issues"], "#ff7b72", "issue"),
+        ("PR Reviews", "", stats["reviews"], "#bc8cff", "review"),
+        ("Issues", "", stats["issues"], "#ff7b72", "issue"),
     )
-    total = max(1, sum(item[2] for item in rows))
-    bar_w = 560
-    parts = []
-    for index, (label, subtitle, value, color, icon_name) in enumerate(rows):
-        y = 28 + index * 57
+    width = 420
+    parts = [
+        text(0, 48, "GitHub Activity", 22, FG, 650),
+        text(width, 48, "Last 30 days", 13, MUTED, 500, 'text-anchor="end"'),
+    ]
+    for index, (label, detail, value, color, icon_name) in enumerate(rows):
+        y = 88 + index * 40
         parts.append(icon(icon_name, color, 0, y - 13, scale=0.5, stroke_width=3))
+        detail_span = f'<tspan fill="{MUTED}" font-size="12" font-weight="500"> · {escape(detail)}</tspan>' if detail else ""
         parts.append(
-            f'<text x="24" y="{y}" fill="{FG}" font-size="14" font-weight="600">'
-            f'{escape(label)}<tspan fill="{MUTED}" font-size="12" font-weight="500"> · {escape(subtitle)}</tspan></text>'
+            f'<text x="26" y="{y}" fill="{FG}" font-size="15" font-weight="500">'
+            f'{escape(label)}{detail_span}</text>'
         )
-        parts.append(text(bar_w, y, f"{value:,}", 17, color, 650, 'text-anchor="end"'))
-        parts.append(rect(0, y + 15, bar_w, 6, "#30363d", 3))
-        if value:
-            fill_w = max(6, round(bar_w * value / total, 3))
-            parts.append(rect(0, y + 15, fill_w, 6, color, 3))
-    activity_svg = "".join(parts)
-    summary = "; ".join(f"{label} ({subtitle}): {value:,}" for label, subtitle, value, _, _ in rows)
-    for row_name, offset in (("top", 0), ("bottom", -114)):
-        content = rect(0, 0, 600, 114, BG, 0)
-        content += f'<g transform="translate(0 {offset})">{activity_svg}</g>'
-        write(
-            f"profile-activity-{row_name}.svg", 600, 114, content,
-            f"GitHub 30-day activity — {row_name} rows", summary,
-        )
+        parts.append(text(width, y, f"{value:,}", 18, color, 650, 'text-anchor="end"'))
+        if index < len(rows) - 1:
+            parts.append(rect(0, y + 14, width, 1, "#21262d", 0))
+    summary = ", ".join(f"{label}: {value:,}" for label, _, value, _, _ in rows)
+    desc = f"GitHub activity (last 30 days): {summary}."
+    return "".join(parts), desc
+
+
+def stats(snapshot):
+    """Place 30-day GitHub activity beside the calendar, and LeetCode beside top languages."""
+    height = 250
+    gh_svg, gh_desc = github_section(snapshot, 0)
+    act_svg, act_desc = activity_section(snapshot)
+    # Give the calendar more room while keeping its right edge aligned.
+    calendar_scale = 1.12
+    gh_svg = (f'<g transform="translate({1200 * (1 - calendar_scale):g} 27) '
+              f'scale({calendar_scale})">{gh_svg}</g>')
+    content = rect(0, 0, 1200, height, BG, 0) + act_svg + gh_svg
+    write(
+        "profile-summary.svg", 1200, height, content,
+        "GitHub 30-day activity and public contribution calendar",
+        f"{act_desc} {gh_desc}",
+    )
+    lc_svg, lc_desc = leetcode_section(snapshot, 0)
+    lc_content = rect(0, 0, 600, 228, BG, 0) + f'<g transform="translate(0 5) scale(0.92)">{lc_svg}</g>'
+    write("profile-leetcode.svg", 600, 228, lc_content, f"LeetCode ({LEETCODE})", lc_desc)
+    lang_svg, lang_desc = languages_section(snapshot, -49, row_gap=57)
+    lang_content = rect(0, 0, 600, 228, BG, 0) + lang_svg
+    write("profile-languages.svg", 600, 228, lang_content, "Top 8 languages", lang_desc)
 
 
 def main():
@@ -524,7 +517,7 @@ def main():
     errors = refresh(snapshot) if args.refresh else []
     if not snapshot:
         parser.error("No saved data; run with --refresh first")
-    hero(); technology(); projects(snapshot); stats(snapshot); activity_tiles(snapshot)
+    hero(); technology(); projects(snapshot); stats(snapshot)
     print("Built profile assets from saved, timestamped data.")
     if errors:
         print("Retained previous data for: " + ", ".join(errors))
