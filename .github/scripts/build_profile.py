@@ -222,14 +222,15 @@ def write(name, width, height, content, title, description=""):
     (ASSETS / name).write_text(svg(width, height, content, title, description))
 
 
-def icon(name, color, x, y):
+def icon(name, color, x, y, scale=1, stroke_width=2):
     paths = {
         "commit": '<circle cx="16" cy="16" r="5"/><path d="M4 16h7M21 16h7"/>',
         "pr": '<circle cx="9" cy="8" r="3"/><circle cx="9" cy="24" r="3"/><circle cx="23" cy="24" r="3"/><path d="M9 11v10M15 8h5a3 3 0 0 1 3 3v10M18 5l-3 3 3 3"/>',
         "review": '<path d="M5 7h22a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-5 4v-4H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="m11 15 3 3 7-7"/>',
         "issue": '<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="1.5"/>',
     }
-    return f'<g transform="translate({x} {y})" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</g>'
+    scale_attr = f" scale({scale:g})" if scale != 1 else ""
+    return f'<g transform="translate({x} {y}){scale_attr}" fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</g>'
 
 
 def hero():
@@ -477,40 +478,41 @@ def stats(snapshot):
 
 
 def activity_tiles(snapshot):
-    """Render the 2x2 30-day GitHub activity summary beside the languages card."""
+    """Render four stacked 30-day GitHub activity rows aligned with the languages card."""
     stats = snapshot["activity"]
     commit_repos = stats["commit_repositories"]
     pr_repos = stats["pull_request_repositories"]
-    tiles = (
-        ("top", (
-            {"title": f'{stats["commits"]:,}', "category": "COMMITS · LAST 30 DAYS",
-             "subtitle": f'Across {commit_repos} {"repository" if commit_repos == 1 else "repositories"}',
-             "color": GREEN, "icon": "commit"},
-            {"title": f'{stats["pull_requests"]:,}', "category": "PULL REQUESTS · LAST 30 DAYS",
-             "subtitle": f'Across {pr_repos} {"repository" if pr_repos == 1 else "repositories"}',
-             "color": "#58a6ff", "icon": "pr"},
-        )),
-        ("bottom", (
-            {"title": f'{stats["reviews"]:,}', "category": "PR REVIEWS · LAST 30 DAYS",
-             "subtitle": "Code reviews submitted", "color": "#bc8cff", "icon": "review"},
-            {"title": f'{stats["issues"]:,}', "category": "ISSUES · LAST 30 DAYS",
-             "subtitle": "Issues opened", "color": "#ff7b72", "icon": "issue"},
-        )),
+    rows = (
+        ("Commits", f'last 30 days · {commit_repos} {"repo" if commit_repos == 1 else "repos"}',
+         stats["commits"], GREEN, "commit"),
+        ("Pull Requests", f'last 30 days · {pr_repos} {"repo" if pr_repos == 1 else "repos"}',
+         stats["pull_requests"], "#58a6ff", "pr"),
+        ("PR Reviews", "last 30 days", stats["reviews"], "#bc8cff", "review"),
+        ("Issues", "last 30 days", stats["issues"], "#ff7b72", "issue"),
     )
-    for row_name, row_tiles in tiles:
+    total = max(1, sum(item[2] for item in rows))
+    bar_w = 560
+    parts = []
+    for index, (label, subtitle, value, color, icon_name) in enumerate(rows):
+        y = 28 + index * 57
+        parts.append(icon(icon_name, color, 0, y - 13, scale=0.5, stroke_width=3))
+        parts.append(
+            f'<text x="24" y="{y}" fill="{FG}" font-size="14" font-weight="600">'
+            f'{escape(label)}<tspan fill="{MUTED}" font-size="12" font-weight="500"> · {escape(subtitle)}</tspan></text>'
+        )
+        parts.append(text(bar_w, y, f"{value:,}", 17, color, 650, 'text-anchor="end"'))
+        parts.append(rect(0, y + 15, bar_w, 6, "#30363d", 3))
+        if value:
+            fill_w = max(6, round(bar_w * value / total, 3))
+            parts.append(rect(0, y + 15, fill_w, 6, color, 3))
+    activity_svg = "".join(parts)
+    summary = "; ".join(f"{label} ({subtitle}): {value:,}" for label, subtitle, value, _, _ in rows)
+    for row_name, offset in (("top", 0), ("bottom", -114)):
         content = rect(0, 0, 600, 114, BG, 0)
-        summaries = []
-        for col, item in enumerate(row_tiles):
-            x_offset = col * 300
-            color = item["color"]
-            content += icon(item["icon"], color, x_offset - 4, 20)
-            content += text(x_offset + 37, 45, item["title"], 25, FG, 700)
-            content += text(x_offset, 74, item["category"], 10, color, 600, 'letter-spacing="1.2" class="mono"')
-            content += text(x_offset, 99, item["subtitle"], 14, MUTED, 500)
-            summaries.append(f'{item["category"]}: {item["title"]} ({item["subtitle"]})')
+        content += f'<g transform="translate(0 {offset})">{activity_svg}</g>'
         write(
             f"profile-activity-{row_name}.svg", 600, 114, content,
-            f"GitHub 30-day activity — {row_name} rows", "; ".join(summaries),
+            f"GitHub 30-day activity — {row_name} rows", summary,
         )
 
 
