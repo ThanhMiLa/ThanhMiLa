@@ -2,7 +2,7 @@
   <img src="./assets/profile-header.svg?v=d563c024" width="100%" alt="Vo Ngoc Thanh (ThanhMiLa) — Software Engineer Student at FPT University." /><img
   src="./assets/tech-stack.svg?v=03355709" width="100%" alt="Tech stack: Java, Spring Boot, Golang, TypeScript, PostgreSQL, MongoDB, Redis, RabbitMQ, Kafka, Docker." /><a
   href="https://github.com/ThanhMiLa/codelearning"><img src="./assets/project-codelearning.svg?v=ba7faba2" width="33.33%" alt="CodeLearning — E-learning &amp; Online Judge platform for learning programming and practicing data structures and algorithms (DSA)." /></a><a
-  href="https://github.com/ThanhMiLa/reallive"><img src="./assets/project-reallive.svg?v=23915ceb" width="33.33%" alt="RealLive — RealLive - Live streaming platform built with an event-driven microservices architecture across Web and Android." /></a><a
+  href="https://github.com/ThanhMiLa/reallive"><img src="./assets/project-reallive.svg?v=0db354fe" width="33.33%" alt="RealLive — RealLive - Live streaming platform built on an event-driven microservices architecture." /></a><a
   href="https://github.com/ThanhMiLa/springlens"><img src="./assets/project-springlens.svg?v=87f0645c" width="33.33%" alt="SpringLens — SpringLens - Spring Boot RESTful API Tester for IntelliJ IDEA (IntelliJ Plugin)" /></a><img
   src="./assets/profile-summary.svg?v=15a9ac84" width="100%" alt="LeetCode stats (Thanh_MiLa) and public GitHub contribution calendar." />
 </p>
