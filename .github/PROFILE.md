@@ -1,6 +1,6 @@
 # Profile maintenance
 
-The public profile is rendered from `README.md` and the SVGs in `assets/`. Profile images in `README.md` use repository-relative paths with per-file SHA-256 content hashes (`?v=<hash>`). Local previews read the edited assets, and GitHub resolves them from the branch being viewed. Unchanged cards keep the same URL; updated cards receive a new cache key. GitHub/CDN caches may still take a few minutes to serve a newly pushed branch revision.
+The public profile is rendered from `README.md` and the SVGs in `assets/`. Profile images in `README.md` point directly to `raw.githubusercontent.com` with per-file SHA-256 content hashes (`?v=<hash>`), so GitHub's image proxy (`camo.githubusercontent.com`) and browsers receive a distinct URL whenever an SVG changes. Unchanged cards keep the same URL; updated cards receive a new cache key. GitHub/CDN caches may still take up to a few minutes if `raw.githubusercontent.com` was fetched right before a push.
 
 ```sh
 # Rebuild visuals from the last successful data snapshot (no network).

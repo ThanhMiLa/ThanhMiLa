@@ -45,7 +45,7 @@ class AssetTests(unittest.TestCase):
                 body = (ROOT / card).read_bytes()
                 ET.fromstring(body)
                 digest = hashlib.sha256(body).hexdigest()[:8]
-                self.assertEqual(sources.count(f"./{card}?v={digest}"), 1)
+                self.assertEqual(sources.count(f"{cache.RAW_BASE}/{card}?v={digest}"), 1)
 
     def test_all_source_logos_are_used_and_credits_are_retained(self):
         used = {f"{name}.svg" for _, name, _ in profile.TECH}
