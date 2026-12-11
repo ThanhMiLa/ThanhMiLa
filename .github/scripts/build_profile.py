@@ -39,7 +39,7 @@ PROJECTS = [
     {"repo": "codelearning", "title": "CodeLearning", "color": FPT_BLUE, "logo": "LOGO_SINGLE.png", "logo_size": 38,
      "category": "E - LEARNING"},
     {"repo": "reallive", "title": "RealLive", "color": FPT_ORANGE, "logo": "RealLive-favicon.svg", "logo_size": 40,
-     "category": "STREAMING PLATFORM"},
+     "category": "LIVE STREAMING PLATFORM"},
     {"repo": "springlens", "title": "SpringLens", "color": FPT_GREEN, "logo": "Logo_SpringLens.svg", "logo_size": 34,
      "category": "DEVELOPER TOOLS"},
 ]
