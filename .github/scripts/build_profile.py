@@ -48,14 +48,12 @@ PROJECTS = [
 ]
 TECH = [
     ("Java", "java", "#d66a36"), ("Spring Boot", "spring", "#6db33f"),
-    ("TypeScript", "typescript", "#3178c6"), ("React", "react", "#149eca"),
-    ("Kotlin", "kotlin", "#9b62ee"), ("Jetpack Compose", "jetpackcompose", "#1d5f7a"),
+    ("Go", "go", "#007d9c"), ("TypeScript", "typescript", "#3178c6"),
     ("PostgreSQL", "postgresql", "#416d9b"), ("MySQL", "mysql", "#36749b"),
     ("MongoDB", "mongodb", "#00684a"), ("Redis", "redis", "#c94040"),
     ("RabbitMQ", "rabbitmq", "#ed780e"), ("Kafka", "kafka", "#8b949e"),
     ("Git", "git", "#e75c3c"), ("GitHub", "github", "#484f58"),
-    ("Docker", "docker", "#248aca"), ("VPS", "vps", "#5856d6"),
-    ("Vercel", "vercel", "#2b3137"), ("Cloudflare", "cloudflare", "#334155"),
+    ("Docker", "docker", "#248aca"),
 ]
 CONTACTS = [
     {"slug": "email", "title": "Email", "category": "EMAIL ADDRESS",
