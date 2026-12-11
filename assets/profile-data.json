@@ -1,7 +1,7 @@
 {
   "projects": {
     "codelearning": {
-      "description": "Online Judge platform for learning programming and practicing data structures and algorithms (DSA).",
+      "description": "Online Judge platform for learning and practicing data structures and algorithms (DSA).",
       "stargazers_count": 4,
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/codelearning"
@@ -18,7 +18,7 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-11T17:16:10+00:00"
+    "updated_at": "2026-12-11T17:20:10+00:00"
   },
   "github": {
     "days": [
@@ -1873,7 +1873,7 @@
         "count": 9
       }
     ],
-    "updated_at": "2026-12-11T17:16:10+00:00"
+    "updated_at": "2026-12-11T17:20:10+00:00"
   },
   "leetcode": {
     "ranking": 2202641,
@@ -1889,7 +1889,7 @@
       "Medium": 2160,
       "Hard": 999
     },
-    "updated_at": "2026-12-11T17:16:10+00:00"
+    "updated_at": "2026-12-11T17:20:10+00:00"
   },
   "languages": {
     "bytes": {
@@ -1999,6 +1999,6 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-11T17:16:10+00:00"
+    "updated_at": "2026-12-11T17:20:10+00:00"
   }
 }
