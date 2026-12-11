@@ -316,7 +316,6 @@ def projects(snapshot):
         else:
             inner.append(icon(project["icon"], color, 2, 23))
         inner.append(text(48, 47, project["title"], 23, FG, 650))
-        inner.append('<path d="M356 29h12v12m-1-11-15 15m11 1v6h-17V35h6" fill="none" stroke="#919ba8" stroke-width="1.7"/>')
         inner.append(text(0, 81, project["category"], 13, color, 600, 'letter-spacing="1.2" class="mono"'))
         for i, line in enumerate(lines[project["repo"]]):
             inner.append(text(0, 110 + i * 22, line, 16, "#b7c0cc"))
