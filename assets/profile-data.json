@@ -1,7 +1,7 @@
 {
   "projects": {
     "codelearning": {
-      "description": "E-learning & Online Judge platform for learning programming and practicing data structures and algorithms (DSA).",
+      "description": "Online Judge platform for learning programming and practicing data structures and algorithms (DSA).",
       "stargazers_count": 4,
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/codelearning"
