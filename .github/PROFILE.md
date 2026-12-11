@@ -15,7 +15,7 @@ python3 .github/scripts/build_profile.py --refresh
 python3 .github/scripts/bust_cache.py
 ```
 
-Edit `PROJECTS` in `build_profile.py` to change the three featured repositories, titles, and tags. Project descriptions are copied verbatim from each repository's GitHub Description and refreshed automatically with the statistics; line wrapping only changes their layout. Card heights adapt to fit the full descriptions. If the repository names change, also update their links in `README.md`, cache paths in `bust_cache.py`, and the workflow's staged asset paths. Edit `TECH` to change badge labels, colors, or local Devicon logos.
+Edit `PROJECTS` in `build_profile.py` to change the three featured repositories and titles. Project descriptions are copied verbatim from each repository's GitHub Description and refreshed automatically with the statistics; line wrapping only changes their layout. Card heights adapt to fit the full descriptions. If the repository names change, also update their links in `README.md`, cache paths in `bust_cache.py`, and the workflow's staged asset paths. Edit `TECH` to change badge labels, colors, or local Devicon logos.
 
 The **Refresh profile** workflow runs every three hours, supports manual runs on `main`, and runs when profile scripts, tests, workflows, assets, or `README.md` change on `main`. Pull requests targeting `main` run offline validation only, without secrets or write permissions. Validation checks SVG parsing, README cache keys, unused/missing source logos and generated assets, reproducible builds, top-eight rendering, repository selection, and failed-source fallback.
 

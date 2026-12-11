@@ -37,14 +37,11 @@ FG, MUTED, GREEN = "#f0f6fc", "#919ba8", "#3fb950"
 FPT_BLUE, FPT_GREEN, FPT_ORANGE = "#0066b3", "#0db14b", "#f37021"
 PROJECTS = [
     {"repo": "codelearning", "title": "CodeLearning", "color": FPT_BLUE, "logo": "LOGO_SINGLE.png", "logo_size": 38,
-     "category": "E - LEARNING",
-     "tags": ["Spring Boot", "React", "Judge0"]},
+     "category": "E - LEARNING"},
     {"repo": "reallive", "title": "RealLive", "color": FPT_ORANGE, "logo": "RealLive-favicon.svg", "logo_size": 40,
-     "category": "STREAMING PLATFORM",
-     "tags": ["Spring Boot", "MediaMTX", "Kafka"]},
+     "category": "STREAMING PLATFORM"},
     {"repo": "springlens", "title": "SpringLens", "color": FPT_GREEN, "logo": "Logo_SpringLens.svg", "logo_size": 34,
-     "category": "DEVELOPER TOOLS",
-     "tags": ["Java", "IntelliJ SDK", "REST API"]},
+     "category": "DEVELOPER TOOLS"},
 ]
 TECH = [
     ("Java", "java", "#d66a36"), ("Spring Boot", "spring", "#6db33f"),
@@ -292,8 +289,8 @@ def projects(snapshot):
     descriptions = {p["repo"]: snapshot["projects"][p["repo"]]["description"] or "" for p in PROJECTS}
     lines = {repo: textwrap.wrap(description, width=41, break_long_words=False, break_on_hyphens=False)
              for repo, description in descriptions.items()}
-    tags_y = max(180, 110 + (max(len(value) for value in lines.values()) - 1) * 22 + 26)
-    card_height = tags_y + 70
+    footer_y = max(188, 110 + (max(len(value) for value in lines.values()) - 1) * 22 + 34)
+    card_height = footer_y + 18
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text()
     slots = ((400, 0), (400, 16), (400, 32))
@@ -326,14 +323,8 @@ def projects(snapshot):
         inner.append(text(0, 81, project["category"], 13, color, 600, 'letter-spacing="1.2" class="mono"'))
         for i, line in enumerate(lines[project["repo"]]):
             inner.append(text(0, 110 + i * 22, line, 16, "#b7c0cc"))
-        x = 0
-        for tag in project["tags"]:
-            w = len(tag) * 7 + 20
-            inner.append(rect(x, tags_y, w, 27, "#212b36", 6))
-            inner.append(text(x + 10, tags_y + 18, tag, 12, color, 600))
-            x += w + 7
-        inner.append(text(0, tags_y + 55, f'☆  {data["stargazers_count"]}    ⑂  {data["forks_count"]}', 15, MUTED))
-        inner.append(text(368, tags_y + 55, "Explore repository →", 12, color, 500, 'text-anchor="end"'))
+        inner.append(text(0, footer_y, f'☆  {data["stargazers_count"]}    ⑂  {data["forks_count"]}', 15, MUTED))
+        inner.append(text(368, footer_y, "Explore repository →", 12, color, 500, 'text-anchor="end"'))
         body = "".join(inner)
         if offset_x:
             body = f'<g transform="translate({offset_x} 0)">{body}</g>'
