@@ -497,7 +497,7 @@ def stats(snapshot):
               f'scale({calendar_scale})">{gh_svg}</g>')
     content = rect(0, 0, 1200, height, BG, 0) + act_svg + gh_svg
     write(
-        "profile-summary.svg", 1200, height, content,
+        "profile-github.svg", 1200, height, content,
         "GitHub 30-day activity and public contribution calendar",
         f"{act_desc} {gh_desc}",
     )

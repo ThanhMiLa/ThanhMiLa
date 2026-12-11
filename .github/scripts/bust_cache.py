@@ -13,7 +13,7 @@ CARDS = [
     "assets/project-codelearning.svg",
     "assets/project-reallive.svg",
     "assets/project-springlens.svg",
-    "assets/profile-summary.svg",
+    "assets/profile-github.svg",
     "assets/profile-leetcode.svg",
     "assets/profile-languages.svg",
 ]
