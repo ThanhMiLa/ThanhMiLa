@@ -50,20 +50,7 @@ TECH = [
     ("Redis", "redis", "#c94040"), ("RabbitMQ", "rabbitmq", "#ed780e"),
     ("Kafka", "kafka", "#8b949e"), ("Docker", "docker", "#248aca"),
 ]
-CONTACTS = [
-    {"slug": "email", "title": "Email", "category": "EMAIL ADDRESS",
-     "value": "vntvlogs@gmail.com", "color": "#ff7b72", "icon": "email",
-     "href": "mailto:vntvlogs@gmail.com"},
-    {"slug": "linkedin", "title": "LinkedIn", "category": "PROFESSIONAL NETWORK",
-     "value": "Võ Ngọc Thanh", "color": "#58a6ff", "icon": "linkedin",
-     "href": "https://www.linkedin.com/in/v%C3%B5-ng%E1%BB%8Dc-thanh-761067324/"},
-    {"slug": "facebook", "title": "Facebook", "category": "SOCIAL PROFILE",
-     "value": "fb.com/thanhh.mila", "color": "#79c0ff", "icon": "facebook",
-     "href": "https://www.facebook.com/thanhh.mila"},
-    {"slug": "phone", "title": "Phone", "category": "MOBILE / ZALO",
-     "value": "0763769325", "color": "#3fb950", "icon": "phone",
-     "href": "tel:0763769325"},
-]
+# 30-day GitHub activity metrics are fetched via GraphQL contributionsCollection.
 
 
 def fetch(url, payload=None):
@@ -177,10 +164,36 @@ def refresh(snapshot):
                 "solved": {item["difficulty"]: item["count"] for item in user["submitStatsGlobal"]["acSubmissionNum"]},
                 "questions": {item["difficulty"]: item["count"] for item in data["allQuestionsCount"]}}
 
+    def activity():
+        to_dt = datetime.now(timezone.utc).replace(microsecond=0)
+        from_dt = to_dt - timedelta(days=30)
+        query = """query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){totalCommitContributions totalPullRequestContributions totalPullRequestReviewContributions totalIssueContributions totalRepositoriesWithContributedCommits totalRepositoriesWithContributedPullRequests}}}"""
+        response = json.loads(fetch("https://api.github.com/graphql", {
+            "query": query,
+            "variables": {"login": USER, "from": from_dt.isoformat(), "to": to_dt.isoformat()},
+        }))
+        if response.get("errors"):
+            raise ValueError(response["errors"][0].get("message", "GitHub GraphQL error"))
+        user = (response.get("data") or {}).get("user")
+        if not user:
+            raise ValueError("GitHub user was not found")
+        collection = user["contributionsCollection"]
+        return {
+            "from": from_dt.isoformat(),
+            "to": to_dt.isoformat(),
+            "commits": collection["totalCommitContributions"],
+            "pull_requests": collection["totalPullRequestContributions"],
+            "reviews": collection["totalPullRequestReviewContributions"],
+            "issues": collection["totalIssueContributions"],
+            "commit_repositories": collection["totalRepositoriesWithContributedCommits"],
+            "pull_request_repositories": collection["totalRepositoriesWithContributedPullRequests"],
+        }
+
     for name, loader in (("projects", repositories), ("github", github), ("leetcode", leetcode),
-                         ("languages", lambda: fetch_language_stats(public_repositories()))):
+                         ("languages", lambda: fetch_language_stats(public_repositories())),
+                         ("activity", activity)):
         save_section(name, loader)
-    if any(name not in snapshot for name in ("projects", "github", "leetcode", "languages")):
+    if any(name not in snapshot for name in ("projects", "github", "leetcode", "languages", "activity")):
         raise RuntimeError("Missing initial data; rerun --refresh when the services are available")
     CACHE.write_text(json.dumps(snapshot, indent=2) + "\n")
     return errors
@@ -211,11 +224,10 @@ def write(name, width, height, content, title, description=""):
 
 def icon(name, color, x, y):
     paths = {
-        "live": '<rect x="7" y="9" width="18" height="14" rx="4"/><path d="m14 12 7 4-7 4zM3 7a15 15 0 0 0 0 18M29 7a15 15 0 0 1 0 18"/>',
-        "email": '<rect x="4" y="7" width="24" height="18" rx="3"/><path d="m5 9 11 8 11-8"/>',
-        "linkedin": '<rect x="5" y="5" width="22" height="22" rx="4"/><path d="M11 14v7M11 10.5v.1M16 21v-4.2a2.8 2.8 0 0 1 5.6 0V21M16 14v7"/>',
-        "facebook": '<rect x="5" y="5" width="22" height="22" rx="4"/><path d="M18 27V15h3.5M14.5 18.5H21M18 15v-2.2a2.3 2.3 0 0 1 2.3-2.3H22"/>',
-        "phone": '<path d="M24.5 21.3v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 4.6 8.6a2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L10.6 14.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+        "commit": '<circle cx="16" cy="16" r="5"/><path d="M4 16h7M21 16h7"/>',
+        "pr": '<circle cx="9" cy="8" r="3"/><circle cx="9" cy="24" r="3"/><circle cx="23" cy="24" r="3"/><path d="M9 11v10M15 8h5a3 3 0 0 1 3 3v10M18 5l-3 3 3 3"/>',
+        "review": '<path d="M5 7h22a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H13l-5 4v-4H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="m11 15 3 3 7-7"/>',
+        "issue": '<circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="1.5"/>',
     }
     return f'<g transform="translate({x} {y})" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</g>'
 
@@ -464,18 +476,42 @@ def stats(snapshot):
               f"Top 8 languages — {name} rows", lang_desc)
 
 
-def contacts():
-    """Render the four clickable borderless contact SVG tiles."""
-    for item in CONTACTS:
-        x_offset = 0
-        color = item["color"]
-        content = rect(0, 0, 300, 114, BG, 0)
-        content += icon(item["icon"], color, x_offset - 4, 20)
-        content += text(x_offset + 37, 44, item["title"], 21, FG, 650)
-        content += text(x_offset, 74, item["category"], 10, color, 600, 'letter-spacing="1.2" class="mono"')
-        content += text(x_offset, 99, item["value"], 15, "#c9d1d9", 500)
-        title = f'{item["title"]} — {item["value"]}'
-        write(f'contact-{item["slug"]}.svg', 300, 114, content, title)
+def activity_tiles(snapshot):
+    """Render the 2x2 30-day GitHub activity summary beside the languages card."""
+    stats = snapshot["activity"]
+    commit_repos = stats["commit_repositories"]
+    pr_repos = stats["pull_request_repositories"]
+    tiles = (
+        ("top", (
+            {"title": f'{stats["commits"]:,}', "category": "COMMITS · LAST 30 DAYS",
+             "subtitle": f'Across {commit_repos} {"repository" if commit_repos == 1 else "repositories"}',
+             "color": GREEN, "icon": "commit"},
+            {"title": f'{stats["pull_requests"]:,}', "category": "PULL REQUESTS · LAST 30 DAYS",
+             "subtitle": f'Across {pr_repos} {"repository" if pr_repos == 1 else "repositories"}',
+             "color": "#58a6ff", "icon": "pr"},
+        )),
+        ("bottom", (
+            {"title": f'{stats["reviews"]:,}', "category": "PR REVIEWS · LAST 30 DAYS",
+             "subtitle": "Code reviews submitted", "color": "#bc8cff", "icon": "review"},
+            {"title": f'{stats["issues"]:,}', "category": "ISSUES · LAST 30 DAYS",
+             "subtitle": "Issues opened", "color": "#ff7b72", "icon": "issue"},
+        )),
+    )
+    for row_name, row_tiles in tiles:
+        content = rect(0, 0, 600, 114, BG, 0)
+        summaries = []
+        for col, item in enumerate(row_tiles):
+            x_offset = col * 300
+            color = item["color"]
+            content += icon(item["icon"], color, x_offset - 4, 20)
+            content += text(x_offset + 37, 45, item["title"], 25, FG, 700)
+            content += text(x_offset, 74, item["category"], 10, color, 600, 'letter-spacing="1.2" class="mono"')
+            content += text(x_offset, 99, item["subtitle"], 14, MUTED, 500)
+            summaries.append(f'{item["category"]}: {item["title"]} ({item["subtitle"]})')
+        write(
+            f"profile-activity-{row_name}.svg", 600, 114, content,
+            f"GitHub 30-day activity — {row_name} rows", "; ".join(summaries),
+        )
 
 
 def main():
@@ -486,7 +522,7 @@ def main():
     errors = refresh(snapshot) if args.refresh else []
     if not snapshot:
         parser.error("No saved data; run with --refresh first")
-    hero(); technology(); projects(snapshot); stats(snapshot); contacts()
+    hero(); technology(); projects(snapshot); stats(snapshot); activity_tiles(snapshot)
     print("Built profile assets from saved, timestamped data.")
     if errors:
         print("Retained previous data for: " + ", ".join(errors))

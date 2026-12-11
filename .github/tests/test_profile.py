@@ -202,6 +202,15 @@ class RefreshTests(unittest.TestCase):
             if url.startswith("https://github.com/"):
                 return ('<td id="day" data-date="2026-11-17" data-level="1"></td>'
                         '<tool-tip for="day">3 contributions</tool-tip>')
+            if url == "https://api.github.com/graphql":
+                return json.dumps({"data": {"user": {"contributionsCollection": {
+                    "totalCommitContributions": 12,
+                    "totalPullRequestContributions": 3,
+                    "totalPullRequestReviewContributions": 1,
+                    "totalIssueContributions": 2,
+                    "totalRepositoriesWithContributedCommits": 2,
+                    "totalRepositoriesWithContributedPullRequests": 1,
+                }}}})
             self.assertEqual(url, "https://leetcode.com/graphql")
             return json.dumps(response)
 
@@ -218,6 +227,8 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(self.snapshot["projects"]["codelearning"]["stargazers_count"],
                          repositories[0]["stargazers_count"])
         self.assertEqual(self.snapshot["github"]["days"][0]["count"], 3)
+        self.assertEqual(self.snapshot["activity"]["commits"], 12)
+        self.assertEqual(self.snapshot["activity"]["pull_requests"], 3)
 
     def test_missing_initial_snapshot_is_not_published(self):
         with tempfile.TemporaryDirectory() as directory, \
