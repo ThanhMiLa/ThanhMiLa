@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="206" viewBox="0 0 400 206" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="182" viewBox="0 0 400 182" role="img" aria-labelledby="title desc">
 <title id="title">RealLive — Live streaming platform built on an event-driven microservices architecture.</title><desc id="desc">RealLive — Live streaming platform built on an event-driven microservices architecture.</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>
-<rect x="0" y="0" width="400" height="206" fill="#0d1117"/><g transform="translate(16 0)"><svg width="40" height="40" viewBox="0 0 512 512" role="img" aria-label="RealLive RL favicon" x="0" y="19" preserveAspectRatio="xMidYMid meet">
+<rect x="0" y="0" width="400" height="182" fill="#0d1117"/><g transform="translate(16 0)"><svg width="40" height="40" viewBox="0 0 512 512" role="img" aria-label="RealLive RL favicon" x="0" y="19" preserveAspectRatio="xMidYMid meet">
   <title>RealLive</title>
 
   <g transform="translate(-16 -130) scale(1 1.4)">
     <path fill="#FF2849" d="M349 132H411C420 132 424 137 421 147L376 347H477C487 347 492 355 489 365L476 405C474 413 467 417 457 417H307C295 417 291 411 294 399L337 145C339 137 341 132 349 132Z" />
     <path fill="#F9FAFC" fill-rule="evenodd" d="M113 132H243C319 132 349 173 337 234C327 283 293 310 256 320L310 399C315 407 311 417 301 417H253C245 417 241 414 237 408L185 327H153L138 405C137 413 131 417 124 417H67C58 417 53 411 56 402L99 145C101 137 105 132 113 132ZM168 187L155 264H217C254 264 278 250 283 224C289 198 273 187 237 187H168Z" />
   </g>
-</svg><text x="48" y="47" fill="#f0f6fc" font-size="23" font-weight="650">RealLive</text><text x="0" y="81" fill="#f37021" font-size="13" font-weight="600" letter-spacing="1.2" class="mono">LIVE STREAMING PLATFORM</text><text x="0" y="110" fill="#b7c0cc" font-size="16">Live streaming platform built on an</text><text x="0" y="132" fill="#b7c0cc" font-size="16">event-driven microservices architecture.</text><text x="0" y="188" fill="#919ba8" font-size="15">☆  4    ⑂  0</text><text x="368" y="188" fill="#f37021" font-size="12" font-weight="500" text-anchor="end">Explore repository →</text></g></svg>
+</svg><text x="48" y="47" fill="#f0f6fc" font-size="23" font-weight="650">RealLive</text><text x="0" y="81" fill="#f37021" font-size="13" font-weight="600" letter-spacing="1.2" class="mono">LIVE STREAMING PLATFORM</text><text x="0" y="110" fill="#b7c0cc" font-size="16">Live streaming platform built on an</text><text x="0" y="132" fill="#b7c0cc" font-size="16">event-driven microservices architecture.</text><text x="0" y="164" fill="#919ba8" font-size="15">☆  4    ⑂  0</text><text x="368" y="164" fill="#f37021" font-size="12" font-weight="500" text-anchor="end">Explore repository →</text></g></svg>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="206" viewBox="0 0 400 206" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="182" viewBox="0 0 400 182" role="img" aria-labelledby="title desc">
 <title id="title">SpringLens — Spring Boot RESTful API Tester for IntelliJ IDEA (Plugin)</title><desc id="desc">SpringLens — Spring Boot RESTful API Tester for IntelliJ IDEA (Plugin)</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}</style>
-<rect x="0" y="0" width="400" height="206" fill="#0d1117"/><g transform="translate(32 0)"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" x="3" y="22" preserveAspectRatio="xMidYMid meet">
+<rect x="0" y="0" width="400" height="182" fill="#0d1117"/><g transform="translate(32 0)"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" x="3" y="22" preserveAspectRatio="xMidYMid meet">
   <defs>
 
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -46,4 +46,4 @@
   <circle cx="33" cy="20" r="1.3" fill="#FFFFFF" />
   <circle cx="20" cy="33" r="1.3" fill="#FFFFFF" />
   <circle cx="7" cy="20" r="1.3" fill="#FFFFFF" />
-</svg><text x="48" y="47" fill="#f0f6fc" font-size="23" font-weight="650">SpringLens</text><text x="0" y="81" fill="#0db14b" font-size="13" font-weight="600" letter-spacing="1.2" class="mono">DEVELOPER TOOLS</text><text x="0" y="110" fill="#b7c0cc" font-size="16">Spring Boot RESTful API Tester for</text><text x="0" y="132" fill="#b7c0cc" font-size="16">IntelliJ IDEA (Plugin)</text><text x="0" y="188" fill="#919ba8" font-size="15">☆  2    ⑂  0</text><text x="368" y="188" fill="#0db14b" font-size="12" font-weight="500" text-anchor="end">Explore repository →</text></g></svg>
+</svg><text x="48" y="47" fill="#f0f6fc" font-size="23" font-weight="650">SpringLens</text><text x="0" y="81" fill="#0db14b" font-size="13" font-weight="600" letter-spacing="1.2" class="mono">DEVELOPER TOOLS</text><text x="0" y="110" fill="#b7c0cc" font-size="16">Spring Boot RESTful API Tester for</text><text x="0" y="132" fill="#b7c0cc" font-size="16">IntelliJ IDEA (Plugin)</text><text x="0" y="164" fill="#919ba8" font-size="15">☆  2    ⑂  0</text><text x="368" y="164" fill="#0db14b" font-size="12" font-weight="500" text-anchor="end">Explore repository →</text></g></svg>

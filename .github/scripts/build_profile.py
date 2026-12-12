@@ -300,7 +300,8 @@ def projects(snapshot):
     descriptions = {p["repo"]: snapshot["projects"][p["repo"]]["description"] or "" for p in PROJECTS}
     lines = {repo: textwrap.wrap(description, width=41, break_long_words=False, break_on_hyphens=False)
              for repo, description in descriptions.items()}
-    footer_y = max(188, 110 + (max(len(value) for value in lines.values()) - 1) * 22 + 34)
+    max_lines = max(1, max(len(value) for value in lines.values()))
+    footer_y = 110 + (max_lines - 1) * 22 + 32
     card_height = footer_y + 18
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text()
