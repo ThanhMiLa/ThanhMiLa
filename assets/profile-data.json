@@ -1,19 +1,19 @@
 {
   "projects": {
     "codelearning": {
-      "description": "Online Judge platform for learning and practicing data structures and algorithms (DSA).",
+      "description": "Online Judge platform for practicing data structures and algorithms (DSA).",
       "stargazers_count": 4,
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/codelearning"
     },
     "reallive": {
-      "description": "RealLive - Live streaming platform built on an event-driven microservices architecture.",
+      "description": "Live streaming platform built on an event-driven microservices architecture.",
       "stargazers_count": 4,
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/reallive"
     },
     "springlens": {
-      "description": "SpringLens - Spring Boot RESTful API Tester for IntelliJ IDEA",
+      "description": "Spring Boot RESTful API Tester for IntelliJ IDEA (Plugin)",
       "stargazers_count": 2,
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
