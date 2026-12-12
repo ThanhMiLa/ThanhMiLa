@@ -6,5 +6,5 @@
   href="https://github.com/ThanhMiLa/springlens"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-springlens.svg?v=756e979c" width="33.33%" alt="SpringLens — SpringLens - Spring Boot RESTful API Tester for IntelliJ IDEA" /></a><img
   src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-github.svg?v=5608ad9b" width="100%" alt="GitHub 30-day activity and public contribution calendar." /><img
   src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-leetcode.svg?v=1ce9db9b" width="50%" alt="LeetCode stats (Thanh_MiLa)." /><img
-  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-languages.svg?v=8a916c17" width="50%" alt="Top 8 languages." />
+  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-languages.svg?v=cc2c354d" width="50%" alt="Top 8 languages." />
 </p>

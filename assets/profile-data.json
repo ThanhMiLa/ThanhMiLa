@@ -18,7 +18,7 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-12T08:50:24+00:00"
+    "updated_at": "2026-12-12T08:54:37+00:00"
   },
   "github": {
     "days": [
@@ -1878,7 +1878,7 @@
         "count": 25
       }
     ],
-    "updated_at": "2026-12-12T08:50:24+00:00"
+    "updated_at": "2026-12-12T08:54:37+00:00"
   },
   "leetcode": {
     "ranking": 2202641,
@@ -1894,21 +1894,21 @@
       "Medium": 2160,
       "Hard": 999
     },
-    "updated_at": "2026-12-12T08:50:24+00:00"
+    "updated_at": "2026-12-12T08:54:37+00:00"
   },
   "languages": {
     "bytes": {
-      "TypeScript": 4571107,
+      "TypeScript": 4414934,
       "Java": 7556811,
       "JavaScript": 388482,
       "HTML": 305234,
       "PLpgSQL": 160497,
       "CSS": 101819,
-      "Dockerfile": 5810,
+      "Dockerfile": 5556,
       "Lua": 31898,
       "Python": 388971,
       "Kotlin": 580208,
-      "Go": 13099,
+      "Go": 272789,
       "Makefile": 136,
       "Shell": 7298,
       "Rust": 534785,
@@ -1969,15 +1969,16 @@
       },
       "ThanhMiLa/reallive": {
         "Java": 2564317,
-        "TypeScript": 1014873,
+        "TypeScript": 858700,
         "Python": 355703,
+        "Go": 259690,
         "JavaScript": 122658,
         "HTML": 71095,
         "Lua": 30724,
         "PLpgSQL": 11603,
         "Kotlin": 5309,
         "CSS": 3538,
-        "Dockerfile": 2492,
+        "Dockerfile": 2238,
         "Shell": 1429
       },
       "ThanhMiLa/source-hsf-pe": {
@@ -2010,17 +2011,17 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-12T08:50:24+00:00"
+    "updated_at": "2026-12-12T08:54:37+00:00"
   },
   "activity": {
-    "from": "2026-11-12T08:50:32+00:00",
-    "to": "2026-12-12T08:50:32+00:00",
+    "from": "2026-11-12T08:54:44+00:00",
+    "to": "2026-12-12T08:54:44+00:00",
     "commits": 303,
     "pull_requests": 2,
     "reviews": 0,
     "issues": 16,
     "commit_repositories": 4,
     "pull_request_repositories": 1,
-    "updated_at": "2026-12-12T08:50:24+00:00"
+    "updated_at": "2026-12-12T08:54:37+00:00"
   }
 }
