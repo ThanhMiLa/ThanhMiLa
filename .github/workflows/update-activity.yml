@@ -2,7 +2,8 @@ name: Refresh profile
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    # Poll hourly at an off-peak minute so dropped GitHub cron slots self-heal near ~3h.
+    - cron: '37 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,8 +33,57 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    name: Check refresh interval
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        if: github.event_name == 'schedule'
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          if os.environ.get("EVENT_NAME") != "schedule":
+              should_run = True
+          else:
+              cache = Path("assets/profile-data.json")
+              if not cache.exists():
+                  should_run = True
+              else:
+                  data = json.loads(cache.read_text())
+                  stamps = [
+                      datetime.fromisoformat(v["updated_at"])
+                      for v in data.values()
+                      if isinstance(v, dict) and v.get("updated_at")
+                  ]
+                  if not stamps:
+                      should_run = True
+                  else:
+                      latest = max(stamps)
+                      if latest.tzinfo is None:
+                          latest = latest.replace(tzinfo=timezone.utc)
+                      elapsed_minutes = (datetime.now(timezone.utc) - latest).total_seconds() / 60
+                      should_run = elapsed_minutes >= 165
+                      print(f"Latest snapshot={latest.isoformat()}, elapsed={elapsed_minutes:.1f}m, should_run={should_run}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"should_run={'true' if should_run else 'false'}\n")
+          PY
+
   validate:
     name: Validate profile
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -47,8 +97,8 @@ jobs:
         run: python -m unittest discover -s .github/tests -v
 
   refresh:
-    needs: validate
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [gate, validate]
+    if: needs.gate.outputs.should_run == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

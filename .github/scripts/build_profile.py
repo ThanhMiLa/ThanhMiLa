@@ -29,6 +29,7 @@ ADDITIONAL_LANGUAGE_REPOSITORIES = (
     "ThanhMiLa/HSF302_VoNgocThanh_SE20A11",
     "ThanhMiLa/spring-ai-demo",
     "ThanhMiLa/source-hsf-pe",
+    "ThanhMiLa/e-commerce-go-lang",
     "fptu-se-su26/swp391-su26-ai-audit-project-swp391_se20a11_group-02",
     "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh",
 )
@@ -430,7 +431,8 @@ def languages_section(snapshot, origin_y_offset, row_gap=48):
               "JavaScript": "#f1e05a", "HTML": "#e34c26", "CSS": "#a78bfa",
               "C#": "#178600", "C++": "#f34b7d", "Kotlin": "#a97bff",
               "Shell": "#89e051", "Dart": "#00b4ab", "Swift": "#f05138",
-              "PLpgSQL": "#336790", "Dockerfile": "#384d54", "Lua": "#000080"}
+              "PLpgSQL": "#336790", "Dockerfile": "#384d54", "Lua": "#000080",
+              "Go": "#00add8"}
     origin_x = 0
     parts = []
     for index, (language, byte_count) in enumerate(top_eight):
