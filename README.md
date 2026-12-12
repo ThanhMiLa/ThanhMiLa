@@ -4,7 +4,7 @@
   href="https://github.com/ThanhMiLa/codelearning"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-codelearning.svg?v=34d2850a" width="33.33%" alt="CodeLearning — Online Judge platform for practicing data structures and algorithms (DSA)." /></a><a
   href="https://github.com/ThanhMiLa/reallive"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-reallive.svg?v=c4243d08" width="33.33%" alt="RealLive — Live streaming platform built on an event-driven microservices architecture." /></a><a
   href="https://github.com/ThanhMiLa/springlens"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-springlens.svg?v=7b2525e5" width="33.33%" alt="SpringLens — Spring Boot RESTful API Tester for IntelliJ IDEA (Plugin)" /></a><img
-  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-github.svg?v=5608ad9b" width="100%" alt="GitHub 30-day activity and public contribution calendar." /><img
+  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-github.svg?v=1310c5c1" width="100%" alt="GitHub 30-day activity and public contribution calendar." /><img
   src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-leetcode.svg?v=1ce9db9b" width="50%" alt="LeetCode stats (Thanh_MiLa)." /><img
   src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-languages.svg?v=cc2c354d" width="50%" alt="Top 8 languages." />
 </p>
