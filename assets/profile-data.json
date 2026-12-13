@@ -18,45 +18,10 @@
       "forks_count": 0,
       "html_url": "https://github.com/ThanhMiLa/springlens"
     },
-    "updated_at": "2026-12-12T13:43:50+00:00"
+    "updated_at": "2026-12-13T01:28:53+00:00"
   },
   "github": {
     "days": [
-      {
-        "date": "2025-12-07",
-        "level": 1,
-        "count": 6
-      },
-      {
-        "date": "2025-12-08",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-09",
-        "level": 1,
-        "count": 3
-      },
-      {
-        "date": "2025-12-10",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-11",
-        "level": 1,
-        "count": 1
-      },
-      {
-        "date": "2025-12-12",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-13",
-        "level": 0,
-        "count": 0
-      },
       {
         "date": "2025-12-14",
         "level": 0,
@@ -1874,11 +1839,16 @@
       },
       {
         "date": "2026-12-12",
-        "level": 3,
-        "count": 28
+        "level": 4,
+        "count": 38
+      },
+      {
+        "date": "2026-12-13",
+        "level": 0,
+        "count": 0
       }
     ],
-    "updated_at": "2026-12-12T13:43:50+00:00"
+    "updated_at": "2026-12-13T01:28:53+00:00"
   },
   "leetcode": {
     "ranking": 2203421,
@@ -1894,21 +1864,21 @@
       "Medium": 2160,
       "Hard": 999
     },
-    "updated_at": "2026-12-12T13:43:50+00:00"
+    "updated_at": "2026-12-13T01:28:53+00:00"
   },
   "languages": {
     "bytes": {
       "TypeScript": 4414934,
-      "Java": 7556811,
+      "Java": 7556173,
       "JavaScript": 388482,
       "HTML": 305234,
       "PLpgSQL": 160497,
       "CSS": 101819,
-      "Dockerfile": 5556,
+      "Dockerfile": 5845,
       "Lua": 31898,
-      "Python": 388971,
+      "Python": 362936,
       "Kotlin": 580208,
-      "Go": 272789,
+      "Go": 335974,
       "Makefile": 136,
       "Shell": 7298,
       "Rust": 534785,
@@ -1968,17 +1938,17 @@
         "Java": 172675
       },
       "ThanhMiLa/reallive": {
-        "Java": 2564317,
+        "Java": 2563679,
         "TypeScript": 858700,
-        "Python": 355703,
-        "Go": 259690,
+        "Python": 329668,
+        "Go": 322875,
         "JavaScript": 122658,
         "HTML": 71095,
         "Lua": 30724,
         "PLpgSQL": 11603,
         "Kotlin": 5309,
         "CSS": 3538,
-        "Dockerfile": 2238,
+        "Dockerfile": 2527,
         "Shell": 1429
       },
       "ThanhMiLa/source-hsf-pe": {
@@ -2011,17 +1981,17 @@
     "included_forks": [
       "fudn-traltb-su26/course-project-hsf302_se20a11_quang_tan_thanh"
     ],
-    "updated_at": "2026-12-12T13:43:50+00:00"
+    "updated_at": "2026-12-13T01:28:53+00:00"
   },
   "activity": {
-    "from": "2026-11-12T13:43:56+00:00",
-    "to": "2026-12-12T13:43:56+00:00",
-    "commits": 305,
+    "from": "2026-11-13T01:29:00+00:00",
+    "to": "2026-12-13T01:29:00+00:00",
+    "commits": 306,
     "pull_requests": 2,
     "reviews": 0,
     "issues": 17,
     "commit_repositories": 4,
     "pull_request_repositories": 1,
-    "updated_at": "2026-12-12T13:43:50+00:00"
+    "updated_at": "2026-12-13T01:28:53+00:00"
   }
 }
