@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ import tempfile
 import textwrap
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -283,6 +285,39 @@ class RefreshTests(unittest.TestCase):
                              "assets/profile-data.json")
             remote_sha = git("ls-remote", "origin", "refs/heads/main").split()[0]
             self.assertEqual(remote_sha, git("rev-parse", "HEAD"))
+
+    def test_workflow_gate_runs_dispatch_and_throttles_schedule(self):
+        workflow = (ROOT / ".github/workflows/update-activity.yml").read_text()
+        gate_step = re.search(
+            r"      - id: check\n        env:\n          EVENT_NAME: \$\{\{ github\.event_name \}\}\n        run: \|\n((?:          .*\n| *\n)+?)(?=\n  validate:)",
+            workflow,
+        )
+        self.assertIsNotNone(gate_step)
+        script = textwrap.dedent(gate_step[1])
+        now = datetime.now(timezone.utc)
+        cases = (
+            ("workflow_dispatch", 1, "should_run=true"),
+            ("push", 1, "should_run=true"),
+            ("schedule", 60, "should_run=false"),
+            ("schedule", 240, "should_run=true"),
+        )
+        for event_name, age_minutes, expected in cases:
+            with self.subTest(event=event_name, age_minutes=age_minutes), \
+                    tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                snapshot = root / "assets/profile-data.json"
+                snapshot.parent.mkdir(parents=True, exist_ok=True)
+                stamp = (now - timedelta(minutes=age_minutes)).isoformat(timespec="seconds")
+                snapshot.write_text(json.dumps({"activity": {"updated_at": stamp}}))
+                output_file = root / "github_output.txt"
+                output_file.write_text("")
+                env = dict(os.environ, EVENT_NAME=event_name, GITHUB_OUTPUT=str(output_file))
+                result = subprocess.run(
+                    ["bash", "-e", "-c", script],
+                    cwd=root, env=env, capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(output_file.read_text().strip(), expected)
 
 
 if __name__ == "__main__":
