@@ -2,8 +2,8 @@ name: Refresh profile
 
 on:
   schedule:
-    # Poll hourly at an off-peak minute so dropped GitHub cron slots self-heal near ~3h.
-    - cron: '37 * * * *'
+    # Backup fallback if an external workflow_dispatch scheduler misses a window.
+    - cron: '37 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -73,7 +73,7 @@ jobs:
                       if latest.tzinfo is None:
                           latest = latest.replace(tzinfo=timezone.utc)
                       elapsed_minutes = (datetime.now(timezone.utc) - latest).total_seconds() / 60
-                      should_run = elapsed_minutes >= 165
+                      should_run = elapsed_minutes >= 210
                       print(f"Latest snapshot={latest.isoformat()}, elapsed={elapsed_minutes:.1f}m, should_run={should_run}")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
