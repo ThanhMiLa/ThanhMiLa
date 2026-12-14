@@ -981,8 +981,8 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
         idx for idx, item in enumerate(right_spec) if item[0] == "kv" and item[1] == "LinkedIn"
     )
     linkedin_y = info_top + linkedin_idx * info_lh
-    slice_y1 = int(round(linkedin_y - 15.0))  # cleanly between Email descenders and LinkedIn ascenders
-    slice_y2 = int(round(linkedin_y + 9.0))   # cleanly below LinkedIn descenders
+    slice_y1 = int(round(linkedin_y - 15.0))  # 352: cleanly between Email descenders and LinkedIn ascenders
+    slice_y2 = int(round(linkedin_y + 29.0))  # 396: right above "- GitHub Stats" (>= 24px tall on >= 518px screens)
 
     # Build individual positioned avatar rows and right-column rows so each slice only embeds visible elements
     avatar_elems: list[tuple[float, str]] = []
@@ -1136,12 +1136,12 @@ def render_readme_markdown() -> str:
     """Render seamless zero-gap HTML in README.md with clickable LinkedIn slice."""
     return (
         "<p>\n"
-        f'  <img align="left" src="./assets/{SLICE_TOP}" width="100%" alt="thanhmila@ThanhMiLa — Terminal Profile" />'
-        f'<img align="left" src="./assets/{SLICE_LINKEDIN_LEFT}" width="{SPLIT_LEFT_PCT}%" alt="" />'
+        f'  <img align="top" src="./assets/{SLICE_TOP}" width="100%" alt="thanhmila@ThanhMiLa — Terminal Profile" />'
+        f'<img align="top" src="./assets/{SLICE_LINKEDIN_LEFT}" width="{SPLIT_LEFT_PCT}%" alt="" />'
         f'<a href="{LINKEDIN_URL}">'
-        f'<img align="left" src="./assets/{SLICE_LINKEDIN_RIGHT}" width="{SPLIT_RIGHT_PCT}%" alt="LinkedIn — Võ Ngọc Thanh" />'
+        f'<img align="top" src="./assets/{SLICE_LINKEDIN_RIGHT}" width="{SPLIT_RIGHT_PCT}%" alt="LinkedIn — Võ Ngọc Thanh" />'
         "</a>"
-        f'<img align="left" src="./assets/{SLICE_BOTTOM}" width="100%" alt="GitHub Stats (Last 30 Days)" />\n'
+        f'<img align="top" src="./assets/{SLICE_BOTTOM}" width="100%" alt="GitHub Stats (Last 30 Days)" />\n'
         "</p>\n"
     )
 

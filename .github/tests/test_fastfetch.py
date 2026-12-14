@@ -43,7 +43,8 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertIn(f'<a href="{bf.LINKEDIN_URL}">', readme)
         self.assertIn('width="42%"', readme)
         self.assertIn('width="58%"', readme)
-        self.assertIn('align="left"', readme)
+        self.assertIn('align="top"', readme)
+        self.assertNotIn('align="left"', readme)
 
     def test_offline_render_is_deterministic_and_aligned(self) -> None:
         avatar = json.loads((ROOT / "assets" / "avatar-ascii.json").read_text(encoding="utf-8"))
