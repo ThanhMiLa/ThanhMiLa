@@ -1,17 +1,17 @@
 {
   "total_repos": 19,
-  "commits_30d": 320,
+  "commits_30d": 321,
   "prs_30d": 3,
   "issues_30d": 17,
-  "lines_added_30d": 155701,
-  "lines_deleted_30d": 91947,
-  "lines_net_30d": 63754,
+  "lines_added_30d": 157239,
+  "lines_deleted_30d": 93095,
+  "lines_net_30d": 64144,
   "active_repositories_30d": 7,
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-14T16:28:47+00:00",
-  "to": "2026-12-14T16:28:47+00:00",
-  "updated_at": "2026-12-14T16:28:47+00:00",
+  "from": "2026-11-14T16:44:26+00:00",
+  "to": "2026-12-14T16:44:26+00:00",
+  "updated_at": "2026-12-14T16:44:26+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1674,6 +1674,12 @@
       "del": 0,
       "date": "2026-11-25T09:25:58Z",
       "repo": "ThanhMiLa/software-engineering-notes-thanhmila"
+    },
+    "d7b3f3c7acca031c41ab7ac81382c23d55c5b428": {
+      "add": 1538,
+      "del": 1148,
+      "date": "2026-12-14T16:43:38Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
     }
   }
 }
