@@ -1,0 +1,1679 @@
+{
+  "total_repos": 19,
+  "commits_30d": 320,
+  "prs_30d": 3,
+  "issues_30d": 17,
+  "lines_added_30d": 155701,
+  "lines_deleted_30d": 91947,
+  "lines_net_30d": 63754,
+  "active_repositories_30d": 7,
+  "includes_private": true,
+  "window_days": 30,
+  "from": "2026-11-14T16:28:47+00:00",
+  "to": "2026-12-14T16:28:47+00:00",
+  "updated_at": "2026-12-14T16:28:47+00:00",
+  "commit_cache": {
+    "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
+      "add": 28,
+      "del": 589,
+      "date": "2026-12-13T07:40:41Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "7e402a1d0e07a1431871ac1738056978baaf81d8": {
+      "add": 6,
+      "del": 4,
+      "date": "2026-12-13T07:31:37Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "137309b5e5e98d4d688fae7bf7eb9ec81e3be3fa": {
+      "add": 204,
+      "del": 743,
+      "date": "2026-12-13T07:31:33Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "0880777b89b9c71f864467e831c9ebf7d79a7a08": {
+      "add": 89,
+      "del": 88,
+      "date": "2026-12-13T07:06:43Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "30409d2846101d19f6f7804d45415d4de2b34b8b": {
+      "add": 13,
+      "del": 13,
+      "date": "2026-12-13T07:06:43Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "8c04828829b0cf297049fd1fde0fd7678d4f5904": {
+      "add": 725,
+      "del": 17,
+      "date": "2026-12-13T07:06:43Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b776ef6394091030e2b87a19b4fbad472ba19baf": {
+      "add": 4,
+      "del": 4,
+      "date": "2026-12-13T07:06:42Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d676ffdd6f69b703c3432eebbecff16604f603c0": {
+      "add": 0,
+      "del": 2452,
+      "date": "2026-12-13T07:06:32Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e08cf1a18df3462737df2bfab5b772740c5e6a67": {
+      "add": 3442,
+      "del": 0,
+      "date": "2026-12-13T07:06:32Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a1e4a8fd1964596e5bf18780e8907d0e104d6f64": {
+      "add": 2415,
+      "del": 0,
+      "date": "2026-12-13T07:06:32Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "c0f848fef527612b8999659ff123b463ba5e4200": {
+      "add": 1036,
+      "del": 38,
+      "date": "2026-12-13T07:06:32Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "45ce9c60b0602963d329ed32dca3ae8787c54694": {
+      "add": 6,
+      "del": 0,
+      "date": "2026-12-12T15:17:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "9f2fe10acfafb6bad67ca950196902754bc5186d": {
+      "add": 1,
+      "del": 1,
+      "date": "2026-12-12T14:56:23Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "6d71ef3ea8dfd7d766484148081a84081973d471": {
+      "add": 50,
+      "del": 21,
+      "date": "2026-12-12T14:43:50Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "0bc6f6bc84ff410c912b83503d60bd83736ac9ff": {
+      "add": 52,
+      "del": 0,
+      "date": "2026-12-12T14:43:50Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "96091cbe71bcbc497c3f0a321199609181571c19": {
+      "add": 4,
+      "del": 17,
+      "date": "2026-12-12T14:43:50Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "50a5e0af1d667329362e0fa4cf4eea9f3e3d5f30": {
+      "add": 0,
+      "del": 679,
+      "date": "2026-12-12T14:43:44Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e2aec85e7db3b077875400018e44c84802d9d3d6": {
+      "add": 34,
+      "del": 16,
+      "date": "2026-12-12T14:43:44Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "c07e3de4af1975e5deebf15b36c6575ef9dab155": {
+      "add": 1790,
+      "del": 0,
+      "date": "2026-12-12T14:43:43Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "893a6842e18288f48f216e56461482596beba622": {
+      "add": 554,
+      "del": 0,
+      "date": "2026-12-12T14:43:43Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "41de825f024bd79cc061004cdc01a77e2e55dfd7": {
+      "add": 20,
+      "del": 20,
+      "date": "2026-12-12T08:24:46Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "bdce68e033e9f1ef8ee7ed047f262341407d5854": {
+      "add": 2,
+      "del": 18,
+      "date": "2026-12-12T08:24:46Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "db9ecd65fdfa5d66e1ada41f0ee7202b47ac8d07": {
+      "add": 82,
+      "del": 198,
+      "date": "2026-12-12T07:52:21Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "65ce9dd72ffe10f9bd790e6ae3a4207af91ddf87": {
+      "add": 14,
+      "del": 16,
+      "date": "2026-12-12T07:52:21Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "5dbfaa3045d421a4f187c9795e8ad7e69fa4b438": {
+      "add": 29,
+      "del": 37,
+      "date": "2026-12-12T07:52:21Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a50b5af1c8a48c05f692ba87b5ddcf8e4e878a88": {
+      "add": 0,
+      "del": 5221,
+      "date": "2026-12-12T07:52:21Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d6857580939b8738a26174e8c875329e55bdf56d": {
+      "add": 1696,
+      "del": 0,
+      "date": "2026-12-12T07:52:15Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b04bdce9ca471de24a756bd2fc1cba664b85a5cf": {
+      "add": 3233,
+      "del": 0,
+      "date": "2026-12-12T07:52:15Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "ca52011f5718baac6e4714100b34c6d9bba5c9f7": {
+      "add": 2793,
+      "del": 0,
+      "date": "2026-12-12T07:52:15Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b9c206ef6aa70cb22955a443efa5195ca150036d": {
+      "add": 1053,
+      "del": 0,
+      "date": "2026-12-12T07:52:15Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "50f5242fd2465fbb9c2d92fca4de1aca4c458654": {
+      "add": 305,
+      "del": 3,
+      "date": "2026-12-10T04:28:04Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "40750a6707a9df8bca55b3caef72f0ff3539fe2f": {
+      "add": 36,
+      "del": 29,
+      "date": "2026-12-09T17:06:04Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "53bd7d9206c507be4da353559730c4c00bd8387f": {
+      "add": 13,
+      "del": 7,
+      "date": "2026-12-09T17:05:59Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "92b2d455026564a50c445f0f22f04f6bc75d6337": {
+      "add": 1874,
+      "del": 463,
+      "date": "2026-12-09T17:05:54Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "6babe57d01829f4567494bcbc5076d4245376f7b": {
+      "add": 1120,
+      "del": 418,
+      "date": "2026-12-09T17:05:46Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "5dab0cc4acac2dfe810195c618a753a4c8fe0a0c": {
+      "add": 12,
+      "del": 1,
+      "date": "2026-12-09T17:05:38Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d071425ab1148da7c0ecd7d515aa841c6ba8ccb3": {
+      "add": 0,
+      "del": 2,
+      "date": "2026-12-08T14:19:22Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "cb3a29c1a86f3dd0fc168a82539ffced70bdc12a": {
+      "add": 1,
+      "del": 14,
+      "date": "2026-12-08T13:47:35Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "ca78a074a4a99c44b3962fa417063e82498026b8": {
+      "add": 130,
+      "del": 14,
+      "date": "2026-12-08T13:40:50Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a1eb0e9fe0a03466068ed55d49d2e87ed3472cc5": {
+      "add": 97,
+      "del": 76,
+      "date": "2026-12-08T13:40:41Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "23acc1ed7f3ee05a5a44234430d0cd8805e83d88": {
+      "add": 10,
+      "del": 9,
+      "date": "2026-12-08T08:03:35Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d45dfb133a00d555a00778d2975e5bab9d6acfb2": {
+      "add": 2418,
+      "del": 1,
+      "date": "2026-12-08T08:03:14Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "5a6ee965eab47b4b0772a6b69fedb64374c34ed0": {
+      "add": 137,
+      "del": 14,
+      "date": "2026-12-08T08:01:11Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d72ff0c27446d312e65f06a59fe40e75d87216d0": {
+      "add": 55,
+      "del": 39,
+      "date": "2026-12-07T16:23:13Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "08e414514ff91237284c48e5697ef5b3dcb7cdc7": {
+      "add": 15,
+      "del": 5,
+      "date": "2026-12-07T16:23:01Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "f8d265873d6d8cfe2b3a26fa99590a0525ddf7de": {
+      "add": 876,
+      "del": 369,
+      "date": "2026-12-07T16:22:56Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "561622bb830a7995eb9a0e33c5c18b362a850c7f": {
+      "add": 280,
+      "del": 94,
+      "date": "2026-12-07T16:22:48Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a9d5ba8f849013737450fc0ab36d6bcb18873df2": {
+      "add": 10,
+      "del": 0,
+      "date": "2026-12-07T16:22:38Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b367206b436d7c0e92ecfb5633da033f7c2e3cdd": {
+      "add": 39,
+      "del": 49,
+      "date": "2026-12-07T15:04:03Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "23c54ccd8751f055ba537131937fc81138a37ba8": {
+      "add": 910,
+      "del": 2293,
+      "date": "2026-12-07T15:04:03Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a0efa0f87b6c7914d9f2dce0f873770465481329": {
+      "add": 591,
+      "del": 55,
+      "date": "2026-12-07T15:03:55Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "51b1f3573fc2473a0acf14be99fe38aff3fdfbd6": {
+      "add": 0,
+      "del": 490,
+      "date": "2026-12-07T15:03:55Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "953190a2f19cab41efd38138f57d006bcfe263b2": {
+      "add": 1,
+      "del": 1,
+      "date": "2026-12-07T15:03:49Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "2928a089d7ea7e2b29da9e462c74c7fc226fc635": {
+      "add": 86,
+      "del": 0,
+      "date": "2026-12-07T06:41:48Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "f4e260674655c29543b146e52f77b26e57d8f324": {
+      "add": 26,
+      "del": 0,
+      "date": "2026-12-07T06:41:37Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "cd48ec24ab25cb10a314c8c0a6cb9ea5c3a24891": {
+      "add": 3726,
+      "del": 0,
+      "date": "2026-12-07T06:41:26Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "29a19b78cf30bd2eac53cc64a2e6e3c406c1e36e": {
+      "add": 67,
+      "del": 47,
+      "date": "2026-12-03T07:12:03Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b9d615ac859c5787bf730679abfa04855d3bf4ff": {
+      "add": 181,
+      "del": 61,
+      "date": "2026-11-30T04:59:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "add722b678b9c7d1b25264428a67bd4e807f3039": {
+      "add": 24,
+      "del": 2,
+      "date": "2026-11-30T04:59:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "46fb7e1129e2ebd3dec4f06c1d4bd55770059c52": {
+      "add": 57,
+      "del": 29,
+      "date": "2026-11-30T04:59:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "2df98fbe9fc5e616d5da1ffefc7145a437998699": {
+      "add": 514,
+      "del": 40,
+      "date": "2026-11-30T04:59:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e2502881555b75e9dd064c8e0298a67aecdb7a8f": {
+      "add": 1549,
+      "del": 3,
+      "date": "2026-11-30T02:37:59Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "247d1d89b7785bf5315670dd4f1f02d9250e676a": {
+      "add": 77,
+      "del": 0,
+      "date": "2026-11-29T10:45:07Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d0653e63a86d5b393b7b5f9650afb8c0027089ec": {
+      "add": 1069,
+      "del": 788,
+      "date": "2026-11-25T09:49:19Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "7483c074fd91b19ede7e403579483c61158ce3bf": {
+      "add": 30,
+      "del": 5,
+      "date": "2026-11-25T09:49:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "91648c2df7cbcb627f6b75abec79855607e4adc5": {
+      "add": 541,
+      "del": 3,
+      "date": "2026-11-25T08:58:56Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "ffcb06d8780d0762e51dcdde350a38cb498ba25d": {
+      "add": 15,
+      "del": 15,
+      "date": "2026-11-25T08:56:49Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "7eb7b873147c98f9572c2913573abc4b83cb94a6": {
+      "add": 73,
+      "del": 1,
+      "date": "2026-11-25T08:29:05Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "ed16fbb49df990eacdaeb5c2e93c3a31948655b5": {
+      "add": 82,
+      "del": 12,
+      "date": "2026-11-25T08:28:47Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d5e50912b4d6b2d6f9e4a2810ef40e9e62f27a92": {
+      "add": 160,
+      "del": 0,
+      "date": "2026-11-25T08:21:53Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "9529c0a887b3dcd2a5d9a646fd7abd2a5ea18cc6": {
+      "add": 61,
+      "del": 0,
+      "date": "2026-11-25T08:12:04Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "dea7f353011f90c183e8010d87a061f1b8258734": {
+      "add": 829,
+      "del": 4,
+      "date": "2026-11-25T08:00:02Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "25a9643d25bca562454a1a503e9130dfc4968546": {
+      "add": 1331,
+      "del": 0,
+      "date": "2026-11-25T07:58:30Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "05e404566584937fb9949591ba2fe40bef0eb784": {
+      "add": 1,
+      "del": 2,
+      "date": "2026-11-25T07:17:38Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "6a74488d13a01dcaf82c6e63323987a97af66740": {
+      "add": 200,
+      "del": 44,
+      "date": "2026-11-25T07:15:02Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "52e193eb6ee0403bfb705028e20932bdc2cf2a05": {
+      "add": 2,
+      "del": 3,
+      "date": "2026-11-25T04:57:18Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e4184df7cacd89831d8374ee71d01fdc65c447c2": {
+      "add": 420,
+      "del": 86,
+      "date": "2026-11-25T04:56:30Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "7c4707f0cc5a88bd0f24c8a952ce9402e069b1c7": {
+      "add": 73,
+      "del": 158,
+      "date": "2026-11-25T04:56:30Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "8b0faaa53c39ede19a52485041cca5f55a9dad0a": {
+      "add": 915,
+      "del": 13,
+      "date": "2026-11-25T04:39:55Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d34bfc1bade7b4ccfbabd6d0f198ee125ce38854": {
+      "add": 41,
+      "del": 72,
+      "date": "2026-11-25T04:39:49Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e4de8e9a4087c792f560fbe7de5c273a1f77b074": {
+      "add": 1265,
+      "del": 691,
+      "date": "2026-11-25T04:39:07Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a058363511d4fb4b880708b58bec0729c05f5f00": {
+      "add": 3,
+      "del": 2,
+      "date": "2026-11-25T02:07:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "659897afc3cc84a9dec5e4eec40581a8a192e13a": {
+      "add": 418,
+      "del": 0,
+      "date": "2026-11-24T12:21:26Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "56a7e2357f7003bd9b984fd1cc2345504acb2806": {
+      "add": 39,
+      "del": 0,
+      "date": "2026-11-24T12:07:42Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "f388e26fcf6319b0e4362409c6b86e35a77b53b3": {
+      "add": 62,
+      "del": 0,
+      "date": "2026-11-24T08:11:24Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "93a0e31cbf58f073ed803b0182b78314026635cb": {
+      "add": 58,
+      "del": 0,
+      "date": "2026-11-24T08:09:21Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "33a7a41fc0fff3a556a1d6b30ef0e4efe977ae7a": {
+      "add": 39,
+      "del": 35,
+      "date": "2026-11-24T08:07:14Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "33bc81fe38b3a20cb2819a5a21da50b53feecd85": {
+      "add": 6,
+      "del": 0,
+      "date": "2026-11-24T08:01:25Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "60b4e8cd70eb83d5566387655610b8fcf9f40eae": {
+      "add": 44,
+      "del": 5,
+      "date": "2026-11-24T08:01:18Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "0f78cbe075e24336076a6cf50b05680d8b614cc9": {
+      "add": 14,
+      "del": 14,
+      "date": "2026-11-24T07:59:17Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "c4277f5e1c157d480bf39a4d0aa9f0d58cfea15a": {
+      "add": 1,
+      "del": 1,
+      "date": "2026-11-24T07:59:11Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "698ad0616a0c18bcbf1bfcaaeb4c4b31cd029f71": {
+      "add": 16,
+      "del": 1,
+      "date": "2026-11-24T07:58:55Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "844801e12037180ba4af31d9a940d3265c8afae3": {
+      "add": 80,
+      "del": 0,
+      "date": "2026-11-24T07:58:43Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d42d0eb377823df26dda4241508929dc7227db92": {
+      "add": 204,
+      "del": 0,
+      "date": "2026-11-24T07:40:46Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "2fb22f004006cbe6e2b4aa356ca6fe54e15e5d29": {
+      "add": 236,
+      "del": 1,
+      "date": "2026-11-24T07:38:54Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b43ece9affbf39165ce4ed98451127ce351b99b8": {
+      "add": 14,
+      "del": 0,
+      "date": "2026-11-24T07:38:19Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "ae98a68515bebed9f0908ed814bfe0c087c97875": {
+      "add": 128,
+      "del": 0,
+      "date": "2026-11-24T07:36:00Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "4e055c7060fca5ec6da5631abb707c450e5b2cbb": {
+      "add": 68,
+      "del": 0,
+      "date": "2026-11-24T07:36:00Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "622f6463cb94d394c9a99681bceddeccf0ebeb73": {
+      "add": 271,
+      "del": 1100,
+      "date": "2026-11-24T07:15:35Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "1b66b74dacd1b0da7378c9e4d80be45265ee57db": {
+      "add": 2,
+      "del": 1,
+      "date": "2026-11-23T22:55:23Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b9aead9c6f006d18ff14a4aad3086cd743117789": {
+      "add": 951,
+      "del": 1,
+      "date": "2026-11-23T22:54:02Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "6bac9655189c2239176492df311d41774b5dfd7b": {
+      "add": 1708,
+      "del": 6,
+      "date": "2026-11-23T22:53:05Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "7c88a0648805bf33881563097ad654cc4569d048": {
+      "add": 36,
+      "del": 8,
+      "date": "2026-11-23T22:34:19Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "18ad9e6172696acd81bd52efd8dff9437cb99e4d": {
+      "add": 342,
+      "del": 0,
+      "date": "2026-11-23T21:53:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "3a409f1b1e151e153b689e48d22eaa962b56a429": {
+      "add": 0,
+      "del": 55,
+      "date": "2026-11-23T21:52:47Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "34434cc4fe7efab0202e5239eeb9f827b18ad426": {
+      "add": 834,
+      "del": 48,
+      "date": "2026-11-23T19:39:54Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "46649527b3389bd3baf85b4b8829818786a93243": {
+      "add": 99,
+      "del": 99,
+      "date": "2026-11-21T19:14:22Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "cecb72c3109ff1c2670fbaef16caf8aa92a217f4": {
+      "add": 12,
+      "del": 0,
+      "date": "2026-11-21T05:39:38Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "c8c56367df4e0da65a0bbe5ea7d066b03806e2f9": {
+      "add": 1,
+      "del": 1,
+      "date": "2026-11-21T05:39:32Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "f5ec29acb956bdeb3ace6da7418a84c2e1ce1924": {
+      "add": 1,
+      "del": 0,
+      "date": "2026-11-19T08:51:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "4cd6b472e4458b3945c14f21162dc1e36fbdeeba": {
+      "add": 31,
+      "del": 19,
+      "date": "2026-11-19T08:46:27Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "ac14f57413ec6be5c12e24fe513b40bb4ce8d12e": {
+      "add": 24,
+      "del": 9,
+      "date": "2026-11-19T08:33:48Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "55457a6ff4b786adc8508ff40dba6d509ec9efc0": {
+      "add": 184,
+      "del": 85,
+      "date": "2026-11-19T08:26:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "693ec6000eb7db2808bd2d3fd6c2b0d9ff4916b6": {
+      "add": 71,
+      "del": 6,
+      "date": "2026-11-19T08:26:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a3404fe92cb5b008f6757603186a34755d862ae7": {
+      "add": 412,
+      "del": 19,
+      "date": "2026-11-19T08:26:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "37e234a2dc86f997fba0c352efc91c9d86595a81": {
+      "add": 573,
+      "del": 21,
+      "date": "2026-11-19T07:48:40Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "373de616717d55008b2837553559de6fabcc243f": {
+      "add": 443,
+      "del": 3,
+      "date": "2026-11-19T07:48:07Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "5ea91a81ef4c2bda752f41d9f0bca41d2f759715": {
+      "add": 47,
+      "del": 13,
+      "date": "2026-11-19T06:59:05Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "21d11e919f6fbc465b89a87cfacf5c2f28e90bb4": {
+      "add": 139,
+      "del": 45,
+      "date": "2026-11-19T06:42:17Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e495c6a4909b8a3998674681d5c0e1cc1b438fab": {
+      "add": 3,
+      "del": 2,
+      "date": "2026-11-19T06:08:10Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "94c598f3474b385bf3c8613886bce444f76b34fc": {
+      "add": 883,
+      "del": 12,
+      "date": "2026-11-18T16:51:56Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "325df137415721778ecec0e2af282a49d0ace42a": {
+      "add": 298,
+      "del": 25,
+      "date": "2026-11-18T16:51:50Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "3d651e822e5e07105a455f1bb33e26c640289cc7": {
+      "add": 102,
+      "del": 10,
+      "date": "2026-11-18T16:51:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "57e11f6af9bdb93e1b8b8e5bb66eed40cfd91479": {
+      "add": 71,
+      "del": 48,
+      "date": "2026-11-18T16:16:52Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "384d7a43ca5840fe48aa800fb28902f7a0de6f2c": {
+      "add": 142,
+      "del": 5,
+      "date": "2026-11-18T16:09:18Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "c04a8385607094cf6251a4d1cf13b033ef2a06fd": {
+      "add": 376,
+      "del": 3,
+      "date": "2026-11-18T15:43:26Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d6b47aa51c29948b6f0202ae3bfa07bb3579b20d": {
+      "add": 8,
+      "del": 22,
+      "date": "2026-11-18T15:03:39Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "3ba42f6fda54cf70ed4cfc7f36ef58e2efa7aeda": {
+      "add": 339,
+      "del": 12,
+      "date": "2026-11-18T14:57:46Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "64def8cec67cd8266c3211c4f33c94ae849843c5": {
+      "add": 36,
+      "del": 4,
+      "date": "2026-11-18T11:08:50Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "270f5b62e27e5d2d0c3f28a3e7cfb349a919e41e": {
+      "add": 12,
+      "del": 4,
+      "date": "2026-11-18T10:54:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "bfa1123aaa74f9bd884caed279b054559ee9131f": {
+      "add": 4,
+      "del": 11,
+      "date": "2026-11-18T10:38:47Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "d5055ce4a14fe814668b5de0bb26e2929f4d3b6a": {
+      "add": 47,
+      "del": 0,
+      "date": "2026-11-18T10:35:34Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "66617c27320a3bd3c8e90f0ee3b9d104da4e0e0c": {
+      "add": 135,
+      "del": 0,
+      "date": "2026-11-18T10:28:35Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "9d0a07d72c9e311cf39257f88fc239d08ab71a31": {
+      "add": 15,
+      "del": 30,
+      "date": "2026-11-18T10:28:28Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "0a3147b2e81976598890c592f2110f7b706abe9e": {
+      "add": 120,
+      "del": 6,
+      "date": "2026-11-18T10:28:17Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b5d302909df12506d390d151f21835dfe07ef867": {
+      "add": 239,
+      "del": 210,
+      "date": "2026-11-18T10:28:13Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "18e57ee242a01b7ab9ccac2cf51324810ed2ab78": {
+      "add": 2,
+      "del": 2,
+      "date": "2026-11-18T07:30:51Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "20e43cde8b5df208f4c95f021801ba91101727a6": {
+      "add": 134,
+      "del": 63,
+      "date": "2026-11-18T05:31:58Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "5df8e13da2ef986a8954f9742f121eba05d722e0": {
+      "add": 8,
+      "del": 11,
+      "date": "2026-11-17T19:12:45Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e5af7bbb5b4f7b61e5ce58f25b78c6c76661b019": {
+      "add": 1,
+      "del": 2,
+      "date": "2026-11-17T19:12:44Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "034c831067065ed51f02c7d0a8cef941fc960c13": {
+      "add": 13,
+      "del": 4,
+      "date": "2026-11-17T19:12:44Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e14ca03ecdd19633b745f05997e3760eec3ba404": {
+      "add": 15,
+      "del": 13,
+      "date": "2026-11-17T18:22:52Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "a09bb0f0a2edcc84f5b64eadea3e8ee8b14b2694": {
+      "add": 125,
+      "del": 38,
+      "date": "2026-11-17T18:22:47Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "476cf34cb042838d6fb44da3802ddf76f1b34191": {
+      "add": 428,
+      "del": 229,
+      "date": "2026-11-17T18:22:41Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "4fbd9a5cf5c4422e0a842f133e16796d194d7207": {
+      "add": 94,
+      "del": 9,
+      "date": "2026-11-17T18:06:25Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "207b6a81c2ba132a19f44224f2469d19e2213f49": {
+      "add": 295,
+      "del": 3,
+      "date": "2026-11-17T18:06:15Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "315095c50b97c132c2625496ad279524f022851d": {
+      "add": 297,
+      "del": 0,
+      "date": "2026-11-17T18:06:04Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "c38db840c828e160bfd4e71443f469126cd0ca91": {
+      "add": 201,
+      "del": 111,
+      "date": "2026-11-17T08:39:39Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "5cb8ec08671b59044c8862c6a2b42a14cf0a9b87": {
+      "add": 1704,
+      "del": 1067,
+      "date": "2026-11-17T08:39:08Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "3b918a6a4f80c15c9d73804f3e3c8774858d98b4": {
+      "add": 36,
+      "del": 35,
+      "date": "2026-11-16T20:52:14Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "0e3f6ff2e05085705df9406b71159120b2c394b2": {
+      "add": 367,
+      "del": 28,
+      "date": "2026-11-16T20:45:31Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "65a9c0126f7aa18d78e44534df8945ed02a78633": {
+      "add": 17,
+      "del": 35,
+      "date": "2026-11-16T20:39:39Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "b7622c522c24799db247258333d694f8a69aeffe": {
+      "add": 61,
+      "del": 3,
+      "date": "2026-11-16T20:30:08Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "e5626c13812609ca74b132ff1f3e8bdce6294295": {
+      "add": 63,
+      "del": 0,
+      "date": "2026-11-16T20:28:15Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "f3e8f91de2212e28672c230fc22593b88a9ddccf": {
+      "add": 26,
+      "del": 9,
+      "date": "2026-11-16T20:28:06Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "6946e80c228c1decab01786d6c5a789e4079bb04": {
+      "add": 1987,
+      "del": 32,
+      "date": "2026-11-16T20:03:34Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "60a75481e91e9318ffa6119000cd73b1236607c7": {
+      "add": 1695,
+      "del": 17,
+      "date": "2026-11-16T19:47:37Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "fd4ab9d8c85b5250a25577a30b985bdbc43a8fac": {
+      "add": 227,
+      "del": 412,
+      "date": "2026-11-16T18:12:20Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "53adc5cad9534c9f94e09edc80f2ef94d28d4ddd": {
+      "add": 463,
+      "del": 11,
+      "date": "2026-11-16T17:48:47Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "bd2bb28b87b3b45e38a17d8633034f17c759960f": {
+      "add": 154,
+      "del": 47,
+      "date": "2026-11-16T14:48:28Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "fd6b5cacebb7c1648e0be14585d83419c9772f7c": {
+      "add": 10,
+      "del": 35,
+      "date": "2026-11-15T14:25:13Z",
+      "repo": "ThanhMiLa/reallive"
+    },
+    "6a1462a73fe216d6c302306eb4dee4ccf0020398": {
+      "add": 3,
+      "del": 1,
+      "date": "2026-11-26T19:55:04Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "be2629185775b93964465057a5f3a1687428679a": {
+      "add": 235,
+      "del": 0,
+      "date": "2026-11-26T19:55:00Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "1589c64e513e6d1029909429bae2b3ddf879d6fb": {
+      "add": 26,
+      "del": 6,
+      "date": "2026-11-26T19:44:11Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "e634a458919761cadca856ddf0306b977a18db1d": {
+      "add": 13,
+      "del": 2,
+      "date": "2026-11-26T19:44:08Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "93fbf6699909cac9c8b5df32ccaeec91b04db12c": {
+      "add": 56,
+      "del": 9,
+      "date": "2026-11-26T19:41:52Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "e7ca76d4581dad6d8858e95e348a32aee80672f7": {
+      "add": 2,
+      "del": 2,
+      "date": "2026-11-26T18:48:37Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "3e414ba3302555bb40d8f9b0653860b1384c0236": {
+      "add": 52,
+      "del": 1,
+      "date": "2026-11-26T18:37:45Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "96a00009ba14b393e602357935bb077866135565": {
+      "add": 111,
+      "del": 43,
+      "date": "2026-11-26T18:25:02Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "8d5c4c6f498f1317a86c3502a794b52c8a670309": {
+      "add": 135,
+      "del": 0,
+      "date": "2026-11-26T17:50:24Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "df4e40d37110659df7b474ad46e17ab2f7eab6c4": {
+      "add": 24,
+      "del": 14,
+      "date": "2026-11-26T09:13:33Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "9a47fe0aa3270866205772e16ef0843e5c4984af": {
+      "add": 315,
+      "del": 135,
+      "date": "2026-11-25T04:56:21Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "fc3acee44df8d23883016f98e7cfad87f80cac18": {
+      "add": 234,
+      "del": 81,
+      "date": "2026-11-23T08:16:30Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "1a67f74a54bc545f7b9e8be132e0eae6b68357b1": {
+      "add": 47,
+      "del": 11,
+      "date": "2026-11-23T06:46:17Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "f263b8d11154786cf24ff15d84ba3dc7e7a0f1ea": {
+      "add": 113,
+      "del": 52,
+      "date": "2026-11-23T06:32:44Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "67a84c2574a430ddf678186433191234b9ffbc6f": {
+      "add": 530,
+      "del": 65,
+      "date": "2026-11-21T20:09:41Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "ffa8f308a98f9d0b127389cd931b1a194b8cbf71": {
+      "add": 1419,
+      "del": 152,
+      "date": "2026-11-21T11:24:13Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "59455e10a8f24fa5065ee2efff3ecbd507a46293": {
+      "add": 169,
+      "del": 85,
+      "date": "2026-11-21T06:06:27Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "a3122ee1a0d90506d352cce339a10d45b8b84ae7": {
+      "add": 75,
+      "del": 54,
+      "date": "2026-11-20T22:15:15Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "ac557030d29229673cbe2123fa1e414238c273ff": {
+      "add": 891,
+      "del": 628,
+      "date": "2026-11-20T21:55:35Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "d23b192ce71177afc379c0612a8efa350fcbdbb4": {
+      "add": 451,
+      "del": 40,
+      "date": "2026-11-20T21:08:25Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "d40745db6ccd40f47c99053799d98ab3874fcd7b": {
+      "add": 100,
+      "del": 35,
+      "date": "2026-11-20T16:50:21Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "f78f4d8fb542c72b261a4a02c22a9e68e41bf237": {
+      "add": 0,
+      "del": 5,
+      "date": "2026-11-20T10:41:55Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "f2b5d81027eac3a01305c67b283b665eee7d6f5e": {
+      "add": 95,
+      "del": 10,
+      "date": "2026-11-20T10:38:33Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "b86a4ebefa95031b9c68d401d365d730f44186ab": {
+      "add": 288,
+      "del": 12,
+      "date": "2026-11-20T08:21:55Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "bf5aea953f110609d64915e5bf0b151a7ae88ace": {
+      "add": 1,
+      "del": 1,
+      "date": "2026-11-20T07:45:51Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "23726059a8afb05319e734c73889884f7d28d1ee": {
+      "add": 3,
+      "del": 4,
+      "date": "2026-11-20T07:44:27Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "f7b9bc47516f1fc11269609fb4e65f54ec78440b": {
+      "add": 62,
+      "del": 19,
+      "date": "2026-11-20T07:40:33Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "c1fbe33b65e71e6ca1727577277a399b791b00c2": {
+      "add": 50,
+      "del": 11,
+      "date": "2026-11-19T22:26:28Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "7806c8b1d7a7836e8b351d39834cc9b5c3938d37": {
+      "add": 195,
+      "del": 54,
+      "date": "2026-11-19T22:26:05Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "c2e4e8315252f799c8b9bbab051736b6f3a85fc0": {
+      "add": 152,
+      "del": 62,
+      "date": "2026-11-19T22:25:17Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "101cdbb6b3d9e4a90a6a911d8ffef3c821ec8619": {
+      "add": 70,
+      "del": 9,
+      "date": "2026-11-19T22:25:17Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "51208cc4eadb736749eaafef1b4607859273ece3": {
+      "add": 45,
+      "del": 245,
+      "date": "2026-11-19T21:10:01Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "f77df5e96ffa5741ad6c20ff026455e120597ee2": {
+      "add": 27,
+      "del": 0,
+      "date": "2026-11-19T20:57:40Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "4d71de052f58163177907286677a050df15b440c": {
+      "add": 328,
+      "del": 953,
+      "date": "2026-11-19T20:57:16Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "644afd7bbabdfd0767763a03dd3d20ffab7aeea4": {
+      "add": 0,
+      "del": 1949,
+      "date": "2026-11-19T20:57:00Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "a01eee2381af148d613a4653116934f6cbfbdf2e": {
+      "add": 74,
+      "del": 1587,
+      "date": "2026-11-19T20:56:48Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "1f4bb9d760dd4845c99cd6a69b357feec46f6a5c": {
+      "add": 123,
+      "del": 290,
+      "date": "2026-11-19T20:56:34Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "59bdea547dfc2b71ce815adea5af674543579db4": {
+      "add": 529,
+      "del": 0,
+      "date": "2026-11-19T20:56:21Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "a5ff0c236bc3b94675f0fd9662fb8b10e8de2dad": {
+      "add": 0,
+      "del": 3574,
+      "date": "2026-11-19T20:56:05Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "4a0aa8357d010ea6a0a2bc295157aae314c53690": {
+      "add": 2594,
+      "del": 5807,
+      "date": "2026-11-19T20:55:38Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "aa7b0eccbcfaa4135007fd6ab6cf1e56dd90c9b0": {
+      "add": 81,
+      "del": 65,
+      "date": "2026-11-19T20:55:26Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "fe559aeac9881ccf6e1d4c4a552ce4e34520605f": {
+      "add": 80,
+      "del": 45,
+      "date": "2026-11-19T20:55:12Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "2d443a66b8fb7f46da10e87965b46091e96d9f57": {
+      "add": 452,
+      "del": 39,
+      "date": "2026-11-19T20:54:59Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "3e9d583d28e2cb764eb14bb04a8af5ef4f0822fd": {
+      "add": 52,
+      "del": 617,
+      "date": "2026-11-19T20:54:44Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "7a0d44eaf79c0cd296ec5cb1d04d8110f2d9aeb3": {
+      "add": 175,
+      "del": 328,
+      "date": "2026-11-19T20:54:29Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "61e0c05e68183721ac6875840757413928188bfb": {
+      "add": 0,
+      "del": 9224,
+      "date": "2026-11-19T20:54:15Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "a7bfabcb8b46842d4eda18d5f83677b154dbd9f4": {
+      "add": 361,
+      "del": 67,
+      "date": "2026-11-19T07:03:23Z",
+      "repo": "ThanhMiLa/swarm-agent"
+    },
+    "6456530035ba4e2ea653bc95e18c031bfb29760c": {
+      "add": 37,
+      "del": 2,
+      "date": "2026-12-13T15:24:31Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "a36a9fc64b3b5930944a0feafe9cf9a026452ce0": {
+      "add": 4,
+      "del": 4,
+      "date": "2026-12-13T14:30:34Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "eb5936a1d4204d37f6ee6bf3781a2bd5f568f556": {
+      "add": 13,
+      "del": 12,
+      "date": "2026-12-12T13:43:27Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "07a8309a1ee36e0a9fed11ea223691a92e951555": {
+      "add": 12,
+      "del": 12,
+      "date": "2026-12-12T13:09:37Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "a1505bfcb7ffc4c9b35def7b59cad4db0a99931f": {
+      "add": 56,
+      "del": 4,
+      "date": "2026-12-12T08:49:47Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "ebf3bac6345bbc1e41b9ef24ec21ab4ee3de0758": {
+      "add": 27,
+      "del": 36,
+      "date": "2026-12-11T18:21:26Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "41c4fc13cc79cc48e5b80806f4a871bc5ff522d6": {
+      "add": 3,
+      "del": 3,
+      "date": "2026-12-11T18:17:27Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "b0c38041a9c80bb7adb46ac355f42fbf027afe8b": {
+      "add": 61,
+      "del": 78,
+      "date": "2026-12-11T18:16:00Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "d28a73645526dea57c3001a345ebb7450ce64929": {
+      "add": 37,
+      "del": 35,
+      "date": "2026-12-11T18:07:12Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "d9d03dba07abb86b17c4267fe730f53d45fa1df6": {
+      "add": 109,
+      "del": 61,
+      "date": "2026-12-11T18:05:23Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "d7971542141d32719d844d4b21c7306ef8fb2f7f": {
+      "add": 3,
+      "del": 3,
+      "date": "2026-12-11T17:19:52Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "928e5af4c3fc25c97dc2e334d548f6d5903afb1f": {
+      "add": 10,
+      "del": 10,
+      "date": "2026-12-11T17:15:51Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "e885b20602efb878b7569d6ca878f36e9665d2dc": {
+      "add": 4,
+      "del": 4,
+      "date": "2026-12-11T17:14:00Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "a95f5bb13830bd1b937ab85db0b757a863c3b495": {
+      "add": 4,
+      "del": 4,
+      "date": "2026-12-11T17:10:50Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "95b67ae941e94ddf092550ea6e31cb43d2956046": {
+      "add": 6,
+      "del": 7,
+      "date": "2026-12-11T17:04:04Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "7f093889409f5da6fb98c48f61bfc3217e0246fd": {
+      "add": 7,
+      "del": 11,
+      "date": "2026-12-11T17:02:04Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "f116fdcbe03b177ebbc2c87daf5996d04dd151da": {
+      "add": 19,
+      "del": 28,
+      "date": "2026-12-11T17:00:58Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "d194efa8d60d5b7cadba31dc43b495583bb5ad99": {
+      "add": 6,
+      "del": 10,
+      "date": "2026-12-11T16:57:54Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "b8d34495b268fe1db336726e798996dff25c9273": {
+      "add": 24,
+      "del": 28,
+      "date": "2026-12-11T16:53:58Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "17170f30b94dee66c11fd865b02370d2c5b6ff10": {
+      "add": 4,
+      "del": 4,
+      "date": "2026-12-11T16:49:01Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "96cf74f04289f6540afe9daaf3d7385ba5c843ca": {
+      "add": 6,
+      "del": 31,
+      "date": "2026-12-11T16:46:29Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "cf2db448b8f39e87c70c236b53007885a2d3a75d": {
+      "add": 24,
+      "del": 34,
+      "date": "2026-12-08T12:35:18Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "81c0681aae1c56a2c77e0f5eefc671663d93d26e": {
+      "add": 22,
+      "del": 8,
+      "date": "2026-12-08T12:30:11Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "83860d72517ffa96fb2f55aa6a8787fb5cb4a11c": {
+      "add": 54,
+      "del": 62,
+      "date": "2026-12-08T12:19:24Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "5a2a5c7e3d34172937bc31da0560aa1491e0e139": {
+      "add": 350,
+      "del": 20,
+      "date": "2026-11-17T19:05:18Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "3aa8633cffe48f701eb35edd84411f3ddec9a755": {
+      "add": 8,
+      "del": 23,
+      "date": "2026-11-17T18:58:41Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "43c30c8663ad4ce6a2272232a3a323f7f074e72d": {
+      "add": 6,
+      "del": 6,
+      "date": "2026-11-17T18:51:28Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "5f7c3a2972bc54be9876d3fc2b64da20a52505ba": {
+      "add": 30,
+      "del": 34,
+      "date": "2026-11-17T18:47:21Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "d6c082f7f3d4a62103a7030638e7a50fbad1cfc4": {
+      "add": 7,
+      "del": 9,
+      "date": "2026-11-17T18:38:05Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "b26022551d7732e80573c6fc53d720a38264f49a": {
+      "add": 151,
+      "del": 119,
+      "date": "2026-11-17T18:32:16Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "b45eefceccb57cfedfef4653739b575f3291ab2d": {
+      "add": 2,
+      "del": 0,
+      "date": "2026-11-17T13:20:42Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "e182ad3b8752b7836cf458bc3307ad341140358a": {
+      "add": 9,
+      "del": 9,
+      "date": "2026-11-17T13:14:34Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "701e1ed67d9c1cbed4e461092383b01b1dba2c76": {
+      "add": 112,
+      "del": 125,
+      "date": "2026-11-17T13:08:34Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "1b753f8936fc8f781b0df0ad6a16d6865af1804c": {
+      "add": 46,
+      "del": 53,
+      "date": "2026-11-17T12:25:27Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "ff12941b164a16f8fa318e9a3affb4abe3b8e135": {
+      "add": 8,
+      "del": 9,
+      "date": "2026-11-17T12:16:04Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "d2a4be23447b56930e3a6dffd4274e434f526a2f": {
+      "add": 9,
+      "del": 7,
+      "date": "2026-11-17T12:14:38Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "3e8878fbd9ae9679bf06bb35321b2631d5676895": {
+      "add": 1,
+      "del": 2,
+      "date": "2026-11-17T12:13:11Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "68b526338cf28253f90e3797ad414a04688a5d8e": {
+      "add": 12,
+      "del": 16,
+      "date": "2026-11-17T12:11:22Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "9509072fc3df52c7d8ff7e22fe92241ffbb05618": {
+      "add": 15,
+      "del": 6,
+      "date": "2026-11-17T12:09:09Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "1989a8e6cfd5fa99692d2cbb3f0cb62e42e6f731": {
+      "add": 6,
+      "del": 6,
+      "date": "2026-11-17T11:34:15Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "bd4b6a3fbfc843e52ad4cdec605702e89276685b": {
+      "add": 46,
+      "del": 44,
+      "date": "2026-11-17T11:29:30Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "fb33b5699b7828e95a799a7bbeb454d657492652": {
+      "add": 23,
+      "del": 23,
+      "date": "2026-11-17T11:26:10Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "4d1acd31119f26fb855fbf0b1cc6390fce15a97a": {
+      "add": 111,
+      "del": 120,
+      "date": "2026-11-17T07:33:06Z",
+      "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "dc242b9847eca4d62da21f48c7f6e03565291f8c": {
+      "add": 82,
+      "del": 123,
+      "date": "2026-11-27T10:47:55Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "52cdfdb5fc6cb83d64b8be032a9fe69fc7a7e903": {
+      "add": 32742,
+      "del": 20339,
+      "date": "2026-11-27T10:47:49Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "3a198eaf51cbf6743a3ad481f47334423879d4b3": {
+      "add": 3,
+      "del": 12274,
+      "date": "2026-11-27T09:28:19Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "dac409be99bc60d58df05254eb412a11fb402a16": {
+      "add": 246,
+      "del": 151,
+      "date": "2026-11-27T07:27:56Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "6120e173555024f84fd23ab15602586c86cd6af1": {
+      "add": 5,
+      "del": 7191,
+      "date": "2026-11-27T07:27:38Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "b49cbe4228758eef924a9e4de1d7c33558e2c686": {
+      "add": 12,
+      "del": 12,
+      "date": "2026-11-27T07:27:29Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "b43d77ba3a319d8a4b0685908174891526ac413f": {
+      "add": 192,
+      "del": 0,
+      "date": "2026-11-27T05:36:21Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "17bce0d498d5da3562499d96cd7e4f4faabcfecb": {
+      "add": 21867,
+      "del": 2882,
+      "date": "2026-11-27T05:36:21Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "5d4b1311da88cb9cf78d58e35d2033e66599c5da": {
+      "add": 1994,
+      "del": 0,
+      "date": "2026-11-27T05:35:53Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "d6fccf152cad222f34889141ece49af0e7f17790": {
+      "add": 27,
+      "del": 40,
+      "date": "2026-11-27T05:35:53Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "b510f0ba18cc0fe5aa519bf5057fbbf358ddcdfb": {
+      "add": 22,
+      "del": 12,
+      "date": "2026-11-27T05:35:03Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "d8c52c70f8dbd207ab4fd3dc4edb0ab6f1c5d0a9": {
+      "add": 12274,
+      "del": 3,
+      "date": "2026-11-26T16:41:44Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "fa2885124af4942423d31dce60575df5911aadd6": {
+      "add": 10010,
+      "del": 0,
+      "date": "2026-11-26T16:03:54Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "47cff2196185b1c8c6720dba47d774202599511a": {
+      "add": 320,
+      "del": 1,
+      "date": "2026-11-26T16:00:31Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "32753b799fe54f9c2fc76939b545d231fa596639": {
+      "add": 17,
+      "del": 9,
+      "date": "2026-11-26T16:00:31Z",
+      "repo": "ThanhMiLa/codelearning"
+    },
+    "7082e78c8344f10e958cfcc8873de5239b4ff490": {
+      "add": 492,
+      "del": 0,
+      "date": "2026-12-11T04:58:44Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "ef908695fcba160b40aedbd4a94b4c69be0f5ac7": {
+      "add": 525,
+      "del": 0,
+      "date": "2026-12-09T05:24:37Z",
+      "repo": "ThanhMiLa/software-engineering-notes-thanhmila"
+    },
+    "2ba21ea7bffda57856e24ec0a8e6107d34cba278": {
+      "add": 1184,
+      "del": 256,
+      "date": "2026-12-09T04:31:58Z",
+      "repo": "ThanhMiLa/software-engineering-notes-thanhmila"
+    },
+    "273bf2dc242c5b0dc9679331b2cbc4940b1fb315": {
+      "add": 0,
+      "del": 151,
+      "date": "2026-12-14T15:16:15Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "611837afba3fa5c485612dfda447e5ca37fae95c": {
+      "add": 127,
+      "del": 5,
+      "date": "2026-12-14T03:21:19Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "27f6aadc83fdb4da88dda33a93d6410bf062e159": {
+      "add": 133,
+      "del": 42,
+      "date": "2026-12-11T12:42:05Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "d764c32f2c6e5331d2b48043efc908a064ddd50a": {
+      "add": 36,
+      "del": 4,
+      "date": "2026-12-11T12:22:45Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "051189cc2b1993cd69c6814c7276c7ad8d91ab0a": {
+      "add": 43,
+      "del": 0,
+      "date": "2026-12-11T04:59:13Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "e5e76f0e1a38916c0ca73eba6fa06577383ddba7": {
+      "add": 85,
+      "del": 2,
+      "date": "2026-12-11T04:59:00Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "5f859a11eec5d2def9a7efedb0ffdc257b25d16f": {
+      "add": 1,
+      "del": 0,
+      "date": "2026-12-10T09:02:26Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "b67333f4972da758d6df8ab71b2e3d0b8abeb6f9": {
+      "add": 336,
+      "del": 0,
+      "date": "2026-11-25T09:25:58Z",
+      "repo": "ThanhMiLa/software-engineering-notes-thanhmila"
+    }
+  }
+}

@@ -1,25 +1,25 @@
-name: Refresh profile
+name: Refresh GitHub stats
 
 on:
   schedule:
-    # Backup fallback if an external workflow_dispatch scheduler misses a window.
-    - cron: '37 */6 * * *'
+    # Run automatically every 3 hours.
+    - cron: '0 */3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - '.github/scripts/**'
+      - 'scripts/**'
+      - 'assets/avatar-ascii.json'
       - '.github/tests/**'
       - '.github/workflows/**'
-      - 'assets/**'
       - 'README.md'
   pull_request:
     branches: [main]
     paths:
-      - '.github/scripts/**'
+      - 'scripts/**'
+      - 'assets/avatar-ascii.json'
       - '.github/tests/**'
       - '.github/workflows/**'
-      - 'assets/**'
       - 'README.md'
 
 permissions:
@@ -29,7 +29,7 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
 
 concurrency:
-  group: profile-assets-${{ github.ref }}
+  group: profile-stats-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -56,32 +56,28 @@ jobs:
           if os.environ.get("EVENT_NAME") != "schedule":
               should_run = True
           else:
-              cache = Path("assets/profile-data.json")
+              cache = Path("assets/github-stats.json")
               if not cache.exists():
                   should_run = True
               else:
-                  data = json.loads(cache.read_text())
-                  stamps = [
-                      datetime.fromisoformat(v["updated_at"])
-                      for v in data.values()
-                      if isinstance(v, dict) and v.get("updated_at")
-                  ]
-                  if not stamps:
+                  data = json.loads(cache.read_text(encoding="utf-8"))
+                  stamp = data.get("updated_at")
+                  if not stamp:
                       should_run = True
                   else:
-                      latest = max(stamps)
+                      latest = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
                       if latest.tzinfo is None:
                           latest = latest.replace(tzinfo=timezone.utc)
                       elapsed_minutes = (datetime.now(timezone.utc) - latest).total_seconds() / 60
-                      should_run = elapsed_minutes >= 210
+                      should_run = elapsed_minutes >= 120
                       print(f"Latest snapshot={latest.isoformat()}, elapsed={elapsed_minutes:.1f}m, should_run={should_run}")
 
-          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"should_run={'true' if should_run else 'false'}\n")
           PY
 
   validate:
-    name: Validate profile
+    name: Validate profile offline
     needs: gate
     if: needs.gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
@@ -93,14 +89,15 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
-      - name: Test renderer, assets, and cache keys without network
-        run: python -m unittest discover -s .github/tests -v
+      - name: Run offline regression tests
+        run: python -B -m unittest discover -s .github/tests -v
 
   refresh:
+    name: Refresh 30-day GitHub stats
     needs: [gate, validate]
     if: needs.gate.outputs.should_run == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -115,31 +112,21 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           if [ -z "$GH_PAT" ]; then
-            echo "::error::Configure GH_PAT with read access to the selected private repositories."
+            echo "::error::Configure GH_PAT with read access to private repositories so full stats can refresh."
             exit 1
           fi
-      - name: Refresh GitHub, selected private repo languages, and LeetCode data
-        id: build
-        continue-on-error: true
+      - name: Fetch live 30-day GitHub stats (public + private) and render SVG
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PAT: ${{ secrets.GH_PAT }}
-        run: python .github/scripts/build_profile.py --refresh
-      - name: Update image cache keys
-        run: python .github/scripts/bust_cache.py
-      - name: Validate refreshed assets
-        run: python -m unittest discover -s .github/tests -v
+        run: python scripts/build_fastfetch.py --refresh --strict
+      - name: Validate refreshed SVG and cache key
+        run: python -B -m unittest discover -s .github/tests -v
       - name: Commit refreshed assets
         run: |
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git add -- 'assets/profile-*.svg' assets/tech-stack.svg 'assets/project-*.svg' assets/profile-data.json README.md
+          git add -- 'assets/fastfetch-*.svg' assets/github-stats.json README.md
           if ! git diff --staged --quiet; then
-            git commit -m "chore(profile): refresh projects and coding stats [skip ci]"
+            git commit -m "chore(profile): refresh 30-day GitHub stats [skip ci]"
             git push origin HEAD:main
           fi
-      - name: Report incomplete refresh
-        if: steps.build.outcome == 'failure'
-        run: |
-          echo "One or more sources failed. Available updates were saved; previous data was preserved for failed sources."
-          exit 1
