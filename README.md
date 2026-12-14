@@ -3,8 +3,8 @@
   src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/tech-stack.svg?v=03355709" width="100%" alt="Tech stack: Java, Spring Boot, Golang, TypeScript, PostgreSQL, MongoDB, Redis, RabbitMQ, Kafka, Docker." /><a
   href="https://github.com/ThanhMiLa/codelearning"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-codelearning.svg?v=4e71fe4c" width="33.33%" alt="CodeLearning — Online Judge platform for practicing data structures and algorithms (DSA)." /></a><a
   href="https://github.com/ThanhMiLa/reallive"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-reallive.svg?v=38cc1e54" width="33.33%" alt="RealLive — Live streaming platform built on an event-driven microservices architecture." /></a><a
-  href="https://github.com/ThanhMiLa/springlens"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-springlens.svg?v=423bdcd1" width="33.33%" alt="SpringLens — Spring Boot RESTful API Tester for IntelliJ IDEA (Plugin)" /></a><img
-  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-github.svg?v=dec0987d" width="100%" alt="GitHub 30-day activity and public contribution calendar." /><img
-  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-leetcode.svg?v=991f4adc" width="50%" alt="LeetCode stats (Thanh_MiLa)." /><img
-  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-languages.svg?v=084fc1df" width="50%" alt="Top 8 languages." />
+  href="https://github.com/ThanhMiLa/springlens"><img src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/project-springlens.svg?v=5a3e67ba" width="33.33%" alt="SpringLens — Spring Boot RESTful API Tester for IntelliJ IDEA (Plugin)" /></a><img
+  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-github.svg?v=b9c75c57" width="100%" alt="GitHub 30-day activity and public contribution calendar." /><img
+  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-leetcode.svg?v=f2367068" width="50%" alt="LeetCode stats (Thanh_MiLa)." /><img
+  src="https://raw.githubusercontent.com/ThanhMiLa/ThanhMiLa/main/assets/profile-languages.svg?v=31d5f87d" width="50%" alt="Top 8 languages." />
 </p>
