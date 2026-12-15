@@ -35,8 +35,8 @@
 </g>
 <g class="mono info">
 <text x="415.0" y="407.6" textLength="506.3" lengthAdjust="spacing"><tspan class="title">- GitHub Stats (Last 30 Days) </tspan><tspan class="dash">----------------------------</tspan></text>
-<text x="415.0" y="429.4" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Repos:</tspan><tspan class="dot"> ................... </tspan><tspan class="val">19</tspan><tspan class="dash"> | </tspan><tspan class="key">Commits:</tspan><tspan class="dot"> ........... </tspan><tspan class="val">296</tspan></text>
+<text x="415.0" y="429.4" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Repos:</tspan><tspan class="dot"> ................... </tspan><tspan class="val">19</tspan><tspan class="dash"> | </tspan><tspan class="key">Commits:</tspan><tspan class="dot"> ........... </tspan><tspan class="val">304</tspan></text>
 <text x="415.0" y="451.2" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">PRs:</tspan><tspan class="dot"> ...................... </tspan><tspan class="val">2</tspan><tspan class="dash"> | </tspan><tspan class="key">Issues:</tspan><tspan class="dot"> ............. </tspan><tspan class="val">17</tspan></text>
-<text x="415.0" y="473.0" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Lines of Code:</tspan><tspan class="dot"> ....... </tspan><tspan class="val">64,589</tspan><tspan class="paren"> ( </tspan><tspan class="add">157,899++</tspan><tspan class="paren">,    </tspan><tspan class="del">93,310--</tspan><tspan class="paren"> )</tspan></text>
+<text x="415.0" y="473.0" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Lines of Code:</tspan><tspan class="dot"> ....... </tspan><tspan class="val">65,152</tspan><tspan class="paren"> ( </tspan><tspan class="add">158,479++</tspan><tspan class="paren">,    </tspan><tspan class="del">93,327--</tspan><tspan class="paren"> )</tspan></text>
 </g>
 </svg>
