@@ -82,10 +82,11 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertIn("linkedin.com/in/võ-ngọc-thanh-761067324", mid_r_svg)
         self.assertIn("GitHub\u00a0Stats\u00a0(Last\u00a030\u00a0Days)", bot_svg)
         self.assertIn("Repos:", bot_svg)
+        self.assertIn("Top\u00a0Languages", bot_svg)
         self.assertNotIn("Public\u00a0Repos:", bot_svg)
         self.assertNotIn("(30d)", bot_svg)
 
-        # Verify Repos, PRs, and Lines of Code align their left values directly before column 31 ('|' / '(')
+        # Verify Repos, PRs, Lines of Code, and Top Languages rows all share the exact 58-char line grid
         tree = ET.fromstring(bot_svg)
         ns = {"svg": "http://www.w3.org/2000/svg"}
         info_texts = [
@@ -98,6 +99,12 @@ class FastfetchProfileTests(unittest.TestCase):
             self.assertEqual(len(row), bf.RIGHT_COLS, f"Row length mismatch: {row!r}")
         self.assertEqual(stat_rows[0].index("|"), stat_rows[1].index("|"))
         self.assertEqual(stat_rows[0].index("|"), stat_rows[2].index("("))
+
+        lang_rows = [row for row in info_texts if "|" in row and not row.startswith((". Repos:", ". PRs:"))]
+        self.assertEqual(len(lang_rows), 2)
+        for row in lang_rows:
+            self.assertEqual(len(row), bf.RIGHT_COLS, f"Lang row length mismatch: {row!r}")
+            self.assertEqual(row.index("|"), stat_rows[0].index("|"))
 
     def test_ignored_lockfiles_and_generated_assets(self) -> None:
         for ignored in (
@@ -177,6 +184,26 @@ class FastfetchProfileTests(unittest.TestCase):
                     },
                     "privatePrs": {"issueCount": 1},
                     "privateIssues": {"issueCount": 2},
+                }
+            if "isFork: false" in query:
+                return {
+                    "viewer": {
+                        "repositories": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [
+                                {
+                                    "nameWithOwner": "ThanhMiLa/reallive",
+                                    "isPrivate": False,
+                                    "languages": {"edges": [{"size": 5000, "node": {"name": "Java", "color": "#b07219"}}, {"size": 2000, "node": {"name": "Go", "color": "#00ADD8"}}]},
+                                },
+                                {
+                                    "nameWithOwner": "ThanhMiLa/private-app",
+                                    "isPrivate": True,
+                                    "languages": {"edges": [{"size": 2000, "node": {"name": "TypeScript", "color": "#3178c6"}}, {"size": 600, "node": {"name": "Kotlin", "color": "#A97BFF"}}, {"size": 400, "node": {"name": "Python", "color": "#3572A5"}}]},
+                                },
+                            ],
+                        }
+                    }
                 }
             if "affiliations:" in query:
                 return {
@@ -263,6 +290,8 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertIn("big_oid", updated["commit_cache"])
         self.assertIn("priv_oid_1", updated["commit_cache"])
         self.assertEqual(updated["commit_cache"]["big_oid"]["add"], 100)
+        self.assertEqual([lang["name"] for lang in updated["top_languages"]], ["Java", "Go", "TypeScript", "Kotlin"])
+        self.assertEqual(updated["top_languages"][0]["pct"], 50.0)
 
     def test_failed_refresh_preserves_previous_snapshot_in_non_strict_mode(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
