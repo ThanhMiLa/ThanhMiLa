@@ -15,8 +15,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import concurrent.futures
 import json
+import math
 import os
 import subprocess
 import sys
@@ -128,12 +130,14 @@ ADD_FG = "#3fb950"
 DEL_FG = "#f85149"
 PAREN_FG = "#8b949e"
 
-# Pure black-and-white grayscale ASCII portrait parameters (exact 1:1 photo aspect ratio)
-AVATAR_COLS = 72
-AVATAR_ROWS = 48
-AVATAR_FS = 8.2
-AVATAR_LH = 9.5
-AVATAR_CHARSET = "@#%80OQo*+=:-.,'`/\\|_()~^;\"!v"
+# Pure black-and-white grayscale ASCII portrait parameters (calibrated physical luminance + edge-aware)
+AVATAR_COLS = 92
+AVATAR_ROWS = 72
+AVATAR_FS = 6.4
+AVATAR_LH = 6.25
+AVATAR_BG_LUM = 24.0
+AVATAR_CHARSET = ".'`,-_~^!;:|=+*/\\()[]<>oxvcnruaes0OQ#%8@"
+AVATAR_LEVELS = (46, 62, 78, 94, 112, 130, 148, 168, 188, 208, 226, 242, 255)
 
 OVERVIEW_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!, $privatePrQuery: String!, $privateIssueQuery: String!) {
@@ -298,15 +302,18 @@ import CoreText
 
 let outPath = CommandLine.arguments[1]
 let cellW = 6
-let cellH = 11
-let scale = 4
+let cellH = 10
+let scale = 6
 let W = cellW * scale
 let H = cellH * scale
 let colorSpace = CGColorSpaceCreateDeviceGray()
 let bitmapInfo = CGImageAlphaInfo.none.rawValue
 
-let font = CTFontCreateWithName("Menlo-Bold" as CFString, CGFloat(cellH) * CGFloat(scale) * 0.90, nil)
+let fontSize = CGFloat(H) * (1.0 / 0.96)
+let font = CTFontCreateWithName("Menlo-Bold" as CFString, fontSize, nil)
+let ascent = CTFontGetAscent(font)
 let descent = CTFontGetDescent(font)
+let baselineY = (CGFloat(H) - (ascent - descent)) / 2.0 + descent * 0.35
 var result: [String: [Double]] = [:]
 
 for code in 32...126 {
@@ -324,7 +331,7 @@ for code in 32...126 {
     ]
     let line = CTLineCreateWithAttributedString(NSAttributedString(string: ch, attributes: attrs))
     let width = CTLineGetTypographicBounds(line, nil, nil, nil)
-    ctx.textPosition = CGPoint(x: (CGFloat(W) - CGFloat(width)) / 2.0, y: descent * 1.15)
+    ctx.textPosition = CGPoint(x: (CGFloat(W) - CGFloat(width)) / 2.0, y: baselineY)
     CTLineDraw(line, ctx)
 
     let ptr = ctx.data!.assumingMemoryBound(to: UInt8.self)
@@ -730,18 +737,36 @@ def exact_crop_for_box(
     return (x, y, w, h)
 
 
+def _cell_features(patch: list[float], cw: int, ch: int, se: float, sm: float) -> list[float]:
+    """Build combined [subpixel, grad_x, grad_y, weighted_mean] feature vector for a cw x ch cell."""
+    feat = list(patch)
+    for y in range(ch):
+        row_off = y * cw
+        for x in range(cw - 1):
+            feat.append(se * (patch[row_off + x + 1] - patch[row_off + x]))
+    for y in range(ch - 1):
+        row_off = y * cw
+        next_off = (y + 1) * cw
+        for x in range(cw):
+            feat.append(se * (patch[next_off + x] - patch[row_off + x]))
+    feat.append(sm * (sum(patch) / len(patch)))
+    return feat
+
+
 def build_avatar_data(photo_path: Path) -> dict:
-    """Segment the portrait and solve exact-ratio black-and-white grayscale ASCII rows."""
-    cw, ch = 6, 11
+    """Segment the portrait and solve calibrated physical-luminance + edge-aware B&W ASCII rows."""
+    cw, ch = 6, 10
     cols, rows = AVATAR_COLS, AVATAR_ROWS
     w_px, h_px = cols * cw, rows * ch
+    bg = AVATAR_BG_LUM
 
     dims = subprocess.check_output(["magick", "identify", "-format", "%w %h", str(photo_path)]).decode().split()
     img_w, img_h = int(dims[0]), int(dims[1])
     target_ratio = (cols * (AVATAR_FS * 0.602)) / (rows * AVATAR_LH)
-    crop = exact_crop_for_box(img_w, img_h, target_ratio, center_x=img_w // 2, top_y=94, bottom_y=820)
+    crop = exact_crop_for_box(img_w, img_h, target_ratio, center_x=img_w // 2, top_y=92, bottom_y=910)
     cx, cy, crop_w, crop_h = crop
     geom = f"{crop_w}x{crop_h}+{cx}+{cy}"
+    sharpen = "0x1.3+1.35+0.01"
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -759,7 +784,12 @@ def build_avatar_data(photo_path: Path) -> dict:
 
         gray_raw = subprocess.check_output([
             "magick", str(photo_path), "-crop", geom, "+repage", "-colorspace", "Gray",
-            "-unsharp", "0x1.6+1.2+0.02",
+            "-unsharp", sharpen,
+            "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
+        ])
+        clahe_raw = subprocess.check_output([
+            "magick", str(photo_path), "-crop", geom, "+repage", "-colorspace", "Gray",
+            "-clahe", "14x14%+128+2.2", "-unsharp", sharpen,
             "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
         ])
         mask_raw = subprocess.check_output([
@@ -767,85 +797,105 @@ def build_avatar_data(photo_path: Path) -> dict:
             "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
         ])
 
-    gl_y0 = (232 - cy) / crop_h * h_px
-    gl_y1 = (328 - cy) / crop_h * h_px
-    face_y0 = (150 - cy) / crop_h * h_px
-    face_y1 = (425 - cy) / crop_h * h_px
-    gl_x0 = (278 - cx) / crop_w * w_px
-    gl_x1 = (482 - cx) / crop_w * w_px
+    chars = [c for c in AVATAR_CHARSET if c in glyphs_dict and c != " "]
+    max_cov = max(sum(glyphs_dict[c]) / (cw * ch) for c in chars)
+    max_delta = max_cov * (255.0 - bg) * 1.32
 
-    shadow_lift = 42.0
-    target = [BG_LUM] * (w_px * h_px)
+    target = [bg] * (w_px * h_px)
     mask_arr = [0.0] * (w_px * h_px)
     for y in range(h_px):
-        in_gl_y = gl_y0 <= y <= gl_y1
-        in_fc_y = face_y0 <= y <= face_y1
+        yy = cy + (y / max(1, h_px - 1)) * crop_h
+        gl_y = math.exp(-0.5 * ((yy - 280.0) / 42.0) ** 4)
+        fc_y = math.exp(-0.5 * ((yy - 285.0) / 135.0) ** 4)
         for x in range(w_px):
+            xx = cx + (x / max(1, w_px - 1)) * crop_w
+            in_gl = gl_y * math.exp(-0.5 * ((xx - 378.0) / 98.0) ** 4)
+            in_fc = fc_y * math.exp(-0.5 * ((xx - 375.0) / 110.0) ** 4)
+
             idx = y * w_px + x
             alpha = mask_raw[idx] / 255.0
             mask_arr[idx] = alpha
             if alpha < 0.01:
                 continue
-            val = 128.0 + (float(gray_raw[idx]) - 128.0) * 1.15
-            val = max(0.0, min(255.0, val))
-            in_gl = in_gl_y and (gl_x0 <= x <= gl_x1)
-            in_fc = in_fc_y and (gl_x0 - 20 <= x <= gl_x1 + 20)
-            if not in_gl and val < 82.0:
-                sl = shadow_lift * (0.28 if in_fc else 1.0)
-                val += sl * ((1.0 - val / 82.0) ** 1.15)
-            val = max(0.0, min(255.0, val))
-            target[idx] = alpha * val + (1.0 - alpha) * BG_LUM
 
-    glyph_vecs = []
-    for char in AVATAR_CHARSET:
-        if char in glyphs_dict:
-            vec = [min(1.0, v * 1.22) for v in glyphs_dict[char]]
-            gg = sum(v * v for v in vec)
-            if gg > 0.05:
-                glyph_vecs.append((char, vec, gg))
+            g0 = gray_raw[idx] / 255.0
+            g1 = clahe_raw[idx] / 255.0
+            dark_reg = max(0.0, min(1.0, 1.0 - g0 / 0.30)) * (1.0 - in_gl)
+            cw_mix = min(0.80, 0.46 * in_fc + 0.28 * dark_reg)
+            tone = g0 * (1.0 - cw_mix) + g1 * cw_mix
+            tone = max(0.0, min(1.0, tone)) ** 0.92
 
-    n = cw * ch
+            lift = 0.10 * (1.0 - in_gl * 0.95) * (max(0.0, min(1.0, 1.0 - g0 / 0.28)) ** 1.2)
+            tone = max(0.0, min(1.0, tone + lift))
+
+            dark_frame = in_gl * max(0.0, min(1.0, 1.0 - g0 / 0.32))
+            tone *= 1.0 - 0.85 * dark_frame
+
+            fg_lum = bg + tone * max_delta
+            target[idx] = alpha * fg_lum + (1.0 - alpha) * bg
+
+    edge_weight = 1.6
+    mean_weight = 2.2
+    se = math.sqrt(edge_weight)
+    sm = math.sqrt(mean_weight * (cw * ch))
+
+    glyph_feats: list[tuple[str, list[float], float]] = []
+    for char in chars:
+        gf = _cell_features(glyphs_dict[char], cw, ch, se, sm)
+        gg = sum(v * v for v in gf)
+        if gg > 1e-6:
+            glyph_feats.append((char, gf, gg))
+
+    lv_deltas = [float(lv) - bg for lv in AVATAR_LEVELS]
+    n_lv = len(lv_deltas)
+    n_sub = cw * ch
     encoded_rows: list[dict] = []
+
     for row in range(rows):
         y0 = row * ch
         row_cells: list[tuple[str, str | None]] = []
         for col in range(cols):
             x0 = col * cw
-            dv = []
+            patch: list[float] = []
             alpha_sum = 0.0
             for sy in range(ch):
                 base = (y0 + sy) * w_px + x0
                 for sx in range(cw):
                     idx = base + sx
-                    dv.append(target[idx] - BG_LUM)
+                    patch.append(target[idx] - bg)
                     alpha_sum += mask_arr[idx]
-            if alpha_sum / n < 0.14:
+            if alpha_sum / n_sub < 0.14:
                 row_cells.append((" ", None))
                 continue
 
-            best_err = sum(d * d for d in dv)
+            tf = _cell_features(patch, cw, ch, se, sm)
+            tt = sum(v * v for v in tf)
+            best_loss = tt  # space loss = TT
             best_char = " "
             best_hex: str | None = None
-            for char, vec, gg in glyph_vecs:
-                dot = 0.0
-                for k in range(n):
-                    gv = vec[k]
-                    if gv:
-                        dot += gv * dv[k]
-                cl = max(0.0, min(255.0, BG_LUM + dot / gg))
-                cl = min(255, round(cl / 10) * 10)
-                dcl = cl - BG_LUM
-                err = 0.0
-                for k in range(n):
-                    e = vec[k] * dcl - dv[k]
-                    err += e * e
-                    if err >= best_err:
-                        break
-                if err < best_err:
-                    best_err = err
-                    best_char = char
-                    v_int = int(cl)
-                    best_hex = f"#{v_int:02x}{v_int:02x}{v_int:02x}"
+
+            for char, gf, gg in glyph_feats:
+                gt = sum(a * b for a, b in zip(tf, gf))
+                if gt <= 0.0:
+                    continue
+                opt_dl = gt / gg
+                pos = bisect.bisect_left(lv_deltas, opt_dl)
+                cand_indices = ()
+                if pos == 0:
+                    cand_indices = (0,)
+                elif pos >= n_lv:
+                    cand_indices = (n_lv - 1,)
+                else:
+                    cand_indices = (pos - 1, pos)
+                for li in cand_indices:
+                    dl = lv_deltas[li]
+                    loss = tt - 2.0 * dl * gt + (dl * dl) * gg
+                    if loss < best_loss:
+                        best_loss = loss
+                        best_char = char
+                        v_int = AVATAR_LEVELS[li]
+                        best_hex = f"#{v_int:02x}{v_int:02x}{v_int:02x}"
+
             row_cells.append((best_char, best_hex))
 
         non_space = [c for c, (ch_val, _) in enumerate(row_cells) if ch_val != " "]

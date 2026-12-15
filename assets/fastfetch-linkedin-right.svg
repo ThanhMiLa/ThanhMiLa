@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="551" height="44" viewBox="399 352 551 44" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="551" height="44" viewBox="399 349 551 44" role="img" aria-labelledby="title desc">
 <title id="title">LinkedIn — Võ Ngọc Thanh</title>
 <desc id="desc">Click to open Vo Ngoc Thanh&#x27;s LinkedIn profile.</desc>
 <style>
   .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-  .avatar { font-family: Menlo, SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 8.2px; font-weight: 700; }
+  .avatar { font-family: Menlo, SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 6.4px; font-weight: 700; }
   .info { font-size: 14.5px; }
   .title { fill: #c9d1d9; }
   .dash { fill: #6e7681; }
@@ -14,10 +14,10 @@
   .del { fill: #f85149; }
   .paren { fill: #8b949e; }
 </style>
-<rect x="0.5" y="0.5" width="949" height="507" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="949" height="501" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <g class="mono info">
-<text x="415.0" y="345.2" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Email:</tspan><tspan class="dot"> .............................. </tspan><tspan class="val">vntvlogs@gmail.com</tspan></text>
-<text x="415.0" y="367.0" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">LinkedIn:</tspan><tspan class="dot"> ...... </tspan><tspan class="val">linkedin.com/in/võ-ngọc-thanh-761067324</tspan></text>
-<text x="415.0" y="410.6" textLength="506.3" lengthAdjust="spacing"><tspan class="title">- GitHub Stats (Last 30 Days) </tspan><tspan class="dash">----------------------------</tspan></text>
+<text x="415.0" y="342.2" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Email:</tspan><tspan class="dot"> .............................. </tspan><tspan class="val">vntvlogs@gmail.com</tspan></text>
+<text x="415.0" y="364.0" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">LinkedIn:</tspan><tspan class="dot"> ...... </tspan><tspan class="val">linkedin.com/in/võ-ngọc-thanh-761067324</tspan></text>
+<text x="415.0" y="407.6" textLength="506.3" lengthAdjust="spacing"><tspan class="title">- GitHub Stats (Last 30 Days) </tspan><tspan class="dash">----------------------------</tspan></text>
 </g>
 </svg>
