@@ -1,17 +1,17 @@
 {
   "total_repos": 19,
-  "commits_30d": 292,
+  "commits_30d": 296,
   "prs_30d": 2,
   "issues_30d": 17,
-  "lines_added_30d": 157484,
-  "lines_deleted_30d": 93262,
-  "lines_net_30d": 64222,
+  "lines_added_30d": 157899,
+  "lines_deleted_30d": 93310,
+  "lines_net_30d": 64589,
   "active_repositories_30d": 7,
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-15T03:36:53+00:00",
-  "to": "2026-12-15T03:36:53+00:00",
-  "updated_at": "2026-12-15T03:36:53+00:00",
+  "from": "2026-11-15T13:38:01+00:00",
+  "to": "2026-12-15T13:38:01+00:00",
+  "updated_at": "2026-12-15T13:38:01+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1692,6 +1692,30 @@
       "del": 153,
       "date": "2026-12-15T03:36:29Z",
       "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "ccd7c77ce53a8b337c8b85bd3506f28fc52814d0": {
+      "add": 71,
+      "del": 22,
+      "date": "2026-12-15T06:00:16Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "d575f1ecfd74fa2e4948d09e657baa967e14d639": {
+      "add": 141,
+      "del": 19,
+      "date": "2026-12-15T06:00:12Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "947b3a3ea0cc1afe8187b87b9dd994219550127d": {
+      "add": 63,
+      "del": 0,
+      "date": "2026-12-15T06:00:05Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
+    },
+    "e938040912201be331418243cdb74bc2ead8f65f": {
+      "add": 140,
+      "del": 7,
+      "date": "2026-12-15T06:00:00Z",
+      "repo": "ThanhMiLa/e-commerce-go-lang"
     }
   }
 }
