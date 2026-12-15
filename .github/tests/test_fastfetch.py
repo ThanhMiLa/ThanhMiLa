@@ -291,7 +291,7 @@ class FastfetchProfileTests(unittest.TestCase):
                 self.assertEqual(strict_code, 1)
 
     def test_workflow_schedule_and_safety_guards(self) -> None:
-        wf = (ROOT / ".github" / "workflows" / "update-stats.yml").read_text(encoding="utf-8")
+        wf = (ROOT / ".github" / "workflows" / "update-activity.yml").read_text(encoding="utf-8")
         self.assertIn("cron: '0 */3 * * *'", wf)
         self.assertIn("workflow_dispatch:", wf)
         self.assertIn("[skip ci]", wf)
