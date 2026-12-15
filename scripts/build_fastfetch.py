@@ -129,6 +129,11 @@ VAL_FG = "#a5d6ff"
 ADD_FG = "#3fb950"
 DEL_FG = "#f85149"
 PAREN_FG = "#8b949e"
+LANG_TRACK_BG = "#21262d"
+LANG_TRACK_BORDER = "#30363d"
+LANG_COLOR_OVERRIDES = {
+    "java": "#d28a32",  # Brighter amber than GitHub's #b07219 for dark terminal contrast
+}
 
 # Pure black-and-white grayscale ASCII portrait parameters (calibrated physical luminance + edge-aware)
 AVATAR_COLS = 92
@@ -1047,6 +1052,48 @@ def _build_lines_row(add_n: int, del_n: int, right_x: float, y: float, info_w: f
     )
 
 
+def _build_lang_bar_row(
+    name: str,
+    pct: float,
+    color: str | None,
+    prefix_cols: int,
+    right_x: float,
+    y: float,
+    info_cw: float,
+    info_w: float,
+) -> str:
+    """Render `. <Lang>: ....` followed by a proportional energy bar parsed from pct."""
+    dots_n = max(1, prefix_cols - (2 + len(name) + 2 + 1))
+    dots = "." * dots_n
+    prefix_w = (prefix_cols - 1) * info_cw
+    bar_x = right_x + prefix_cols * info_cw
+    bar_w = info_w - prefix_cols * info_cw
+    bar_y = y - 10.2
+    bar_h = 10.5
+
+    raw_color = (color or VAL_FG).strip()
+    fill_color = LANG_COLOR_OVERRIDES.get(name.lower(), raw_color)
+    clamped_pct = max(0.0, min(100.0, float(pct)))
+    fill_w = max(4.0, bar_w * clamped_pct / 100.0) if clamped_pct > 0.0 else 0.0
+
+    fill_rect = (
+        f'<rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{min(bar_w, fill_w):.1f}" '
+        f'height="{bar_h:.1f}" rx="3" fill="{escape(fill_color)}"/>'
+        if fill_w > 0.0
+        else ""
+    )
+    return (
+        f'<text x="{right_x:.1f}" y="{y:.1f}" textLength="{prefix_w:.1f}" lengthAdjust="spacing">'
+        f'<tspan class="dot">.\u00a0</tspan>'
+        f'<tspan class="key">{_nbsp(name)}:</tspan>'
+        f'<tspan class="dot">\u00a0{dots}</tspan>'
+        "</text>"
+        f'<rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" '
+        f'rx="3" fill="{LANG_TRACK_BG}" stroke="{LANG_TRACK_BORDER}" stroke-width="1"/>'
+        f"{fill_rect}"
+    )
+
+
 def build_right_spec(stats: dict) -> list[tuple]:
     repos_count = stats.get("total_repos", stats.get("public_repos", 0))
     spec: list[tuple] = [
@@ -1075,17 +1122,17 @@ def build_right_spec(stats: dict) -> list[tuple]:
     ]
     top_langs = (stats.get("top_languages") or [])[:4]
     if top_langs:
+        prefix_cols = max(17, max(len(lang["name"]) for lang in top_langs) + 7)
         spec.append(("blank",))
         spec.append(("section", "Top Languages"))
-        for i in range(0, len(top_langs), 2):
-            left = top_langs[i]
-            l_pct = f"{left['pct']:.1f}%"
-            if i + 1 < len(top_langs):
-                right = top_langs[i + 1]
-                r_pct = f"{right['pct']:.1f}%"
-                spec.append(("split", left["name"], l_pct, right["name"], r_pct))
-            else:
-                spec.append(("kv", left["name"], l_pct))
+        for lang in top_langs:
+            spec.append((
+                "langbar",
+                lang["name"],
+                float(lang["pct"]),
+                lang.get("color"),
+                prefix_cols,
+            ))
     return spec
 
 
@@ -1097,7 +1144,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
     av_h = avatar_data["rows"] * AVATAR_LH
 
     info_fs = 14.5
-    info_lh = 20.4
+    info_lh = 19.6
     info_cw = info_fs * 0.602
     info_w = RIGHT_COLS * info_cw
     info_h = (len(right_spec) - 1) * info_lh
@@ -1118,8 +1165,8 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
         idx for idx, item in enumerate(right_spec) if item[0] == "kv" and item[1] == "LinkedIn"
     )
     linkedin_y = info_top + linkedin_idx * info_lh
-    slice_y1 = int(round(linkedin_y - 15.0))
-    slice_y2 = int(round(linkedin_y + 27.0))
+    slice_y1 = int(round(linkedin_y - 14.0))
+    slice_y2 = int(round(linkedin_y + 25.0))
 
     # Build individual positioned avatar rows and right-column rows so each slice only embeds visible elements
     avatar_elems: list[tuple[float, str]] = []
@@ -1196,6 +1243,11 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
             ))
         elif kind == "lines":
             info_elems.append((y, _build_lines_row(item[1], item[2], right_x, y, info_w)))
+        elif kind == "langbar":
+            info_elems.append((
+                y,
+                _build_lang_bar_row(item[1], item[2], item[3], item[4], right_x, y, info_cw, info_w),
+            ))
 
     style_block = "\n".join([
         "<style>",

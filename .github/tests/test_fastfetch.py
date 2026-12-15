@@ -86,7 +86,7 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertNotIn("Public\u00a0Repos:", bot_svg)
         self.assertNotIn("(30d)", bot_svg)
 
-        # Verify Repos, PRs, Lines of Code, and Top Languages rows all share the exact 58-char line grid
+        # Verify Repos, PRs, and Lines of Code rows share the exact 58-char line grid
         tree = ET.fromstring(bot_svg)
         ns = {"svg": "http://www.w3.org/2000/svg"}
         info_texts = [
@@ -100,11 +100,26 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertEqual(stat_rows[0].index("|"), stat_rows[1].index("|"))
         self.assertEqual(stat_rows[0].index("|"), stat_rows[2].index("("))
 
-        lang_rows = [row for row in info_texts if "|" in row and not row.startswith((". Repos:", ". PRs:"))]
-        self.assertEqual(len(lang_rows), 2)
-        for row in lang_rows:
-            self.assertEqual(len(row), bf.RIGHT_COLS, f"Lang row length mismatch: {row!r}")
-            self.assertEqual(row.index("|"), stat_rows[0].index("|"))
+        # Verify Top 4 Languages are stacked vertically with energy bars and NO percentage text
+        top_langs = stats["top_languages"][:4]
+        lang_labels = [row for row in info_texts if any(row.startswith(f". {lg['name']}:") for lg in top_langs)]
+        self.assertEqual(len(lang_labels), len(top_langs))
+        for row in lang_labels:
+            self.assertNotIn("%", row)
+
+        bar_rects = tree.findall(".//svg:g[@class='mono info']/svg:rect", ns)
+        # 2 rects (track + fill) per language
+        self.assertEqual(len(bar_rects), 2 * len(top_langs))
+        tracks = [bar_rects[i] for i in range(0, len(bar_rects), 2)]
+        fills = [bar_rects[i + 1] for i in range(0, len(bar_rects), 2)]
+        track_xs = {r.attrib["x"] for r in tracks}
+        track_ws = {r.attrib["width"] for r in tracks}
+        self.assertEqual(len(track_xs), 1)
+        self.assertEqual(len(track_ws), 1)
+        track_w = float(tracks[0].attrib["width"])
+        for lg, fill_rect in zip(top_langs, fills):
+            expected_w = max(4.0, track_w * float(lg["pct"]) / 100.0)
+            self.assertAlmostEqual(float(fill_rect.attrib["width"]), expected_w, delta=0.2)
 
     def test_ignored_lockfiles_and_generated_assets(self) -> None:
         for ignored in (

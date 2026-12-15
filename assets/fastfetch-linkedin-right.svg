@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="551" height="42" viewBox="399 321 551 42" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="551" height="39" viewBox="399 310 551 39" role="img" aria-labelledby="title desc">
 <title id="title">LinkedIn — Võ Ngọc Thanh</title>
 <desc id="desc">Click to open Vo Ngoc Thanh&#x27;s LinkedIn profile.</desc>
 <style>
@@ -14,10 +14,10 @@
   .del { fill: #f85149; }
   .paren { fill: #8b949e; }
 </style>
-<rect x="0.5" y="0.5" width="949" height="541" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="949" height="561" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <g class="mono info">
-<text x="415.0" y="315.8" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Email:</tspan><tspan class="dot"> .............................. </tspan><tspan class="val">vntvlogs@gmail.com</tspan></text>
-<text x="415.0" y="336.2" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">LinkedIn:</tspan><tspan class="dot"> ...... </tspan><tspan class="val">linkedin.com/in/võ-ngọc-thanh-761067324</tspan></text>
-<text x="415.0" y="377.0" textLength="506.3" lengthAdjust="spacing"><tspan class="title">- GitHub Stats (Last 30 Days) </tspan><tspan class="dash">----------------------------</tspan></text>
+<text x="415.0" y="304.6" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">Email:</tspan><tspan class="dot"> .............................. </tspan><tspan class="val">vntvlogs@gmail.com</tspan></text>
+<text x="415.0" y="324.2" textLength="506.3" lengthAdjust="spacing"><tspan class="dot">. </tspan><tspan class="key">LinkedIn:</tspan><tspan class="dot"> ...... </tspan><tspan class="val">linkedin.com/in/võ-ngọc-thanh-761067324</tspan></text>
+<text x="415.0" y="363.4" textLength="506.3" lengthAdjust="spacing"><tspan class="title">- GitHub Stats (Last 30 Days) </tspan><tspan class="dash">----------------------------</tspan></text>
 </g>
 </svg>
