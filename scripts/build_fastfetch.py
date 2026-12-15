@@ -505,7 +505,7 @@ def prune_commit_cache(cache: dict, cutoff_dt: datetime) -> dict:
     return pruned
 
 
-def fetch_top_languages(token: str, limit: int = 4) -> list[dict]:
+def fetch_top_languages(token: str, limit: int = 5) -> list[dict]:
     """Aggregate language bytes across all non-fork public and private owned repositories."""
     totals: dict[str, int] = {}
     colors: dict[str, str | None] = {}
@@ -760,7 +760,7 @@ def refresh_github_stats(
         lines_deleted += c_del
 
     commit_cache = prune_commit_cache(commit_cache, prune_dt)
-    top_languages = fetch_top_languages(auth_token, limit=4)
+    top_languages = fetch_top_languages(auth_token, limit=5)
 
     return {
         "total_repos": total_repos,
@@ -1120,7 +1120,7 @@ def build_right_spec(stats: dict) -> list[tuple]:
             int(stats.get("lines_deleted_30d", 0)),
         ),
     ]
-    top_langs = (stats.get("top_languages") or [])[:4]
+    top_langs = (stats.get("top_languages") or [])[:5]
     if top_langs:
         prefix_cols = max(17, max(len(lang["name"]) for lang in top_langs) + 7)
         spec.append(("blank",))
@@ -1144,7 +1144,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
     av_h = avatar_data["rows"] * AVATAR_LH
 
     info_fs = 14.5
-    info_lh = 19.6
+    info_lh = 19.2
     info_cw = info_fs * 0.602
     info_w = RIGHT_COLS * info_cw
     info_h = (len(right_spec) - 1) * info_lh
@@ -1166,7 +1166,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
     )
     linkedin_y = info_top + linkedin_idx * info_lh
     slice_y1 = int(round(linkedin_y - 14.0))
-    slice_y2 = int(round(linkedin_y + 25.0))
+    slice_y2 = int(round(linkedin_y + 24.0))
 
     # Build individual positioned avatar rows and right-column rows so each slice only embeds visible elements
     avatar_elems: list[tuple[float, str]] = []

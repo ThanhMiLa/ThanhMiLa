@@ -100,8 +100,9 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertEqual(stat_rows[0].index("|"), stat_rows[1].index("|"))
         self.assertEqual(stat_rows[0].index("|"), stat_rows[2].index("("))
 
-        # Verify Top 4 Languages are stacked vertically with energy bars and NO percentage text
-        top_langs = stats["top_languages"][:4]
+        # Verify Top 5 Languages are stacked vertically with energy bars and NO percentage text
+        top_langs = stats["top_languages"][:5]
+        self.assertEqual(len(top_langs), 5)
         lang_labels = [row for row in info_texts if any(row.startswith(f". {lg['name']}:") for lg in top_langs)]
         self.assertEqual(len(lang_labels), len(top_langs))
         for row in lang_labels:
@@ -305,7 +306,7 @@ class FastfetchProfileTests(unittest.TestCase):
         self.assertIn("big_oid", updated["commit_cache"])
         self.assertIn("priv_oid_1", updated["commit_cache"])
         self.assertEqual(updated["commit_cache"]["big_oid"]["add"], 100)
-        self.assertEqual([lang["name"] for lang in updated["top_languages"]], ["Java", "Go", "TypeScript", "Kotlin"])
+        self.assertEqual([lang["name"] for lang in updated["top_languages"]], ["Java", "Go", "TypeScript", "Kotlin", "Python"])
         self.assertEqual(updated["top_languages"][0]["pct"], 50.0)
 
     def test_failed_refresh_preserves_previous_snapshot_in_non_strict_mode(self) -> None:
