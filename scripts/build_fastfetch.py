@@ -50,6 +50,11 @@ GITHUB_USER = "ThanhMiLa"
 WINDOW_DAYS = 30
 CACHE_RETENTION_DAYS = 35
 LOCKFILE_INSPECT_THRESHOLD = 400
+EXCLUDED_LANGUAGE_REPOSITORIES = frozenset({
+    "thanhmila/codelearning-frontend",
+    "thanhmila/source-fe-su26",
+    "thanhmila/smartflow_simulator",
+})
 
 # Lockfiles and generated artifacts excluded from 30-day LOC stats
 IGNORED_BASENAMES = frozenset({
@@ -514,6 +519,9 @@ def fetch_top_languages(token: str, limit: int = 5) -> list[dict]:
         data = fetch_graphql(OWNED_LANGUAGES_QUERY, {"cursor": cursor}, token)
         conn = (data.get("viewer") or {}).get("repositories") or {}
         for repo in conn.get("nodes") or []:
+            full_name = (repo.get("nameWithOwner") or "").lower()
+            if full_name in EXCLUDED_LANGUAGE_REPOSITORIES:
+                continue
             edges = (repo.get("languages") or {}).get("edges") or []
             for edge in edges:
                 size = int(edge.get("size", 0))

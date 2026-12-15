@@ -217,6 +217,21 @@ class FastfetchProfileTests(unittest.TestCase):
                                     "isPrivate": True,
                                     "languages": {"edges": [{"size": 2000, "node": {"name": "TypeScript", "color": "#3178c6"}}, {"size": 600, "node": {"name": "Kotlin", "color": "#A97BFF"}}, {"size": 400, "node": {"name": "Python", "color": "#3572A5"}}]},
                                 },
+                                {
+                                    "nameWithOwner": "ThanhMiLa/codelearning-frontend",
+                                    "isPrivate": True,
+                                    "languages": {"edges": [{"size": 999999, "node": {"name": "CSS", "color": "#563d7c"}}]},
+                                },
+                                {
+                                    "nameWithOwner": "ThanhMiLa/source-fe-su26",
+                                    "isPrivate": True,
+                                    "languages": {"edges": [{"size": 999999, "node": {"name": "HTML", "color": "#e34c26"}}]},
+                                },
+                                {
+                                    "nameWithOwner": "ThanhMiLa/smartflow_simulator",
+                                    "isPrivate": True,
+                                    "languages": {"edges": [{"size": 999999, "node": {"name": "Vue", "color": "#41b883"}}]},
+                                },
                             ],
                         }
                     }

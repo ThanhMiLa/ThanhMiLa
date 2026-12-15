@@ -3,47 +3,47 @@
   "commits_30d": 307,
   "prs_30d": 2,
   "issues_30d": 17,
-  "lines_added_30d": 159070,
-  "lines_deleted_30d": 93696,
-  "lines_net_30d": 65374,
+  "lines_added_30d": 159060,
+  "lines_deleted_30d": 93661,
+  "lines_net_30d": 65399,
   "active_repositories_30d": 7,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 43.52,
+      "pct": 49.36,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
-      "bytes": 3900213,
-      "pct": 32.89,
+      "bytes": 2525227,
+      "pct": 24.16,
       "color": "#3178c6"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 4.89,
+      "pct": 5.55,
       "color": "#A97BFF"
     },
     {
       "name": "Go",
       "bytes": 539952,
-      "pct": 4.55,
+      "pct": 5.17,
       "color": "#00ADD8"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.51,
+      "pct": 5.12,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-15T14:11:56+00:00",
-  "to": "2026-12-15T14:11:56+00:00",
-  "updated_at": "2026-12-15T14:11:56+00:00",
+  "from": "2026-11-15T14:29:02+00:00",
+  "to": "2026-12-15T14:29:02+00:00",
+  "updated_at": "2026-12-15T14:29:02+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
