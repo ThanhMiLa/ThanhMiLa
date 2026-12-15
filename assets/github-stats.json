@@ -11,39 +11,39 @@
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 49.36,
+      "pct": 49.29,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2525227,
-      "pct": 24.16,
+      "pct": 24.12,
       "color": "#3178c6"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 5.55,
+      "pct": 5.54,
       "color": "#A97BFF"
     },
     {
       "name": "Go",
-      "bytes": 539952,
-      "pct": 5.17,
+      "bytes": 549613,
+      "pct": 5.25,
       "color": "#00ADD8"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 5.12,
+      "pct": 5.11,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-15T14:38:08+00:00",
-  "to": "2026-12-15T14:38:08+00:00",
-  "updated_at": "2026-12-15T14:38:08+00:00",
+  "from": "2026-11-15T15:01:45+00:00",
+  "to": "2026-12-15T15:01:45+00:00",
+  "updated_at": "2026-12-15T15:01:45+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
