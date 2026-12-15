@@ -3,7 +3,7 @@
 <desc id="desc">Click to open Vo Ngoc Thanh&#x27;s LinkedIn profile.</desc>
 <style>
   .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-  .avatar { font-family: Menlo, SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 6.4px; font-weight: 700; }
+  .avatar { font-family: Menlo, SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", monospace; font-size: 6.75px; font-weight: 700; }
   .info { font-size: 14.5px; }
   .title { fill: #c9d1d9; }
   .dash { fill: #6e7681; }

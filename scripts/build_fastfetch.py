@@ -142,9 +142,9 @@ LANG_COLOR_OVERRIDES = {
 
 # Pure black-and-white grayscale ASCII portrait parameters (calibrated physical luminance + edge-aware)
 AVATAR_COLS = 92
-AVATAR_ROWS = 72
-AVATAR_FS = 6.4
-AVATAR_LH = 6.25
+AVATAR_ROWS = 78
+AVATAR_FS = 6.75
+AVATAR_LH = 6.6
 AVATAR_BG_LUM = 24.0
 AVATAR_CHARSET = ".'`,-_~^!;:|=+*/\\()[]<>oxvcnruaes0OQ#%8@"
 AVATAR_LEVELS = (46, 62, 78, 94, 112, 130, 148, 168, 188, 208, 226, 242, 255)
@@ -1159,8 +1159,8 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
 
     # Use width=950 so 42% (399px) and 58% (551px) are exact integers in the empty gutter
     width = 950
-    split_x = width * SPLIT_LEFT_PCT // 100  # 399px (avatar ends at ~381px, info starts at 415px)
-    left_x = 26.0
+    split_x = width * SPLIT_LEFT_PCT // 100  # 399px (avatar ends at ~386px, info starts at 415px)
+    left_x = 20.0
     right_x = 415.0
     content_h = max(av_h, info_h)
     height = int(round(content_h + 52.0))
