@@ -1,11 +1,11 @@
 {
   "total_repos": 19,
-  "commits_30d": 309,
+  "commits_30d": 311,
   "prs_30d": 2,
   "issues_30d": 17,
-  "lines_added_30d": 159208,
-  "lines_deleted_30d": 93778,
-  "lines_net_30d": 65430,
+  "lines_added_30d": 159228,
+  "lines_deleted_30d": 93832,
+  "lines_net_30d": 65396,
   "active_repositories_30d": 7,
   "top_languages": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "name": "Go",
-      "bytes": 549613,
+      "bytes": 549518,
       "pct": 5.25,
       "color": "#00ADD8"
     },
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-16T03:23:56+00:00",
-  "to": "2026-12-16T03:23:56+00:00",
-  "updated_at": "2026-12-16T03:23:56+00:00",
+  "from": "2026-11-16T06:01:51+00:00",
+  "to": "2026-12-16T06:01:51+00:00",
+  "updated_at": "2026-12-16T06:01:51+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1832,6 +1832,18 @@
       "del": 10,
       "date": "2026-12-16T03:23:16Z",
       "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "c10e03acf3228fe71700dc8400e85ca9cf053bd0": {
+      "add": 20,
+      "del": 20,
+      "date": "2026-12-16T04:08:39Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "50e9d4e7336892e61bd893a7b668826cf42a0baf": {
+      "add": 0,
+      "del": 34,
+      "date": "2026-12-16T03:38:10Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
     }
   }
 }
