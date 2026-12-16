@@ -1,29 +1,29 @@
 {
   "total_repos": 19,
-  "commits_30d": 321,
+  "commits_30d": 322,
   "prs_30d": 2,
   "issues_30d": 17,
-  "lines_added_30d": 162358,
-  "lines_deleted_30d": 93804,
-  "lines_net_30d": 68554,
+  "lines_added_30d": 158415,
+  "lines_deleted_30d": 93278,
+  "lines_net_30d": 65137,
   "active_repositories_30d": 7,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 48.85,
+      "pct": 48.78,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2525227,
-      "pct": 23.91,
+      "pct": 23.87,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 643026,
-      "pct": 6.09,
+      "bytes": 658345,
+      "pct": 6.22,
       "color": "#00ADD8"
     },
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-16T18:01:55+00:00",
-  "to": "2026-12-16T18:01:55+00:00",
-  "updated_at": "2026-12-16T18:01:55+00:00",
+  "from": "2026-11-16T21:01:57+00:00",
+  "to": "2026-12-16T21:01:57+00:00",
+  "updated_at": "2026-12-16T21:01:57+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1903,6 +1903,12 @@
       "add": 9,
       "del": 9,
       "date": "2026-12-16T13:43:52Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "58b592903bcbdaae2e9335f91e719ac8094288b6": {
+      "add": 536,
+      "del": 45,
+      "date": "2026-12-16T18:47:55Z",
       "repo": "ThanhMiLa/vina-dev-jobs"
     }
   }
