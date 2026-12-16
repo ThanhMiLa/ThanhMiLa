@@ -76,8 +76,10 @@ class FastfetchProfileTests(unittest.TestCase):
         bot_svg = slices[bf.SLICE_BOTTOM]
 
         self.assertIn("Vo\u00a0Ngoc\u00a0Thanh\u00a0(21)", top_svg)
-        self.assertIn("Work:", top_svg)
-        self.assertIn("FPT\u00a0Software", top_svg)
+        self.assertNotIn("Work:", top_svg)
+        self.assertNotIn("FPT\u00a0Software", top_svg)
+        self.assertIn("DevOps\u00a0&amp;\u00a0Tools:", top_svg)
+        self.assertIn("Docker,\u00a0VPS,\u00a0Vercel,\u00a0GitHub\u00a0Actions", top_svg)
         self.assertIn("LinkedIn:", mid_r_svg)
         self.assertIn("linkedin.com/in/võ-ngọc-thanh-761067324", mid_r_svg)
         self.assertIn("GitHub\u00a0Stats\u00a0(Last\u00a030\u00a0Days)", bot_svg)
