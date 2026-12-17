@@ -1,49 +1,49 @@
 {
   "total_repos": 19,
-  "commits_30d": 321,
+  "commits_30d": 333,
   "prs_30d": 2,
   "issues_30d": 14,
-  "lines_added_30d": 158415,
-  "lines_deleted_30d": 93278,
-  "lines_net_30d": 65137,
+  "lines_added_30d": 162395,
+  "lines_deleted_30d": 92025,
+  "lines_net_30d": 70370,
   "active_repositories_30d": 7,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 48.78,
+      "pct": 48.03,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2525227,
-      "pct": 23.87,
+      "pct": 23.51,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 658345,
-      "pct": 6.22,
+      "bytes": 821316,
+      "pct": 7.65,
       "color": "#00ADD8"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 5.49,
+      "pct": 5.4,
       "color": "#A97BFF"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 5.06,
+      "pct": 4.98,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-17T06:01:50+00:00",
-  "to": "2026-12-17T06:01:50+00:00",
-  "updated_at": "2026-12-17T06:01:50+00:00",
+  "from": "2026-11-17T09:01:55+00:00",
+  "to": "2026-12-17T09:01:55+00:00",
+  "updated_at": "2026-12-17T09:01:55+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1909,6 +1909,78 @@
       "add": 536,
       "del": 45,
       "date": "2026-12-16T18:47:55Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "3fb46f7e398b3024bed1f997c1cfb416d0792821": {
+      "add": 584,
+      "del": 0,
+      "date": "2026-12-17T07:35:09Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "3f4c25021246cf9985c915efb1eb00380982b298": {
+      "add": 603,
+      "del": 0,
+      "date": "2026-12-17T07:35:09Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "539d662a1e7af75fb08d6dbe5f38c93f3cf04e07": {
+      "add": 577,
+      "del": 0,
+      "date": "2026-12-17T07:35:09Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "d1266c311a4dccde5ed98c6f7b711a89766e0bf9": {
+      "add": 585,
+      "del": 0,
+      "date": "2026-12-17T06:50:35Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "a404a7c7c8d82b7887ed134909fb31893d8bd24d": {
+      "add": 1203,
+      "del": 0,
+      "date": "2026-12-17T06:50:35Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "fc4af4d244279a3c8dc1403be2d72b358e44caef": {
+      "add": 421,
+      "del": 0,
+      "date": "2026-12-17T06:50:35Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "58bbb37d879f31d50286e0983d400f72ebf110f9": {
+      "add": 1215,
+      "del": 0,
+      "date": "2026-12-17T06:50:35Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "23a286a8ad7324d93ac99db2325f44592b479ae6": {
+      "add": 35,
+      "del": 4,
+      "date": "2026-12-17T07:35:13Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "dd42585f341c159e3ceb16974d116189609948ee": {
+      "add": 173,
+      "del": 0,
+      "date": "2026-12-17T07:35:05Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "c0db62cdd2ce2e23a5d10a52307aef105b381a96": {
+      "add": 250,
+      "del": 1,
+      "date": "2026-12-17T07:35:01Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "3bc61fe7f893e4eb4e2156c013c6481b5c800fe1": {
+      "add": 56,
+      "del": 12,
+      "date": "2026-12-17T06:50:35Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "fef18d7ad465f95c157d7bc996122ecb9cc6d8ea": {
+      "add": 294,
+      "del": 28,
+      "date": "2026-12-17T06:50:35Z",
       "repo": "ThanhMiLa/vina-dev-jobs"
     }
   }
