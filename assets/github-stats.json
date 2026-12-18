@@ -1,49 +1,49 @@
 {
   "total_repos": 19,
-  "commits_30d": 317,
+  "commits_30d": 318,
   "prs_30d": 2,
   "issues_30d": 14,
-  "lines_added_30d": 166690,
-  "lines_deleted_30d": 91672,
-  "lines_net_30d": 75018,
+  "lines_added_30d": 166707,
+  "lines_deleted_30d": 91688,
+  "lines_net_30d": 75019,
   "active_repositories_30d": 7,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 48.03,
+      "pct": 47.25,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2525227,
-      "pct": 23.51,
+      "pct": 23.13,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 821316,
-      "pct": 7.65,
+      "bytes": 998614,
+      "pct": 9.15,
       "color": "#00ADD8"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 5.4,
+      "pct": 5.31,
       "color": "#A97BFF"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.98,
+      "pct": 4.9,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-18T06:01:48+00:00",
-  "to": "2026-12-18T06:01:48+00:00",
-  "updated_at": "2026-12-18T06:01:48+00:00",
+  "from": "2026-11-18T09:02:16+00:00",
+  "to": "2026-12-18T09:02:16+00:00",
+  "updated_at": "2026-12-18T09:02:16+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -2035,6 +2035,12 @@
       "add": 0,
       "del": 0,
       "date": "2026-12-18T05:20:20Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "970920835fc07ac6937ae8b5491ceb0ced522166": {
+      "add": 19,
+      "del": 18,
+      "date": "2026-12-18T07:36:45Z",
       "repo": "ThanhMiLa/vina-dev-jobs"
     }
   }
