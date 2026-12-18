@@ -3,9 +3,9 @@
   "commits_30d": 318,
   "prs_30d": 2,
   "issues_30d": 14,
-  "lines_added_30d": 166707,
-  "lines_deleted_30d": 91688,
-  "lines_net_30d": 75019,
+  "lines_added_30d": 166099,
+  "lines_deleted_30d": 91423,
+  "lines_net_30d": 74676,
   "active_repositories_30d": 7,
   "top_languages": [
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-18T09:02:16+00:00",
-  "to": "2026-12-18T09:02:16+00:00",
-  "updated_at": "2026-12-18T09:02:16+00:00",
+  "from": "2026-11-18T12:02:19+00:00",
+  "to": "2026-12-18T12:02:19+00:00",
+  "updated_at": "2026-12-18T12:02:19+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
