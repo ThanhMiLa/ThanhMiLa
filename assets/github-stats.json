@@ -1,11 +1,11 @@
 {
   "total_repos": 19,
-  "commits_30d": 308,
+  "commits_30d": 317,
   "prs_30d": 2,
   "issues_30d": 14,
-  "lines_added_30d": 160278,
-  "lines_deleted_30d": 91205,
-  "lines_net_30d": 69073,
+  "lines_added_30d": 166690,
+  "lines_deleted_30d": 91672,
+  "lines_net_30d": 75018,
   "active_repositories_30d": 7,
   "top_languages": [
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-18T03:02:00+00:00",
-  "to": "2026-12-18T03:02:00+00:00",
-  "updated_at": "2026-12-18T03:02:00+00:00",
+  "from": "2026-11-18T05:56:07+00:00",
+  "to": "2026-12-18T05:56:07+00:00",
+  "updated_at": "2026-12-18T05:56:07+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1981,6 +1981,60 @@
       "add": 294,
       "del": 28,
       "date": "2026-12-17T06:50:35Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "3a5a344dc0e1415d967bfbcaeadba25a0d2dc806": {
+      "add": 630,
+      "del": 106,
+      "date": "2026-12-18T05:20:20Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "41e072c57d7a3c52c598ff399670c831afda25cb": {
+      "add": 2076,
+      "del": 4,
+      "date": "2026-12-18T05:20:20Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "67a00ad27e44aafa2df8f8b2a1fd42babc9cd2eb": {
+      "add": 975,
+      "del": 5,
+      "date": "2026-12-18T05:20:20Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "a545c52d199feeb1c364fe34731d0f3128cbe397": {
+      "add": 1401,
+      "del": 146,
+      "date": "2026-12-18T05:20:20Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "a0d6175e24f2efe22e96621e0979b9484ab0744f": {
+      "add": 976,
+      "del": 254,
+      "date": "2026-12-18T05:20:20Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "5810bde5adf702161c0356e1e1a510562c395d2b": {
+      "add": 147,
+      "del": 6,
+      "date": "2026-12-18T05:52:51Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "f90e5330fcefbffb6945bc7a577d0a67b771fa6e": {
+      "add": 7,
+      "del": 2,
+      "date": "2026-12-18T05:45:44Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "c6168dc67b26ad7a8d646bdf3a9d80cd47aaad75": {
+      "add": 334,
+      "del": 7,
+      "date": "2026-12-18T05:40:52Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "5d1afbef134ae136b81c48b0e9387d0981e24e5c": {
+      "add": 0,
+      "del": 0,
+      "date": "2026-12-18T05:20:20Z",
       "repo": "ThanhMiLa/vina-dev-jobs"
     }
   }
