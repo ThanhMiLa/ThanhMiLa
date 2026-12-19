@@ -1,11 +1,11 @@
 {
   "total_repos": 19,
-  "commits_30d": 306,
+  "commits_30d": 309,
   "prs_30d": 2,
   "issues_30d": 12,
-  "lines_added_30d": 183484,
-  "lines_deleted_30d": 93132,
-  "lines_net_30d": 90352,
+  "lines_added_30d": 183961,
+  "lines_deleted_30d": 93408,
+  "lines_net_30d": 90553,
   "active_repositories_30d": 7,
   "top_languages": [
     {
@@ -16,14 +16,14 @@
     },
     {
       "name": "TypeScript",
-      "bytes": 2735474,
-      "pct": 23.86,
+      "bytes": 2732641,
+      "pct": 23.83,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 1331464,
-      "pct": 11.61,
+      "bytes": 1334274,
+      "pct": 11.64,
       "color": "#00ADD8"
     },
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-19T03:02:07+00:00",
-  "to": "2026-12-19T03:02:07+00:00",
-  "updated_at": "2026-12-19T03:02:07+00:00",
+  "from": "2026-11-19T06:01:57+00:00",
+  "to": "2026-12-19T06:01:57+00:00",
+  "updated_at": "2026-12-19T06:01:57+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -2155,6 +2155,24 @@
       "add": 215,
       "del": 63,
       "date": "2026-12-18T18:11:15Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "35a7724d947bbaf1a9d78f4c803eec059c71389c": {
+      "add": 36,
+      "del": 256,
+      "date": "2026-12-19T03:26:27Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "2626348a2a04d22c09b7b520e768236e5c5b1b0c": {
+      "add": 92,
+      "del": 3,
+      "date": "2026-12-19T03:26:24Z",
+      "repo": "ThanhMiLa/vina-dev-jobs"
+    },
+    "adb3f89a4c3a7997472a44a679489f483a4e7ef3": {
+      "add": 349,
+      "del": 17,
+      "date": "2026-12-18T18:35:16Z",
       "repo": "ThanhMiLa/vina-dev-jobs"
     }
   }
