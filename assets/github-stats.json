@@ -3,9 +3,9 @@
   "commits_30d": 291,
   "prs_30d": 2,
   "issues_30d": 11,
-  "lines_added_30d": 176791,
-  "lines_deleted_30d": 68362,
-  "lines_net_30d": 108429,
+  "lines_added_30d": 176162,
+  "lines_deleted_30d": 68198,
+  "lines_net_30d": 107964,
   "active_repositories_30d": 7,
   "top_languages": [
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-21T18:01:58+00:00",
-  "to": "2026-12-21T18:01:58+00:00",
-  "updated_at": "2026-12-21T18:01:58+00:00",
+  "from": "2026-11-21T21:01:59+00:00",
+  "to": "2026-12-21T21:01:59+00:00",
+  "updated_at": "2026-12-21T21:01:59+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -937,60 +937,6 @@
       "add": 1704,
       "del": 1067,
       "date": "2026-11-17T08:39:08Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "3b918a6a4f80c15c9d73804f3e3c8774858d98b4": {
-      "add": 36,
-      "del": 35,
-      "date": "2026-11-16T20:52:14Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "0e3f6ff2e05085705df9406b71159120b2c394b2": {
-      "add": 367,
-      "del": 28,
-      "date": "2026-11-16T20:45:31Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "65a9c0126f7aa18d78e44534df8945ed02a78633": {
-      "add": 17,
-      "del": 35,
-      "date": "2026-11-16T20:39:39Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "b7622c522c24799db247258333d694f8a69aeffe": {
-      "add": 61,
-      "del": 3,
-      "date": "2026-11-16T20:30:08Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "e5626c13812609ca74b132ff1f3e8bdce6294295": {
-      "add": 63,
-      "del": 0,
-      "date": "2026-11-16T20:28:15Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "f3e8f91de2212e28672c230fc22593b88a9ddccf": {
-      "add": 26,
-      "del": 9,
-      "date": "2026-11-16T20:28:06Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "6946e80c228c1decab01786d6c5a789e4079bb04": {
-      "add": 1987,
-      "del": 32,
-      "date": "2026-11-16T20:03:34Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "60a75481e91e9318ffa6119000cd73b1236607c7": {
-      "add": 1695,
-      "del": 17,
-      "date": "2026-11-16T19:47:37Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "fd4ab9d8c85b5250a25577a30b985bdbc43a8fac": {
-      "add": 227,
-      "del": 412,
-      "date": "2026-11-16T18:12:20Z",
       "repo": "ThanhMiLa/reallive"
     },
     "6a1462a73fe216d6c302306eb4dee4ccf0020398": {
