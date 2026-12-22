@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-22T12:02:14+00:00",
-  "to": "2026-12-22T12:02:14+00:00",
-  "updated_at": "2026-12-22T12:02:14+00:00",
+  "from": "2026-11-22T15:01:59+00:00",
+  "to": "2026-12-22T15:01:59+00:00",
+  "updated_at": "2026-12-22T15:01:59+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1387,60 +1387,6 @@
       "add": 151,
       "del": 119,
       "date": "2026-11-17T18:32:16Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "b45eefceccb57cfedfef4653739b575f3291ab2d": {
-      "add": 2,
-      "del": 0,
-      "date": "2026-11-17T13:20:42Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "e182ad3b8752b7836cf458bc3307ad341140358a": {
-      "add": 9,
-      "del": 9,
-      "date": "2026-11-17T13:14:34Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "701e1ed67d9c1cbed4e461092383b01b1dba2c76": {
-      "add": 112,
-      "del": 125,
-      "date": "2026-11-17T13:08:34Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "1b753f8936fc8f781b0df0ad6a16d6865af1804c": {
-      "add": 46,
-      "del": 53,
-      "date": "2026-11-17T12:25:27Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "ff12941b164a16f8fa318e9a3affb4abe3b8e135": {
-      "add": 8,
-      "del": 9,
-      "date": "2026-11-17T12:16:04Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "d2a4be23447b56930e3a6dffd4274e434f526a2f": {
-      "add": 9,
-      "del": 7,
-      "date": "2026-11-17T12:14:38Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "3e8878fbd9ae9679bf06bb35321b2631d5676895": {
-      "add": 1,
-      "del": 2,
-      "date": "2026-11-17T12:13:11Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "68b526338cf28253f90e3797ad414a04688a5d8e": {
-      "add": 12,
-      "del": 16,
-      "date": "2026-11-17T12:11:22Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "9509072fc3df52c7d8ff7e22fe92241ffbb05618": {
-      "add": 15,
-      "del": 6,
-      "date": "2026-11-17T12:09:09Z",
       "repo": "ThanhMiLa/ThanhMiLa"
     },
     "dc242b9847eca4d62da21f48c7f6e03565291f8c": {
