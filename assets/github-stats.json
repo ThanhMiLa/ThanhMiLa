@@ -11,39 +11,39 @@
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 44.22,
+      "pct": 44.05,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
-      "bytes": 2739393,
-      "pct": 23.48,
+      "bytes": 2738660,
+      "pct": 23.38,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 1530416,
-      "pct": 13.12,
+      "bytes": 1573313,
+      "pct": 13.43,
       "color": "#00ADD8"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 4.97,
+      "pct": 4.95,
       "color": "#A97BFF"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.58,
+      "pct": 4.57,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-22T09:02:26+00:00",
-  "to": "2026-12-22T09:02:26+00:00",
-  "updated_at": "2026-12-22T09:02:26+00:00",
+  "from": "2026-11-22T12:02:14+00:00",
+  "to": "2026-12-22T12:02:14+00:00",
+  "updated_at": "2026-12-22T12:02:14+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1441,24 +1441,6 @@
       "add": 15,
       "del": 6,
       "date": "2026-11-17T12:09:09Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "1989a8e6cfd5fa99692d2cbb3f0cb62e42e6f731": {
-      "add": 6,
-      "del": 6,
-      "date": "2026-11-17T11:34:15Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "bd4b6a3fbfc843e52ad4cdec605702e89276685b": {
-      "add": 46,
-      "del": 44,
-      "date": "2026-11-17T11:29:30Z",
-      "repo": "ThanhMiLa/ThanhMiLa"
-    },
-    "fb33b5699b7828e95a799a7bbeb454d657492652": {
-      "add": 23,
-      "del": 23,
-      "date": "2026-11-17T11:26:10Z",
       "repo": "ThanhMiLa/ThanhMiLa"
     },
     "dc242b9847eca4d62da21f48c7f6e03565291f8c": {
