@@ -3,27 +3,27 @@
   "commits_30d": 284,
   "prs_30d": 2,
   "issues_30d": 8,
-  "lines_added_30d": 179999,
-  "lines_deleted_30d": 69651,
-  "lines_net_30d": 110348,
+  "lines_added_30d": 180768,
+  "lines_deleted_30d": 70385,
+  "lines_net_30d": 110383,
   "active_repositories_30d": 7,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 43.61,
+      "pct": 43.53,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
-      "bytes": 2783080,
-      "pct": 23.52,
+      "bytes": 2784177,
+      "pct": 23.49,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 1647181,
-      "pct": 13.92,
+      "bytes": 1667646,
+      "pct": 14.07,
       "color": "#00ADD8"
     },
     {
@@ -35,15 +35,15 @@
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.52,
+      "pct": 4.51,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-24T03:02:24+00:00",
-  "to": "2026-12-24T03:02:24+00:00",
-  "updated_at": "2026-12-24T03:02:24+00:00",
+  "from": "2026-11-24T06:02:01+00:00",
+  "to": "2026-12-24T06:02:01+00:00",
+  "updated_at": "2026-12-24T06:02:01+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -2047,6 +2047,60 @@
       "add": 188,
       "del": 5,
       "date": "2026-12-24T01:17:18Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "4023f121125bdbcb36c9f97166094e92aa22d440": {
+      "add": 412,
+      "del": 342,
+      "date": "2026-12-24T03:14:58Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "c6ca1ae147f1f25e7352c0c3c4b5c0cb43ab5741": {
+      "add": 399,
+      "del": 79,
+      "date": "2026-12-24T03:23:57Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "86ddc5e205980c8b63bc72d519887d6713fafcd4": {
+      "add": 64,
+      "del": 19,
+      "date": "2026-12-24T04:14:01Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "87b524c0bc6239b4c345d96aa861fcd04ac65ece": {
+      "add": 12,
+      "del": 12,
+      "date": "2026-12-24T03:23:57Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "ef904410cbde0bebaac0921de1a4030a2f42c56f": {
+      "add": 184,
+      "del": 184,
+      "date": "2026-12-24T03:23:57Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "7df9a2d957416a82512fd6b9383b08141a19b55b": {
+      "add": 26,
+      "del": 11,
+      "date": "2026-12-24T03:15:13Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "a2c013776c09712bdac3c8ee069d8b4b825eda2d": {
+      "add": 102,
+      "del": 21,
+      "date": "2026-12-24T03:15:09Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "e1a1d31e2e7240ad268971cf26c489aea95ac9c7": {
+      "add": 76,
+      "del": 137,
+      "date": "2026-12-24T03:15:05Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "5b01d94d932a3907079099e9ed84539b23d03580": {
+      "add": 61,
+      "del": 6,
+      "date": "2026-12-24T03:14:41Z",
       "repo": "ThanhMiLa/dev-viet"
     }
   }
