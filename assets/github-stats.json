@@ -3,47 +3,47 @@
   "commits_30d": 238,
   "prs_30d": 1,
   "issues_30d": 7,
-  "lines_added_30d": 168908,
-  "lines_deleted_30d": 67852,
-  "lines_net_30d": 101056,
+  "lines_added_30d": 146214,
+  "lines_deleted_30d": 67953,
+  "lines_net_30d": 78261,
   "active_repositories_30d": 7,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 43.21,
+      "pct": 43.0,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2813227,
-      "pct": 23.56,
+      "pct": 23.44,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 1726332,
-      "pct": 14.46,
+      "bytes": 1784858,
+      "pct": 14.87,
       "color": "#00ADD8"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 4.86,
+      "pct": 4.84,
       "color": "#A97BFF"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.48,
+      "pct": 4.46,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-26T15:02:11+00:00",
-  "to": "2026-12-26T15:02:11+00:00",
-  "updated_at": "2026-12-26T15:02:11+00:00",
+  "from": "2026-11-26T17:33:15+00:00",
+  "to": "2026-12-26T17:33:15+00:00",
+  "updated_at": "2026-12-26T17:33:15+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1903,6 +1903,24 @@
       "add": 0,
       "del": 5,
       "date": "2026-12-25T03:30:00Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "7b9c50f19f69b9d3d950189577510456e585ab16": {
+      "add": 837,
+      "del": 93,
+      "date": "2026-12-26T15:55:27Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "647e13566dfab42fda63881ae2f785e3f1eb6f2f": {
+      "add": 878,
+      "del": 5,
+      "date": "2026-12-26T15:55:27Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "5f12aac07b42b709aa0c018b688c31e5dcc03bb3": {
+      "add": 68,
+      "del": 28,
+      "date": "2026-12-26T15:55:27Z",
       "repo": "ThanhMiLa/dev-viet"
     }
   }
