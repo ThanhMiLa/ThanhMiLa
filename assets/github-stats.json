@@ -1,11 +1,11 @@
 {
   "total_repos": 19,
-  "commits_30d": 218,
+  "commits_30d": 224,
   "prs_30d": 4,
   "issues_30d": 6,
-  "lines_added_30d": 89219,
-  "lines_deleted_30d": 24970,
-  "lines_net_30d": 64249,
+  "lines_added_30d": 102022,
+  "lines_deleted_30d": 25924,
+  "lines_net_30d": 76098,
   "active_repositories_30d": 6,
   "top_languages": [
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-30T09:02:18+00:00",
-  "to": "2026-12-30T09:02:18+00:00",
-  "updated_at": "2026-12-30T09:02:18+00:00",
+  "from": "2026-11-30T12:02:03+00:00",
+  "to": "2026-12-30T12:02:03+00:00",
+  "updated_at": "2026-12-30T12:02:03+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -423,18 +423,6 @@
       "date": "2026-11-29T10:45:07Z",
       "repo": "ThanhMiLa/reallive"
     },
-    "d0653e63a86d5b393b7b5f9650afb8c0027089ec": {
-      "add": 1069,
-      "del": 788,
-      "date": "2026-11-25T09:49:19Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "7483c074fd91b19ede7e403579483c61158ce3bf": {
-      "add": 30,
-      "del": 5,
-      "date": "2026-11-25T09:49:06Z",
-      "repo": "ThanhMiLa/reallive"
-    },
     "6a1462a73fe216d6c302306eb4dee4ccf0020398": {
       "add": 3,
       "del": 1,
@@ -788,12 +776,6 @@
       "del": 0,
       "date": "2026-12-10T09:02:26Z",
       "repo": "ThanhMiLa/e-commerce-go-lang"
-    },
-    "b67333f4972da758d6df8ab71b2e3d0b8abeb6f9": {
-      "add": 336,
-      "del": 0,
-      "date": "2026-11-25T09:25:58Z",
-      "repo": "ThanhMiLa/software-engineering-notes-thanhmila"
     },
     "d7b3f3c7acca031c41ab7ac81382c23d55c5b428": {
       "add": 1538,
@@ -1681,6 +1663,36 @@
       "add": 221,
       "del": 13,
       "date": "2026-12-30T06:03:25Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "5058bd64a9f53afe14bc88c54e89d40012c751a7": {
+      "add": 1355,
+      "del": 89,
+      "date": "2026-12-30T10:37:23Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "44acd6753a770e374b54fd7ef6a13fb0f1f38bba": {
+      "add": 1603,
+      "del": 150,
+      "date": "2026-12-30T09:32:52Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "2abfb357a4089848cda66cd4d1aa5cb90b0950d0": {
+      "add": 9428,
+      "del": 714,
+      "date": "2026-12-29T16:11:57Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "d3c88b17ec19d373c9307ded458d3677bdc6dc5e": {
+      "add": 62,
+      "del": 0,
+      "date": "2026-12-30T10:37:23Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "6807d4a66cfa82c67671e76c86d33935ff3c7450": {
+      "add": 355,
+      "del": 1,
+      "date": "2026-12-30T10:37:23Z",
       "repo": "ThanhMiLa/dev-viet"
     }
   }
