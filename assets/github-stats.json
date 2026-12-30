@@ -1,10 +1,10 @@
 {
   "total_repos": 19,
-  "commits_30d": 224,
+  "commits_30d": 225,
   "prs_30d": 4,
   "issues_30d": 6,
-  "lines_added_30d": 102022,
-  "lines_deleted_30d": 25924,
+  "lines_added_30d": 102028,
+  "lines_deleted_30d": 25930,
   "lines_net_30d": 76098,
   "active_repositories_30d": 6,
   "top_languages": [
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-30T15:01:59+00:00",
-  "to": "2026-12-30T15:01:59+00:00",
-  "updated_at": "2026-12-30T15:01:59+00:00",
+  "from": "2026-11-30T18:02:21+00:00",
+  "to": "2026-12-30T18:02:21+00:00",
+  "updated_at": "2026-12-30T18:02:21+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1694,6 +1694,12 @@
       "del": 1,
       "date": "2026-12-30T10:37:23Z",
       "repo": "ThanhMiLa/dev-viet"
+    },
+    "bd838b1c8cf9146c337fa497af0da3ddee20c300": {
+      "add": 6,
+      "del": 6,
+      "date": "2026-12-30T15:15:19Z",
+      "repo": "ThanhMiLa/swarm-agent"
     }
   }
 }
