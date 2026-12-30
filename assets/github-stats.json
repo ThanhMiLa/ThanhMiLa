@@ -1,49 +1,49 @@
 {
   "total_repos": 19,
-  "commits_30d": 212,
-  "prs_30d": 2,
+  "commits_30d": 218,
+  "prs_30d": 4,
   "issues_30d": 6,
-  "lines_added_30d": 86907,
-  "lines_deleted_30d": 24868,
-  "lines_net_30d": 62039,
+  "lines_added_30d": 89219,
+  "lines_deleted_30d": 24970,
+  "lines_net_30d": 64249,
   "active_repositories_30d": 6,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 42.78,
+      "pct": 42.51,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2846541,
-      "pct": 23.6,
+      "pct": 23.45,
       "color": "#3178c6"
     },
     {
       "name": "Go",
-      "bytes": 1814183,
-      "pct": 15.04,
+      "bytes": 1889952,
+      "pct": 15.57,
       "color": "#00ADD8"
     },
     {
       "name": "Kotlin",
       "bytes": 580208,
-      "pct": 4.81,
+      "pct": 4.78,
       "color": "#A97BFF"
     },
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.43,
+      "pct": 4.41,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-30T06:02:22+00:00",
-  "to": "2026-12-30T06:02:22+00:00",
-  "updated_at": "2026-12-30T06:02:22+00:00",
+  "from": "2026-11-30T09:02:18+00:00",
+  "to": "2026-12-30T09:02:18+00:00",
+  "updated_at": "2026-12-30T09:02:18+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -433,66 +433,6 @@
       "add": 30,
       "del": 5,
       "date": "2026-11-25T09:49:06Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "91648c2df7cbcb627f6b75abec79855607e4adc5": {
-      "add": 541,
-      "del": 3,
-      "date": "2026-11-25T08:58:56Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "ffcb06d8780d0762e51dcdde350a38cb498ba25d": {
-      "add": 15,
-      "del": 15,
-      "date": "2026-11-25T08:56:49Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "7eb7b873147c98f9572c2913573abc4b83cb94a6": {
-      "add": 73,
-      "del": 1,
-      "date": "2026-11-25T08:29:05Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "ed16fbb49df990eacdaeb5c2e93c3a31948655b5": {
-      "add": 82,
-      "del": 12,
-      "date": "2026-11-25T08:28:47Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "d5e50912b4d6b2d6f9e4a2810ef40e9e62f27a92": {
-      "add": 160,
-      "del": 0,
-      "date": "2026-11-25T08:21:53Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "9529c0a887b3dcd2a5d9a646fd7abd2a5ea18cc6": {
-      "add": 61,
-      "del": 0,
-      "date": "2026-11-25T08:12:04Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "dea7f353011f90c183e8010d87a061f1b8258734": {
-      "add": 829,
-      "del": 4,
-      "date": "2026-11-25T08:00:02Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "25a9643d25bca562454a1a503e9130dfc4968546": {
-      "add": 1331,
-      "del": 0,
-      "date": "2026-11-25T07:58:30Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "05e404566584937fb9949591ba2fe40bef0eb784": {
-      "add": 1,
-      "del": 2,
-      "date": "2026-11-25T07:17:38Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "6a74488d13a01dcaf82c6e63323987a97af66740": {
-      "add": 200,
-      "del": 44,
-      "date": "2026-11-25T07:15:02Z",
       "repo": "ThanhMiLa/reallive"
     },
     "6a1462a73fe216d6c302306eb4dee4ccf0020398": {
@@ -1723,6 +1663,24 @@
       "add": 647,
       "del": 99,
       "date": "2026-12-30T05:38:38Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "8e62fb088fe9be971473ebbbbfe1df1af4a852f5": {
+      "add": 3,
+      "del": 1,
+      "date": "2026-12-30T06:43:14Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "87457bbbb0c08a32b2a73345db72e33e34566e89": {
+      "add": 2088,
+      "del": 88,
+      "date": "2026-12-29T17:06:03Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "69b690aee4ea9b89127fb9afbbade23ef7a00b9f": {
+      "add": 221,
+      "del": 13,
+      "date": "2026-12-30T06:03:25Z",
       "repo": "ThanhMiLa/dev-viet"
     }
   }
