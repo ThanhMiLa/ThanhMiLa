@@ -3,9 +3,9 @@
   "commits_30d": 211,
   "prs_30d": 1,
   "issues_30d": 6,
-  "lines_added_30d": 89169,
-  "lines_deleted_30d": 24904,
-  "lines_net_30d": 64265,
+  "lines_added_30d": 87620,
+  "lines_deleted_30d": 24901,
+  "lines_net_30d": 62719,
   "active_repositories_30d": 6,
   "top_languages": [
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-30T00:01:59+00:00",
-  "to": "2026-12-30T00:01:59+00:00",
-  "updated_at": "2026-12-30T00:01:59+00:00",
+  "from": "2026-11-30T03:02:02+00:00",
+  "to": "2026-12-30T03:02:02+00:00",
+  "updated_at": "2026-12-30T03:02:02+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -529,12 +529,6 @@
       "add": 1265,
       "del": 691,
       "date": "2026-11-25T04:39:07Z",
-      "repo": "ThanhMiLa/reallive"
-    },
-    "a058363511d4fb4b880708b58bec0729c05f5f00": {
-      "add": 3,
-      "del": 2,
-      "date": "2026-11-25T02:07:45Z",
       "repo": "ThanhMiLa/reallive"
     },
     "6a1462a73fe216d6c302306eb4dee4ccf0020398": {
