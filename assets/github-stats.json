@@ -2,7 +2,7 @@
   "total_repos": 19,
   "commits_30d": 227,
   "prs_30d": 6,
-  "issues_30d": 5,
+  "issues_30d": 8,
   "lines_added_30d": 104533,
   "lines_deleted_30d": 27638,
   "lines_net_30d": 76895,
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-12-01T09:02:11+00:00",
-  "to": "2026-12-31T09:02:11+00:00",
-  "updated_at": "2026-12-31T09:02:11+00:00",
+  "from": "2026-12-01T12:02:00+00:00",
+  "to": "2026-12-31T12:02:00+00:00",
+  "updated_at": "2026-12-31T12:02:00+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -475,12 +475,6 @@
       "add": 135,
       "del": 0,
       "date": "2026-11-26T17:50:24Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "df4e40d37110659df7b474ad46e17ab2f7eab6c4": {
-      "add": 24,
-      "del": 14,
-      "date": "2026-11-26T09:13:33Z",
       "repo": "ThanhMiLa/swarm-agent"
     },
     "6456530035ba4e2ea653bc95e18c031bfb29760c": {
