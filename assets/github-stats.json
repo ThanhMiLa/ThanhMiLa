@@ -1,8 +1,8 @@
 {
   "total_repos": 19,
-  "commits_30d": 230,
+  "commits_30d": 221,
   "prs_30d": 4,
-  "issues_30d": 6,
+  "issues_30d": 5,
   "lines_added_30d": 104105,
   "lines_deleted_30d": 27489,
   "lines_net_30d": 76616,
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-11-30T21:02:22+00:00",
-  "to": "2026-12-30T21:02:22+00:00",
-  "updated_at": "2026-12-30T21:02:22+00:00",
+  "from": "2026-12-01T00:01:59+00:00",
+  "to": "2026-12-31T00:01:59+00:00",
+  "updated_at": "2026-12-31T00:01:59+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
