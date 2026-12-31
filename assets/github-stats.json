@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-12-01T18:02:12+00:00",
-  "to": "2026-12-31T18:02:12+00:00",
-  "updated_at": "2026-12-31T18:02:12+00:00",
+  "from": "2026-12-01T21:02:06+00:00",
+  "to": "2026-12-31T21:02:06+00:00",
+  "updated_at": "2026-12-31T21:02:06+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -422,54 +422,6 @@
       "del": 0,
       "date": "2026-11-29T10:45:07Z",
       "repo": "ThanhMiLa/reallive"
-    },
-    "6a1462a73fe216d6c302306eb4dee4ccf0020398": {
-      "add": 3,
-      "del": 1,
-      "date": "2026-11-26T19:55:04Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "be2629185775b93964465057a5f3a1687428679a": {
-      "add": 235,
-      "del": 0,
-      "date": "2026-11-26T19:55:00Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "1589c64e513e6d1029909429bae2b3ddf879d6fb": {
-      "add": 26,
-      "del": 6,
-      "date": "2026-11-26T19:44:11Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "e634a458919761cadca856ddf0306b977a18db1d": {
-      "add": 13,
-      "del": 2,
-      "date": "2026-11-26T19:44:08Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "93fbf6699909cac9c8b5df32ccaeec91b04db12c": {
-      "add": 56,
-      "del": 9,
-      "date": "2026-11-26T19:41:52Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "e7ca76d4581dad6d8858e95e348a32aee80672f7": {
-      "add": 2,
-      "del": 2,
-      "date": "2026-11-26T18:48:37Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "3e414ba3302555bb40d8f9b0653860b1384c0236": {
-      "add": 52,
-      "del": 1,
-      "date": "2026-11-26T18:37:45Z",
-      "repo": "ThanhMiLa/swarm-agent"
-    },
-    "96a00009ba14b393e602357935bb077866135565": {
-      "add": 111,
-      "del": 43,
-      "date": "2026-11-26T18:25:02Z",
-      "repo": "ThanhMiLa/swarm-agent"
     },
     "6456530035ba4e2ea653bc95e18c031bfb29760c": {
       "add": 37,
