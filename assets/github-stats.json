@@ -1,11 +1,11 @@
 {
   "total_repos": 19,
-  "commits_30d": 221,
+  "commits_30d": 222,
   "prs_30d": 4,
   "issues_30d": 5,
-  "lines_added_30d": 104105,
+  "lines_added_30d": 104106,
   "lines_deleted_30d": 27489,
-  "lines_net_30d": 76616,
+  "lines_net_30d": 76617,
   "active_repositories_30d": 6,
   "top_languages": [
     {
@@ -41,9 +41,9 @@
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-12-01T03:02:17+00:00",
-  "to": "2026-12-31T03:02:17+00:00",
-  "updated_at": "2026-12-31T03:02:17+00:00",
+  "from": "2026-12-01T05:47:26+00:00",
+  "to": "2026-12-31T05:47:26+00:00",
+  "updated_at": "2026-12-31T05:47:26+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1729,6 +1729,12 @@
       "add": 210,
       "del": 69,
       "date": "2026-12-30T18:38:49Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "4842d4cad6d47778c551888e161c4e62a886b914": {
+      "add": 1,
+      "del": 0,
+      "date": "2026-12-31T04:45:23Z",
       "repo": "ThanhMiLa/dev-viet"
     }
   }
