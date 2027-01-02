@@ -9,13 +9,12 @@ Usage:
     # Refresh live 30-day GitHub Stats from GitHub API and rebuild SVG + README:
     python3 scripts/build_fastfetch.py --refresh
 
-    # Rebuild the monochrome ASCII portrait from Profile.jpeg (macOS: swift + ImageMagick):
+    # Rebuild the monochrome ASCII portrait from _DSC4851_compressed.jpg (macOS: swift + ImageMagick):
     python3 scripts/build_fastfetch.py --rebuild-avatar
 """
 from __future__ import annotations
 
 import argparse
-import bisect
 import concurrent.futures
 import json
 import math
@@ -35,7 +34,7 @@ ASSETS = ROOT / "assets"
 AVATAR_CACHE = ASSETS / "avatar-ascii.json"
 STATS_CACHE = ASSETS / "github-stats.json"
 README_PATH = ROOT / "README.md"
-DEFAULT_PHOTO = ROOT / "Profile.jpeg"
+DEFAULT_PHOTO = ROOT / "_DSC4851_compressed.jpg"
 
 LINKEDIN_URL = "https://www.linkedin.com/in/v%C3%B5-ng%E1%BB%8Dc-thanh-761067324/"
 SLICE_TOP = "fastfetch-top.svg"
@@ -140,14 +139,36 @@ LANG_COLOR_OVERRIDES = {
     "java": "#d28a32",  # Brighter amber than GitHub's #b07219 for dark terminal contrast
 }
 
-# Pure black-and-white grayscale ASCII portrait parameters (calibrated physical luminance + edge-aware)
-AVATAR_COLS = 92
-AVATAR_ROWS = 78
-AVATAR_FS = 6.75
-AVATAR_LH = 6.6
-AVATAR_BG_LUM = 24.0
-AVATAR_CHARSET = ".'`,-_~^!;:|=+*/\\()[]<>oxvcnruaes0OQ#%8@"
-AVATAR_LEVELS = (46, 62, 78, 94, 112, 130, 148, 168, 188, 208, 226, 242, 255)
+# Classic single-color monochrome ASCII portrait parameters (neofetch / text-image.com style)
+AVATAR_COLS = 42
+AVATAR_ROWS = 28
+AVATAR_FS = 14.5
+AVATAR_LH = 19.2
+AVATAR_CHARSET = " `'.\",:;!~^=*|/\\[]{}ilrjnhkxwypbdmgLHMNW%#@"
+AVATAR_VISUAL_DENSITY: dict[str, float] = {
+    " ": 0.00,
+    "`": 0.06, "'": 0.10, ".": 0.10, ",": 0.15,
+    "^": 0.19, '"': 0.21, "~": 0.21, ":": 0.23,
+    "!": 0.26, ";": 0.29, "=": 0.31, "*": 0.34,
+    "/": 0.34, "\\": 0.34, "r": 0.37, "i": 0.39,
+    "l": 0.41, "|": 0.42, "[": 0.43, "]": 0.43,
+    "L": 0.45, "{": 0.45, "}": 0.45, "j": 0.49,
+    "n": 0.51, "x": 0.53, "y": 0.54, "w": 0.57,
+    "h": 0.59, "k": 0.63, "p": 0.67, "m": 0.69,
+    "b": 0.70, "d": 0.70, "g": 0.74, "%": 0.83,
+    "H": 0.86, "#": 0.86, "W": 0.88, "M": 0.89,
+    "N": 0.91, "@": 0.94,
+}
+AVATAR_CHAR_PENALTIES: dict[str, float] = {
+    "{": 0.030, "}": 0.030,
+    "[": 0.012, "]": 0.012,
+    "#": 0.032,
+    "d": 0.018, "b": 0.018,
+    "\\": 0.018, "/": 0.014,
+    "~": 0.014, "x": 0.012, "y": 0.012,
+    "N": 0.010, "W": 0.010,
+    "H": 0.007, "l": 0.005, "h": 0.005,
+}
 
 OVERVIEW_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!, $privatePrQuery: String!, $privateIssueQuery: String!) {
@@ -343,18 +364,19 @@ import CoreText
 
 let outPath = CommandLine.arguments[1]
 let cellW = 6
-let cellH = 10
+let cellH = 12
 let scale = 6
 let W = cellW * scale
 let H = cellH * scale
 let colorSpace = CGColorSpaceCreateDeviceGray()
 let bitmapInfo = CGImageAlphaInfo.none.rawValue
 
-let fontSize = CGFloat(H) * (1.0 / 0.96)
-let font = CTFontCreateWithName("Menlo-Bold" as CFString, fontSize, nil)
+// Match SVG typography ratio: font-size 14.5 / line-height 19.2 ~= 0.76
+let fontSize = CGFloat(H) * 0.76
+let font = CTFontCreateWithName("Menlo-Regular" as CFString, fontSize, nil)
 let ascent = CTFontGetAscent(font)
 let descent = CTFontGetDescent(font)
-let baselineY = (CGFloat(H) - (ascent - descent)) / 2.0 + descent * 0.35
+let baselineY = (CGFloat(H) - (ascent - descent)) / 2.0
 var result: [String: [Double]] = [:]
 
 for code in 32...126 {
@@ -823,39 +845,58 @@ def exact_crop_for_box(
     return (x, y, w, h)
 
 
-def _cell_features(patch: list[float], cw: int, ch: int, se: float, sm: float) -> list[float]:
-    """Build combined [subpixel, grad_x, grad_y, weighted_mean] feature vector for a cw x ch cell."""
-    feat = list(patch)
-    for y in range(ch):
-        row_off = y * cw
-        for x in range(cw - 1):
-            feat.append(se * (patch[row_off + x + 1] - patch[row_off + x]))
-    for y in range(ch - 1):
-        row_off = y * cw
-        next_off = (y + 1) * cw
-        for x in range(cw):
-            feat.append(se * (patch[next_off + x] - patch[row_off + x]))
-    feat.append(sm * (sum(patch) / len(patch)))
-    return feat
+def _glyph_profile(grid: list[float]) -> tuple[float, float, float, float, float, float]:
+    """Measure a 6x12 glyph across its rendered vertical body (rows 2..10) + L/R balance."""
+    def band(y0: int, y1: int) -> float:
+        return sum(grid[y * 6 + x] for y in range(y0, y1) for x in range(6)) / ((y1 - y0) * 6.0)
+
+    top = band(2, 5)
+    mid = band(5, 8)
+    bot_body = band(7, 10)
+    left = sum(grid[y * 6 + x] for y in range(2, 11) for x in range(3)) / 27.0
+    right = sum(grid[y * 6 + x] for y in range(2, 11) for x in range(3, 6)) / 27.0
+    mean = (top + mid + bot_body) / 3.0
+    return top, mid, bot_body, left, right, mean
+
+
+def _cell_profile(cell: list[float]) -> tuple[float, float, float, float, float, float]:
+    """Measure a 6x12 image cell across top/mid/bottom bands + L/R balance."""
+    def band(y0: int, y1: int) -> float:
+        return sum(cell[y * 6 + x] for y in range(y0, y1) for x in range(6)) / ((y1 - y0) * 6.0)
+
+    top = band(0, 4)
+    mid = band(4, 8)
+    bot = band(8, 12)
+    left = sum(cell[y * 6 + x] for y in range(12) for x in range(3)) / 36.0
+    right = sum(cell[y * 6 + x] for y in range(12) for x in range(3, 6)) / 36.0
+    mean = (top + mid + bot) / 3.0
+    return top, mid, bot, left, right, mean
 
 
 def build_avatar_data(photo_path: Path) -> dict:
-    """Segment the portrait and solve calibrated physical-luminance + edge-aware B&W ASCII rows."""
-    cw, ch = 6, 10
+    """Segment the bust portrait and generate single-color classic monochrome ASCII art."""
+    cw, ch = 6, 12
     cols, rows = AVATAR_COLS, AVATAR_ROWS
     w_px, h_px = cols * cw, rows * ch
-    bg = AVATAR_BG_LUM
-
-    dims = subprocess.check_output(["magick", "identify", "-format", "%w %h", str(photo_path)]).decode().split()
-    img_w, img_h = int(dims[0]), int(dims[1])
-    target_ratio = (cols * (AVATAR_FS * 0.602)) / (rows * AVATAR_LH)
-    crop = exact_crop_for_box(img_w, img_h, target_ratio, center_x=img_w // 2, top_y=92, bottom_y=910)
-    cx, cy, crop_w, crop_h = crop
-    geom = f"{crop_w}x{crop_h}+{cx}+{cy}"
-    sharpen = "0x1.3+1.35+0.01"
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
+        # Normalize EXIF orientation so Vision segmentation and ImageMagick crops agree.
+        oriented_path = tmp_dir / "oriented.png"
+        subprocess.run(
+            ["magick", str(photo_path), "-auto-orient", "-strip", str(oriented_path)],
+            check=True,
+        )
+        dims = subprocess.check_output(
+            ["magick", "identify", "-format", "%w %h", str(oriented_path)]
+        ).decode().split()
+        img_w, img_h = int(dims[0]), int(dims[1])
+        target_ratio = (cols * (AVATAR_FS * 0.602)) / (rows * AVATAR_LH)
+        crop = exact_crop_for_box(img_w, img_h, target_ratio, center_x=1955, top_y=1370, bottom_y=2890)
+        cx, cy, crop_w, crop_h = crop
+        geom = f"{crop_w}x{crop_h}+{cx}+{cy}"
+        sharpen = "0x2.2+1.4+0.01"
+
         seg_script = tmp_dir / "segment.swift"
         glyph_script = tmp_dir / "glyphs.swift"
         mask_path = tmp_dir / "mask.png"
@@ -864,149 +905,239 @@ def build_avatar_data(photo_path: Path) -> dict:
         seg_script.write_text(SEGMENT_SWIFT)
         glyph_script.write_text(GLYPHS_SWIFT)
 
-        subprocess.run(["swift", str(seg_script), str(photo_path), str(mask_path)], check=True)
+        subprocess.run(["swift", str(seg_script), str(oriented_path), str(mask_path)], check=True)
         subprocess.run(["swift", str(glyph_script), str(glyphs_path)], check=True)
         glyphs_dict = json.loads(glyphs_path.read_text())
 
         gray_raw = subprocess.check_output([
-            "magick", str(photo_path), "-crop", geom, "+repage", "-colorspace", "Gray",
+            "magick", str(oriented_path), "-crop", geom, "+repage", "-colorspace", "Gray",
             "-unsharp", sharpen,
             "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
         ])
         clahe_raw = subprocess.check_output([
-            "magick", str(photo_path), "-crop", geom, "+repage", "-colorspace", "Gray",
-            "-clahe", "14x14%+128+2.2", "-unsharp", sharpen,
+            "magick", str(oriented_path), "-crop", geom, "+repage", "-colorspace", "Gray",
+            "-clahe", "16x16%+128+3.2", "-unsharp", sharpen,
+            "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
+        ])
+        hair_clahe_raw = subprocess.check_output([
+            "magick", str(oriented_path), "-crop", geom, "+repage", "-colorspace", "Gray",
+            "-level", "0%,18%", "-clahe", "10x10%+128+3.5",
             "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
         ])
         mask_raw = subprocess.check_output([
             "magick", str(mask_path), "-crop", geom, "+repage",
             "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "gray:-",
         ])
+        rgb_raw = subprocess.check_output([
+            "magick", str(oriented_path), "-crop", geom, "+repage",
+            "-filter", "Lanczos", "-resize", f"{w_px}x{h_px}!", "-depth", "8", "rgb:-",
+        ])
 
-    chars = [c for c in AVATAR_CHARSET if c in glyphs_dict and c != " "]
-    max_cov = max(sum(glyphs_dict[c]) / (cw * ch) for c in chars)
-    max_delta = max_cov * (255.0 - bg) * 1.32
+    n_px = w_px * h_px
+    mask_f = [mask_raw[i] / 255.0 for i in range(n_px)]
 
-    target = [bg] * (w_px * h_px)
-    mask_arr = [0.0] * (w_px * h_px)
+    # Isolate the cool blue-gray glasses frame (higher B/R than warm skin) and eye/lens zones.
+    raw_frame = [0.0] * n_px
+    eye_pupil_zone = [0.0] * n_px
+    lower_lens_zone = [0.0] * n_px
     for y in range(h_px):
         yy = cy + (y / max(1, h_px - 1)) * crop_h
-        gl_y = math.exp(-0.5 * ((yy - 280.0) / 42.0) ** 4)
-        fc_y = math.exp(-0.5 * ((yy - 285.0) / 135.0) ** 4)
+        fy = math.exp(-0.5 * ((yy - 1998.0) / 148.0) ** 6)
         for x in range(w_px):
             xx = cx + (x / max(1, w_px - 1)) * crop_w
-            in_gl = gl_y * math.exp(-0.5 * ((xx - 378.0) / 98.0) ** 4)
-            in_fc = fc_y * math.exp(-0.5 * ((xx - 375.0) / 110.0) ** 4)
-
+            fx = math.exp(-0.5 * ((xx - 1960.0) / 338.0) ** 6)
             idx = y * w_px + x
-            alpha = mask_raw[idx] / 255.0
-            mask_arr[idx] = alpha
-            if alpha < 0.01:
+            in_g = fy * fx
+            ep_l = math.exp(-0.5 * (((xx - 1832.0) / 56.0) ** 2 + ((yy - 1954.0) / 26.0) ** 2))
+            ep_r = math.exp(-0.5 * (((xx - 2108.0) / 56.0) ** 2 + ((yy - 1964.0) / 26.0) ** 2))
+            eye_pupil_zone[idx] = max(ep_l, ep_r)
+            ll_l = math.exp(-0.5 * (((xx - 1820.0) / 68.0) ** 4 + ((yy - 2028.0) / 40.0) ** 4))
+            ll_r = math.exp(-0.5 * (((xx - 2115.0) / 68.0) ** 4 + ((yy - 2036.0) / 40.0) ** 4))
+            lower_lens_zone[idx] = max(ll_l, ll_r)
+
+            if in_g < 0.05:
+                continue
+            r = rgb_raw[idx * 3]
+            g = rgb_raw[idx * 3 + 1]
+            b = rgb_raw[idx * 3 + 2]
+            mx, mn = max(r, g, b), min(r, g, b)
+            br = b / (r + 1.0)
+            is_glare = 1.0 if (mx > 215 and mx - mn < 35) else 0.0
+            not_hair = max(0.0, min(1.0, (mx - 50.0) / 35.0))
+            cool = max(0.0, min(1.0, (br - 0.74) / 0.14))
+            d_left = math.hypot((xx - 1820.0) / 92.0, (yy - 2015.0) / 72.0)
+            d_right = math.hypot((xx - 2115.0) / 92.0, (yy - 2025.0) / 72.0)
+            in_lens_interior = max(
+                math.exp(-0.5 * (d_left / 0.62) ** 6),
+                math.exp(-0.5 * (d_right / 0.62) ** 6),
+            )
+            raw_frame[idx] = in_g * cool * not_hair * (1.0 - is_glare) * (1.0 - 0.90 * in_lens_interior)
+
+    frame_rad = 1
+    tmp_frame = [0.0] * n_px
+    for y in range(h_px):
+        row_off = y * w_px
+        for x in range(w_px):
+            tmp_frame[row_off + x] = max(raw_frame[row_off + max(0, x - frame_rad):row_off + min(w_px, x + frame_rad + 1)])
+    frame_map = [0.0] * n_px
+    for y in range(h_px):
+        a = max(0, y - frame_rad)
+        b = min(h_px, y + frame_rad + 1)
+        row_off = y * w_px
+        for x in range(w_px):
+            mx_v = 0.0
+            for yy in range(a, b):
+                v = tmp_frame[yy * w_px + x]
+                if v > mx_v:
+                    mx_v = v
+            frame_map[row_off + x] = mx_v
+
+    # Silhouette contour map so bright cheeks/ears/shoulders stay crisp against the dark card.
+    sil_edge = [0.0] * n_px
+    for y in range(2, h_px - 2):
+        for x in range(2, w_px - 2):
+            idx = y * w_px + x
+            if mask_f[idx] > 0.25:
+                min_nb = 1.0
+                for dy in (-2, 0, 2):
+                    for dx in (-2, 0, 2):
+                        v = mask_f[(y + dy) * w_px + (x + dx)]
+                        if v < min_nb:
+                            min_nb = v
+                sil_edge[idx] = max(0.0, mask_f[idx] - min_nb)
+
+    white_pt = 0.67
+    black_pt = 0.03
+    gamma = 1.10
+    hair_texture = 0.14
+    glasses_strength = 0.98
+    eye_darken = 0.64
+    face_clahe = 0.50
+    sil_edge_ink = 0.26
+    shirt_darken = 0.60
+    neck_shadow_boost = 0.38
+
+    ink = [0.0] * n_px
+    for y in range(h_px):
+        yy = cy + (y / max(1, h_px - 1)) * crop_h
+        shirt_zone = max(0.0, min(1.0, (yy - 2560.0) / 110.0))
+        hair_zone = max(0.0, min(1.0, (1910.0 - yy) / 160.0))
+        neck_zone = math.exp(-0.5 * ((yy - 2540.0) / 220.0) ** 4)
+        for x in range(w_px):
+            xx = cx + (x / max(1, w_px - 1)) * crop_w
+            idx = y * w_px + x
+            alpha = mask_f[idx]
+            if alpha < 0.18:
                 continue
 
             g0 = gray_raw[idx] / 255.0
             g1 = clahe_raw[idx] / 255.0
-            dark_reg = max(0.0, min(1.0, 1.0 - g0 / 0.30)) * (1.0 - in_gl)
-            cw_mix = min(0.80, 0.46 * in_fc + 0.28 * dark_reg)
-            tone = g0 * (1.0 - cw_mix) + g1 * cw_mix
-            tone = max(0.0, min(1.0, tone)) ** 0.92
+            gh = hair_clahe_raw[idx] / 255.0
+            r = rgb_raw[idx * 3]
+            g = rgb_raw[idx * 3 + 1]
+            b = rgb_raw[idx * 3 + 2]
+            mx, mn = max(r, g, b), min(r, g, b)
 
-            lift = 0.10 * (1.0 - in_gl * 0.95) * (max(0.0, min(1.0, 1.0 - g0 / 0.28)) ** 1.2)
-            tone = max(0.0, min(1.0, tone + lift))
+            lum = (1.0 - face_clahe) * g0 + face_clahe * g1
 
-            dark_frame = in_gl * max(0.0, min(1.0, 1.0 - g0 / 0.32))
-            tone *= 1.0 - 0.85 * dark_frame
+            # Clean eyes and keep the bright cheek behind the lower lens open.
+            ep = eye_pupil_zone[idx]
+            if ep > 0.08:
+                if mx > 175 and (mx - mn) < 42:
+                    lum = min(lum, 0.28)
+                elif g0 < 0.54:
+                    lum *= 1.0 - eye_darken * ep
+            ll = lower_lens_zone[idx]
+            if ll > 0.15 and frame_map[idx] < 0.15 and ep < 0.25:
+                lum = max(lum, 0.58 + 0.08 * ll)
 
-            fg_lum = bg + tone * max_delta
-            target[idx] = alpha * fg_lum + (1.0 - alpha) * bg
+            # Darken the bluish glasses frame so rims read crisply in classic ASCII.
+            fm = frame_map[idx]
+            if fm > 0.02:
+                lum *= 1.0 - glasses_strength * fm
 
-    edge_weight = 1.6
-    mean_weight = 2.2
-    se = math.sqrt(edge_weight)
-    sm = math.sqrt(mean_weight * (cw * ch))
+            # Lift subtle hair-strand highlights so black hair renders with organic texture.
+            if hair_zone > 0.05 and g0 < 0.22:
+                strand_lift = hair_texture * hair_zone * (gh ** 1.35) * max(0.0, 1.0 - g0 / 0.22)
+                lum = min(0.36, lum + strand_lift)
 
-    glyph_feats: list[tuple[str, list[float], float]] = []
-    for char in chars:
-        gf = _cell_features(glyphs_dict[char], cw, ch, se, sm)
-        gg = sum(v * v for v in gf)
-        if gg > 1e-6:
-            glyph_feats.append((char, gf, gg))
+            # Enrich chin/finger/neck shadows and anchor the T-shirt collar & shoulders.
+            if neck_zone > 0.1 and lum < 0.58:
+                lum *= 1.0 - neck_shadow_boost * neck_zone * max(0.0, 1.0 - lum / 0.58)
+            if shirt_zone > 0.0:
+                sat = (mx - mn) / (mx + 1.0)
+                is_shirt = max(0.0, min(1.0, (0.16 - sat) / 0.09))
+                dist_x = abs(xx - 1955.0) / 560.0
+                taper = max(0.45, 1.0 - 0.50 * max(0.0, dist_x - 0.30))
+                lum *= 1.0 - shirt_darken * shirt_zone * is_shirt * taper
 
-    lv_deltas = [float(lv) - bg for lv in AVATAR_LEVELS]
-    n_lv = len(lv_deltas)
+            t = (white_pt - lum) / max(1e-5, white_pt - black_pt)
+            t = max(0.0, min(1.0, t)) ** gamma
+            if sil_edge_ink > 0.0 and yy > 1800.0:
+                t = max(t, sil_edge_ink * sil_edge[idx])
+            ink[idx] = t * alpha
+
+    # Prepare calibrated classic ASCII glyph descriptors.
+    glyph_items: list[tuple[str, float, float, float, float, float, float]] = []
+    for char in AVATAR_CHARSET:
+        if char not in glyphs_dict or char not in AVATAR_VISUAL_DENSITY:
+            continue
+        top, mid, bot, left, right, mean = _glyph_profile(glyphs_dict[char])
+        vd = AVATAR_VISUAL_DENSITY[char]
+        if mean > 1e-6:
+            scale = vd / mean
+            v_top = min(1.15, top * scale)
+            v_mid = min(1.15, mid * scale)
+            v_bot = min(1.15, bot * scale)
+            v_lr = (right - left) * scale
+        else:
+            v_top = v_mid = v_bot = v_lr = 0.0
+        glyph_items.append((char, v_top, v_mid, v_bot, v_lr, vd, AVATAR_CHAR_PENALTIES.get(char, 0.0)))
+
     n_sub = cw * ch
+    shape_w = 0.65
+    lr_w = 0.16
+    mean_w = 3.2
     encoded_rows: list[dict] = []
 
     for row in range(rows):
         y0 = row * ch
-        row_cells: list[tuple[str, str | None]] = []
+        row_chars: list[str] = []
         for col in range(cols):
             x0 = col * cw
-            patch: list[float] = []
             alpha_sum = 0.0
+            cell: list[float] = []
             for sy in range(ch):
                 base = (y0 + sy) * w_px + x0
                 for sx in range(cw):
                     idx = base + sx
-                    patch.append(target[idx] - bg)
-                    alpha_sum += mask_arr[idx]
+                    alpha_sum += mask_f[idx]
+                    cell.append(ink[idx])
             if alpha_sum / n_sub < 0.14:
-                row_cells.append((" ", None))
+                row_chars.append(" ")
                 continue
 
-            tf = _cell_features(patch, cw, ch, se, sm)
-            tt = sum(v * v for v in tf)
-            best_loss = tt  # space loss = TT
+            top, mid, bot, left, right, mean = _cell_profile(cell)
+            lr = right - left
             best_char = " "
-            best_hex: str | None = None
+            best_loss = 1e9
+            for char, gt, gm, gb, glr, gmean, pen in glyph_items:
+                v_err = ((top - gt) ** 2 + (mid - gm) ** 2 + (bot - gb) ** 2) / 3.0
+                lr_err = (lr - glr) ** 2
+                m_err = (mean - gmean) ** 2
+                loss = shape_w * v_err + lr_w * lr_err + mean_w * m_err + pen
+                if loss < best_loss:
+                    best_loss = loss
+                    best_char = char
+            row_chars.append(best_char)
 
-            for char, gf, gg in glyph_feats:
-                gt = sum(a * b for a, b in zip(tf, gf))
-                if gt <= 0.0:
-                    continue
-                opt_dl = gt / gg
-                pos = bisect.bisect_left(lv_deltas, opt_dl)
-                cand_indices = ()
-                if pos == 0:
-                    cand_indices = (0,)
-                elif pos >= n_lv:
-                    cand_indices = (n_lv - 1,)
-                else:
-                    cand_indices = (pos - 1, pos)
-                for li in cand_indices:
-                    dl = lv_deltas[li]
-                    loss = tt - 2.0 * dl * gt + (dl * dl) * gg
-                    if loss < best_loss:
-                        best_loss = loss
-                        best_char = char
-                        v_int = AVATAR_LEVELS[li]
-                        best_hex = f"#{v_int:02x}{v_int:02x}{v_int:02x}"
-
-            row_cells.append((best_char, best_hex))
-
-        non_space = [c for c, (ch_val, _) in enumerate(row_cells) if ch_val != " "]
-        if not non_space:
+        line_str = "".join(row_chars).rstrip()
+        stripped = line_str.lstrip(" ")
+        if not stripped:
             encoded_rows.append({"start": 0, "runs": []})
-            continue
-
-        start_c, end_c = non_space[0], non_space[-1]
-        runs: list[list[str | None]] = []
-        cur_color: str | None = None
-        buf: list[str] = []
-        for c in range(start_c, end_c + 1):
-            ch_val, hex_c = row_cells[c]
-            if ch_val == " ":
-                buf.append(" ")
-            elif hex_c == cur_color:
-                buf.append(ch_val)
-            else:
-                if buf:
-                    runs.append([cur_color, "".join(buf)])
-                cur_color = hex_c
-                buf = [ch_val]
-        if buf:
-            runs.append([cur_color, "".join(buf)])
-        encoded_rows.append({"start": start_c, "runs": runs})
+        else:
+            start_c = len(line_str) - len(stripped)
+            encoded_rows.append({"start": start_c, "runs": [[None, stripped]]})
 
     return {"cols": cols, "rows": rows, "lines": encoded_rows}
 
@@ -1149,7 +1280,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
     right_spec = build_right_spec(stats)
     av_cw = AVATAR_FS * 0.602
     av_w = avatar_data["cols"] * av_cw
-    av_h = avatar_data["rows"] * AVATAR_LH
+    av_h = max(0, avatar_data["rows"] - 1) * AVATAR_LH
 
     info_fs = 14.5
     info_lh = 19.2
@@ -1159,13 +1290,13 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
 
     # Use width=950 so 42% (399px) and 58% (551px) are exact integers in the empty gutter
     width = 950
-    split_x = width * SPLIT_LEFT_PCT // 100  # 399px (avatar ends at ~386px, info starts at 415px)
-    left_x = 20.0
+    split_x = width * SPLIT_LEFT_PCT // 100  # 399px (avatar ends at ~383px, info starts at 415px)
+    left_x = round((split_x - av_w) / 2.0, 1)
     right_x = 415.0
     content_h = max(av_h, info_h)
     height = int(round(content_h + 52.0))
 
-    av_top = (height - av_h) / 2.0
+    av_top = (height - av_h) / 2.0 + 4.0
     info_top = (height - info_h) / 2.0 + 4.0
 
     # Locate LinkedIn row baseline to define exact horizontal slice boundaries [y1, y2]
@@ -1185,7 +1316,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
         start_c = row_obj["start"]
         run_len = sum(len(text) for _, text in runs)
         x = left_x + start_c * av_cw
-        y = av_top + (row_idx + 1) * AVATAR_LH
+        y = av_top + row_idx * AVATAR_LH
         spans = []
         for color, text in runs:
             safe = escape(text.replace(" ", "\u00a0"))
@@ -1260,7 +1391,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
     style_block = "\n".join([
         "<style>",
         '  .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }',
-        f'  .avatar {{ font-family: Menlo, SFMono-Regular, ui-monospace, Consolas, "Liberation Mono", monospace; font-size: {AVATAR_FS:g}px; font-weight: 700; }}',
+        f'  .avatar {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: {AVATAR_FS:g}px; fill: {TITLE_FG}; }}',
         f"  .info {{ font-size: {info_fs:g}px; }}",
         f"  .title {{ fill: {TITLE_FG}; }}",
         f"  .dash {{ fill: {DASH_FG}; }}",
@@ -1287,7 +1418,7 @@ def render_svg_slices(avatar_data: dict, stats: dict) -> dict[str, str]:
             card_rect,
         ]
         if include_avatar:
-            vis_av = [el for y_val, el in avatar_elems if (vy - 12) <= y_val <= (vy + vh + 14)]
+            vis_av = [el for y_val, el in avatar_elems if (vy - 12) <= y_val <= (vy + vh + 18)]
             if vis_av:
                 parts.append('<g class="avatar">')
                 parts.extend(vis_av)
@@ -1356,7 +1487,7 @@ def sync_readme(readme_path: Path | None = None) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the B&W ASCII fastfetch profile SVGs with GitHub Stats.")
     parser.add_argument("--refresh", action="store_true", help="Fetch fresh 30-day GitHub Stats before rendering.")
-    parser.add_argument("--rebuild-avatar", action="store_true", help="Regenerate ASCII portrait from Profile.jpeg.")
+    parser.add_argument("--rebuild-avatar", action="store_true", help="Regenerate ASCII portrait from the source photo.")
     parser.add_argument("--photo", type=Path, default=DEFAULT_PHOTO, help="Source avatar photo path.")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if --refresh fails instead of falling back.")
     args = parser.parse_args(argv)
