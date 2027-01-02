@@ -1,29 +1,29 @@
 {
   "total_repos": 19,
-  "commits_30d": 233,
-  "prs_30d": 7,
+  "commits_30d": 238,
+  "prs_30d": 8,
   "issues_30d": 8,
-  "lines_added_30d": 105404,
-  "lines_deleted_30d": 28037,
-  "lines_net_30d": 77367,
+  "lines_added_30d": 106087,
+  "lines_deleted_30d": 29023,
+  "lines_net_30d": 77064,
   "active_repositories_30d": 6,
   "top_languages": [
     {
       "name": "Java",
       "bytes": 5159670,
-      "pct": 41.65,
+      "pct": 41.63,
       "color": "#b07219"
     },
     {
       "name": "TypeScript",
       "bytes": 2898134,
-      "pct": 23.39,
+      "pct": 23.38,
       "color": "#3178c6"
     },
     {
       "name": "Go",
       "bytes": 2088468,
-      "pct": 16.86,
+      "pct": 16.85,
       "color": "#00ADD8"
     },
     {
@@ -35,15 +35,15 @@
     {
       "name": "Rust",
       "bytes": 534785,
-      "pct": 4.32,
+      "pct": 4.31,
       "color": "#dea584"
     }
   ],
   "includes_private": true,
   "window_days": 30,
-  "from": "2026-12-03T03:51:54+00:00",
-  "to": "2027-01-02T03:51:54+00:00",
-  "updated_at": "2027-01-02T03:51:54+00:00",
+  "from": "2026-12-03T06:01:45+00:00",
+  "to": "2027-01-02T06:01:45+00:00",
+  "updated_at": "2027-01-02T06:01:45+00:00",
   "commit_cache": {
     "384493367dce2fcb478d445a21ca81e9fc50a3f7": {
       "add": 28,
@@ -1628,6 +1628,30 @@
       "del": 148,
       "date": "2027-01-02T03:51:10Z",
       "repo": "ThanhMiLa/ThanhMiLa"
+    },
+    "26c554ec42d2eec89048874b9527f5e11fdc99c9": {
+      "add": 258,
+      "del": 897,
+      "date": "2027-01-02T05:12:23Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "fe2b84cd920320c27aa4d4ec5bae70d95ae68cb8": {
+      "add": 292,
+      "del": 61,
+      "date": "2027-01-02T05:12:23Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "27117261e062364512741b1777d5f51a8eebce64": {
+      "add": 75,
+      "del": 27,
+      "date": "2027-01-02T05:12:23Z",
+      "repo": "ThanhMiLa/dev-viet"
+    },
+    "399099ed0c6b18a2432214c2374e0b91b7f8c0b1": {
+      "add": 58,
+      "del": 1,
+      "date": "2027-01-02T05:12:23Z",
+      "repo": "ThanhMiLa/dev-viet"
     }
   }
 }
